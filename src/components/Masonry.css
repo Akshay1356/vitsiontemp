@@ -38,7 +38,7 @@
     padding: 6px;
     position: relative;
     background-color: #141414;
-    transition: border-color 0.25s ease;
+    transition: border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .masonry-item:hover .masonry-clipper {
@@ -53,5 +53,5 @@
 }
 
 .masonry-item--zoom:hover .masonry-img {
-    transform: scale(var(--hover-scale, 1.03));
+    transform: scale(var(--hover-scale, 1.02));
 }

@@ -1,4 +1,6 @@
+import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
+import { CINEMA_EASE, DURATION_SECTION, VIEWPORT_ONCE } from '@/lib/motion';
 import Footer from './Footer';
 
 const GlobusFooter = () => {
@@ -13,7 +15,13 @@ const GlobusFooter = () => {
 
     return (
         <div className="w-full relative z-10 mt-auto flex flex-col bg-[#0A0A0A]">
-            <div className="w-full border-t border-[var(--border-hairline)] bg-[#141414]">
+            <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_ONCE}
+                transition={{ duration: DURATION_SECTION, ease: CINEMA_EASE }}
+                className="w-full border-t border-[var(--border-hairline)] bg-[#141414]"
+            >
                 <div className="max-w-[1360px] mx-auto px-6 md:px-14 lg:px-20 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
                     <div className="space-y-2 text-center md:text-left">
                         <button
@@ -25,7 +33,7 @@ const GlobusFooter = () => {
                             className="inline-flex items-center gap-2.5 group"
                         >
                             <span className="w-4 h-[2px] bg-[#B92A2A]" />
-                            <span className="font-editorial-display italic font-black text-2xl tracking-[0.14em] text-[#F2EEE8] uppercase group-hover:text-[#B92A2A] transition-colors">
+                            <span className="font-editorial-display italic font-black text-2xl tracking-[0.14em] text-[#F2EEE8] uppercase group-hover:text-[#B92A2A] transition-colors duration-250">
                                 GLOBUS
                             </span>
                         </button>
@@ -43,7 +51,7 @@ const GlobusFooter = () => {
                                         navigate(link.path);
                                         window.scrollTo({ top: 0, behavior: 'smooth' });
                                     }}
-                                    className="text-[#B5AFA6] hover:text-[#F2EEE8] text-[11px] font-semibold uppercase tracking-[0.22em] transition-colors duration-200 border-b border-transparent hover:border-[#B92A2A] pb-1"
+                                    className="text-[#B5AFA6] hover:text-[#F2EEE8] text-[11px] font-semibold uppercase tracking-[0.22em] transition-colors duration-250 border-b border-transparent hover:border-[#B92A2A] pb-1"
                                 >
                                     {link.name}
                                 </button>
@@ -51,7 +59,7 @@ const GlobusFooter = () => {
                         ))}
                     </ul>
                 </div>
-            </div>
+            </motion.div>
 
             <Footer />
         </div>

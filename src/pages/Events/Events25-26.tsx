@@ -4,6 +4,11 @@ import { X, Calendar, Users } from "lucide-react";
 import MagicBento from "@/components/MagicBento";
 import EditorialPageHeader from "@/components/editorial/EditorialPageHeader";
 import SectionHeader from "@/components/editorial/SectionHeader";
+import {
+  CINEMA_EASE,
+  DURATION_REVEAL,
+  VIEWPORT_ONCE,
+} from "@/lib/motion";
 import eventsData from "@/data/events.json";
 
 type EventItem = {
@@ -56,14 +61,14 @@ export default function Events25_26() {
 
       {/* Slide-over Event Dossier Drawer */}
       <div
-        className={`fixed inset-0 z-[2000] bg-black/75 backdrop-blur-sm transition-opacity duration-300 ${
+        className={`fixed inset-0 z-[2000] bg-black/75 backdrop-blur-sm transition-opacity duration-300 ease-cinema ${
           showBento ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         onClick={() => setShowBento(false)}
       />
 
       <div
-        className={`fixed top-0 right-0 h-full w-full md:w-[82vw] lg:w-[62vw] z-[2001] bg-[#0A0A0A] border-l border-[var(--border-hairline)] transform transition-transform duration-400 ease-out ${
+        className={`fixed top-0 right-0 h-full w-full md:w-[82vw] lg:w-[62vw] z-[2001] bg-[#0A0A0A] border-l border-[var(--border-hairline)] transform transition-transform duration-500 ease-cinema ${
           showBento ? "translate-x-0" : "translate-x-full"
         } overflow-hidden`}
       >
@@ -71,7 +76,7 @@ export default function Events25_26() {
           type="button"
           onClick={() => setShowBento(false)}
           aria-label="Close event dossier"
-          className="absolute top-5 right-5 z-50 p-2.5 bg-[#141414] hover:bg-[#B92A2A] border border-[var(--border-hairline-strong)] text-[#F2EEE8] transition-colors"
+          className="absolute top-5 right-5 z-50 p-2.5 bg-[#141414] hover:bg-[#B92A2A] border border-[var(--border-hairline-strong)] text-[#F2EEE8] transition-colors duration-250"
         >
           <X size={20} />
         </button>
@@ -85,8 +90,8 @@ export default function Events25_26() {
               enableBorderGlow={true}
               enableTilt={false}
               enableMagnetism={false}
-              clickEffect={true}
-              spotlightRadius={280}
+              clickEffect={false}
+              spotlightRadius={260}
               particleCount={8}
               glowColor="185, 42, 42"
               // @ts-expect-error MagicBento props are JS-typed
@@ -123,12 +128,16 @@ export default function Events25_26() {
           {eventItems.map((item, idx) => (
             <motion.article
               key={item.id}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.4, delay: Math.min((idx % 4) * 0.06, 0.2) }}
+              viewport={VIEWPORT_ONCE}
+              transition={{
+                duration: DURATION_REVEAL,
+                delay: Math.min((idx % 4) * 0.08, 0.24),
+                ease: CINEMA_EASE,
+              }}
               onClick={() => handleEventClick(item)}
-              className="group cursor-pointer bg-[#141414] border border-[var(--border-hairline)] hover:border-[#B92A2A]/75 transition-colors duration-300 flex flex-col"
+              className="group cursor-pointer bg-[#141414] border border-[var(--border-hairline)] hover:border-[#B92A2A]/75 transition-colors duration-300 ease-cinema flex flex-col"
             >
               {/* Poster */}
               <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0A0A0A] border-b border-[var(--border-hairline)]">
@@ -137,9 +146,9 @@ export default function Events25_26() {
                   alt={item.title}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 brightness-90 group-hover:brightness-100"
+                  className="w-full h-full object-cover object-center transition-transform duration-450 ease-cinema group-hover:scale-[1.02]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity duration-300" />
                 <span className="absolute top-3 left-3 px-2 py-0.5 bg-[#0A0A0A]/85 border border-[var(--border-hairline)] text-[10px] font-semibold tracking-[0.2em] text-[#F2EEE8]">
                   #{String(idx + 1).padStart(2, "0")}
                 </span>
@@ -162,7 +171,7 @@ export default function Events25_26() {
                   )}
                 </div>
 
-                <h3 className="font-editorial-serif text-lg font-semibold text-[#F2EEE8] leading-snug group-hover:text-white">
+                <h3 className="font-editorial-serif text-lg font-semibold text-[#F2EEE8] leading-snug transition-transform duration-300 ease-cinema group-hover:-translate-y-[3px]">
                   {item.title}
                 </h3>
 

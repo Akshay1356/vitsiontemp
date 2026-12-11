@@ -3,6 +3,12 @@ import { useNavigate } from "react-router-dom";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import GlobusFooter from "@/components/GlobusFooter";
 import SectionHeader from "@/components/editorial/SectionHeader";
+import { RevealSection } from "@/components/editorial/MotionPrimitives";
+import {
+  CINEMA_EASE,
+  DURATION_REVEAL,
+  VIEWPORT_ONCE,
+} from "@/lib/motion";
 
 const tracks = [
   {
@@ -49,27 +55,43 @@ const Globus = () => {
 
         <div className="relative z-20 w-full max-w-[1360px] mx-auto px-6 md:px-14 lg:px-20 pb-14 pt-28 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3">
-            <div className="flex items-center gap-2.5">
-              <span className="w-5 h-[2px] bg-[#B92A2A]" />
-              <span className="text-[11px] font-semibold tracking-[0.28em] uppercase text-[#B5AFA6]">
-                VITSION ANNUAL FESTIVAL
-              </span>
-            </div>
-            <h1 className="font-editorial-display italic font-black uppercase text-[clamp(3.2rem,8vw,6.2rem)] leading-[0.88] text-[#F2EEE8]">
-              GLOBUS &apos;26
-            </h1>
-            <p className="text-sm sm:text-base text-[#B5AFA6] font-light max-w-lg">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: DURATION_REVEAL, ease: CINEMA_EASE }}
+              className="space-y-3"
+            >
+              <div className="flex items-center gap-2.5">
+                <span className="w-5 h-[2px] bg-[#B92A2A]" />
+                <span className="text-[11px] font-semibold tracking-[0.28em] uppercase text-[#B5AFA6]">
+                  VITSION ANNUAL FESTIVAL
+                </span>
+              </div>
+              <h1 className="font-editorial-display italic font-black uppercase text-[clamp(3.2rem,8vw,6.2rem)] leading-[0.88] text-[#F2EEE8]">
+                GLOBUS &apos;26
+              </h1>
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: DURATION_REVEAL, delay: 0.1, ease: CINEMA_EASE }}
+              className="text-sm sm:text-base text-[#B5AFA6] font-light max-w-lg"
+            >
               The ultimate convergence of cinematic art and student creativity.
-            </p>
+            </motion.p>
           </div>
 
-          <a
+          <motion.a
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: DURATION_REVEAL, delay: 0.18, ease: CINEMA_EASE }}
             href="#tracks"
-            className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] uppercase text-[#F2EEE8]/80 hover:text-[#B92A2A] transition-colors"
+            className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] uppercase text-[#F2EEE8]/80 hover:text-[#B92A2A] transition-colors duration-250 group"
           >
             <span>EXPLORE TRACKS</span>
-            <ChevronDown className="w-4 h-4" />
-          </a>
+            <ChevronDown className="w-4 h-4 group-hover:translate-y-0.5 transition-transform duration-250" />
+          </motion.a>
         </div>
       </div>
 
@@ -92,7 +114,7 @@ const Globus = () => {
           <SectionHeader label="FESTIVAL SPONSORS & PARTNERS" />
 
           {/* Title Sponsors */}
-          <div className="space-y-6 text-center">
+          <RevealSection className="space-y-6 text-center">
             <h2 className="text-xs font-semibold tracking-[0.3em] uppercase text-[#B92A2A]">
               TITLE SPONSORS
             </h2>
@@ -103,33 +125,33 @@ const Globus = () => {
               ].map((logo) => (
                 <div
                   key={logo.src}
-                  className="bg-[#0A0A0A] border border-[var(--border-hairline)] p-8 flex items-center justify-center min-h-[220px]"
+                  className="group bg-[#0A0A0A] border border-[var(--border-hairline)] p-8 flex items-center justify-center min-h-[220px]"
                 >
                   <img
                     src={logo.src}
                     alt={logo.alt}
                     loading="lazy"
                     decoding="async"
-                    className="max-h-44 w-auto object-contain transition-transform duration-500 hover:scale-105"
+                    className="max-h-44 w-auto object-contain transition-transform duration-450 ease-cinema group-hover:scale-[1.02]"
                   />
                 </div>
               ))}
             </div>
-          </div>
+          </RevealSection>
 
           {/* Gold & Silver Sponsors */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <RevealSection delay={0.08} className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             <div className="space-y-4 text-center">
               <h2 className="text-xs font-semibold tracking-[0.3em] uppercase text-[#F2EEE8]">
                 GOLD SPONSOR
               </h2>
-              <div className="bg-[#0A0A0A] border border-[var(--border-hairline)] p-8 flex items-center justify-center min-h-[200px]">
+              <div className="group bg-[#0A0A0A] border border-[var(--border-hairline)] p-8 flex items-center justify-center min-h-[200px]">
                 <img
                   src="/Globus/s2.png"
                   alt="Gold Sponsor"
                   loading="lazy"
                   decoding="async"
-                  className="max-h-40 w-auto object-contain transition-transform duration-500 hover:scale-105"
+                  className="max-h-40 w-auto object-contain transition-transform duration-450 ease-cinema group-hover:scale-[1.02]"
                 />
               </div>
             </div>
@@ -138,17 +160,17 @@ const Globus = () => {
               <h2 className="text-xs font-semibold tracking-[0.3em] uppercase text-[#B5AFA6]">
                 SILVER SPONSOR
               </h2>
-              <div className="bg-[#0A0A0A] border border-[var(--border-hairline)] p-8 flex items-center justify-center min-h-[200px]">
+              <div className="group bg-[#0A0A0A] border border-[var(--border-hairline)] p-8 flex items-center justify-center min-h-[200px]">
                 <img
                   src="/Globus/s1.png"
                   alt="Silver Sponsor"
                   loading="lazy"
                   decoding="async"
-                  className="max-h-36 w-auto object-contain transition-transform duration-500 hover:scale-105"
+                  className="max-h-36 w-auto object-contain transition-transform duration-450 ease-cinema group-hover:scale-[1.02]"
                 />
               </div>
             </div>
-          </div>
+          </RevealSection>
         </div>
       </div>
 
@@ -171,30 +193,34 @@ const Globus = () => {
               <motion.button
                 key={track.path}
                 type="button"
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                viewport={VIEWPORT_ONCE}
+                transition={{
+                  duration: DURATION_REVEAL,
+                  delay: idx * 0.08,
+                  ease: CINEMA_EASE,
+                }}
                 onClick={() => navigate(track.path)}
-                className="group text-left bg-[#141414] border border-[var(--border-hairline)] hover:border-[#B92A2A] p-8 min-h-[300px] flex flex-col justify-between transition-colors duration-300"
+                className="group text-left bg-[#141414] border border-[var(--border-hairline)] hover:border-[#B92A2A] p-8 min-h-[300px] flex flex-col justify-between transition-colors duration-300 ease-cinema"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#B92A2A]">
                     TRACK {track.code}
                   </span>
-                  <span className="w-8 h-[1px] bg-[var(--border-hairline-strong)] group-hover:w-12 group-hover:bg-[#B92A2A] transition-all duration-300" />
+                  <span className="w-8 h-[1px] bg-[var(--border-hairline-strong)] group-hover:w-12 group-hover:bg-[#B92A2A] transition-all duration-250 ease-cinema" />
                 </div>
 
                 <div className="space-y-3 pt-10">
-                  <h3 className="font-editorial-serif text-3xl font-semibold text-[#F2EEE8]">
+                  <h3 className="font-editorial-serif text-3xl font-semibold text-[#F2EEE8] transition-transform duration-300 ease-cinema group-hover:-translate-y-[3px]">
                     {track.title}
                   </h3>
                   <p className="text-sm text-[#B5AFA6] font-light leading-relaxed">
                     {track.description}
                   </p>
-                  <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F2EEE8] pt-2 group-hover:text-[#B92A2A] transition-colors">
+                  <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F2EEE8] pt-2 group-hover:text-[#B92A2A] transition-colors duration-250">
                     <span>Learn more</span>
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-250 ease-cinema" />
                   </span>
                 </div>
               </motion.button>

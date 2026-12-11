@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import { CINEMA_EASE, DURATION_REVEAL } from "@/lib/motion";
 import homeData from "@/data/home.json";
 
 const UpcomingMovie = () => {
@@ -23,7 +24,7 @@ const UpcomingMovie = () => {
   return (
     <Link
       to="/films"
-      className="group relative block w-full max-w-sm bg-[#141414] border border-[var(--border-hairline)] hover:border-[#B92A2A]/75 transition-colors duration-300 overflow-hidden"
+      className="group relative block w-full max-w-sm bg-[#141414] border border-[var(--border-hairline)] hover:border-[#B92A2A]/75 transition-colors duration-300 ease-cinema overflow-hidden"
     >
       {/* Aspect spacer */}
       <img
@@ -44,17 +45,17 @@ const UpcomingMovie = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.55 }}
-          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          transition={{ duration: DURATION_REVEAL, ease: CINEMA_EASE }}
+          className="absolute inset-0 w-full h-full object-cover transition-transform duration-450 ease-cinema group-hover:scale-[1.03]"
         />
       </AnimatePresence>
 
       {/* Editorial Dark Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/35 to-transparent z-10" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/35 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-300 z-10" />
 
       {/* Caption Bar */}
       <div className="absolute inset-x-0 bottom-0 p-5 z-20 flex items-end justify-between gap-3">
-        <div>
+        <div className="transition-transform duration-300 ease-cinema group-hover:-translate-y-[3px]">
           <span className="inline-block text-[10px] font-semibold tracking-[0.26em] uppercase text-[#B92A2A] mb-1">
             UPCOMING PROJECT
           </span>
@@ -62,7 +63,7 @@ const UpcomingMovie = () => {
             Coming SOON !!
           </h3>
         </div>
-        <ArrowRight className="w-4 h-4 text-[#F2EEE8]/80 group-hover:text-[#B92A2A] group-hover:translate-x-1 transition-all shrink-0 mb-1" />
+        <ArrowRight className="w-4 h-4 text-[#F2EEE8]/80 group-hover:text-[#B92A2A] group-hover:translate-x-1 transition-all duration-250 ease-cinema shrink-0 mb-1" />
       </div>
     </Link>
   );

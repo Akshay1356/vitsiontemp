@@ -3,6 +3,7 @@ import { Instagram, Linkedin, Youtube, Mail, Send, ArrowUpRight } from "lucide-r
 import { toast } from "sonner";
 import EditorialPageHeader from "@/components/editorial/EditorialPageHeader";
 import SectionHeader from "@/components/editorial/SectionHeader";
+import { RevealSection } from "@/components/editorial/MotionPrimitives";
 
 const Contact = () => {
   const [name, setName] = useState("");
@@ -84,7 +85,7 @@ const Contact = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Channels */}
-          <div className="lg:col-span-5 space-y-6">
+          <RevealSection className="lg:col-span-5 space-y-6">
             <SectionHeader label="OFFICIAL CHANNELS" />
 
             <div className="divide-y divide-[var(--border-hairline)] border border-[var(--border-hairline)] bg-[#141414]">
@@ -94,10 +95,10 @@ const Contact = () => {
                   href={href}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
-                  className="group flex items-center justify-between gap-4 p-5 hover:bg-[#1a1818] transition-colors"
+                  className="group flex items-center justify-between gap-4 p-5 hover:bg-[#1a1818] transition-colors duration-250 ease-cinema"
                 >
                   <div className="flex items-center gap-4 min-w-0">
-                    <div className="w-10 h-10 bg-[#0A0A0A] border border-[var(--border-hairline)] group-hover:border-[#B92A2A] flex items-center justify-center text-[#B5AFA6] group-hover:text-[#B92A2A] transition-colors shrink-0">
+                    <div className="w-10 h-10 bg-[#0A0A0A] border border-[var(--border-hairline)] group-hover:border-[#B92A2A] flex items-center justify-center text-[#B5AFA6] group-hover:text-[#B92A2A] transition-colors duration-250 shrink-0">
                       <Icon className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
@@ -107,14 +108,14 @@ const Contact = () => {
                       <p className="text-sm text-[#F2EEE8] truncate mt-0.5">{detail}</p>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-[#B5AFA6] group-hover:text-[#B92A2A] shrink-0 transition-colors" />
+                  <ArrowUpRight className="w-4 h-4 text-[#B5AFA6] group-hover:text-[#B92A2A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all duration-250 ease-cinema" />
                 </a>
               ))}
             </div>
-          </div>
+          </RevealSection>
 
           {/* Right Column: Contact Form */}
-          <div className="lg:col-span-7 space-y-6">
+          <RevealSection delay={0.08} className="lg:col-span-7 space-y-6">
             <SectionHeader label="SEND A MESSAGE" />
 
             <div className="bg-[#141414] border border-[var(--border-hairline)] p-6 sm:p-10 space-y-6">
@@ -185,14 +186,16 @@ const Contact = () => {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="editorial-btn-primary w-full py-3.5 disabled:opacity-50"
+                  className="editorial-btn-primary w-full py-3.5 disabled:opacity-50 group"
                 >
                   <span>{loading ? "Sending..." : "Send Message"}</span>
-                  {!loading && <Send className="w-3.5 h-3.5" />}
+                  {!loading && (
+                    <Send className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-250 ease-cinema" />
+                  )}
                 </button>
               </form>
             </div>
-          </div>
+          </RevealSection>
         </div>
       </main>
     </div>

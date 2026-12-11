@@ -3,6 +3,12 @@ import { motion } from "framer-motion";
 import { Film } from "lucide-react";
 import EditorialPageHeader from "@/components/editorial/EditorialPageHeader";
 import SectionHeader from "@/components/editorial/SectionHeader";
+import { RevealSection } from "@/components/editorial/MotionPrimitives";
+import {
+  CINEMA_EASE,
+  DURATION_REVEAL,
+  VIEWPORT_ONCE,
+} from "@/lib/motion";
 
 interface TeamMember {
   id: number;
@@ -78,22 +84,26 @@ function TeamPortraitCard({
 }) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.45, delay: Math.min(index * 0.06, 0.25) }}
+      viewport={VIEWPORT_ONCE}
+      transition={{
+        duration: DURATION_REVEAL,
+        delay: Math.min(index * 0.08, 0.24),
+        ease: CINEMA_EASE,
+      }}
       onClick={onToggle}
       className="group cursor-pointer flex flex-col"
     >
       {/* Portrait Frame */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#141414] border border-[var(--border-hairline)] group-hover:border-[#B92A2A]/75 transition-colors duration-300">
+      <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#141414] border border-[var(--border-hairline)] group-hover:border-[#B92A2A]/75 transition-colors duration-300 ease-cinema">
         {member.image ? (
           <img
             src={member.image}
             alt={member.name}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03] grayscale-[15%] group-hover:grayscale-0"
+            className="w-full h-full object-cover object-top transition-transform duration-450 ease-cinema group-hover:scale-[1.025] grayscale-[15%] group-hover:grayscale-0"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
@@ -106,7 +116,7 @@ function TeamPortraitCard({
         {/* Favorite Film Overlay on Hover / Tap */}
         {member.favoriteFilm && (
           <div
-            className={`absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/90 to-transparent transition-opacity duration-300 ${
+            className={`absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/90 to-transparent transition-opacity duration-250 ease-cinema ${
               isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
             }`}
           >
@@ -123,7 +133,7 @@ function TeamPortraitCard({
 
       {/* Name & Role */}
       <div className="pt-4 space-y-1">
-        <h3 className="font-editorial-serif text-xl font-semibold text-[#F2EEE8] leading-snug">
+        <h3 className="font-editorial-serif text-xl font-semibold text-[#F2EEE8] leading-snug transition-transform duration-300 ease-cinema group-hover:-translate-y-[2px]">
           {member.name}
         </h3>
         <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#B92A2A]">
@@ -164,7 +174,10 @@ export default function Team() {
               />
             </div>
 
-            <div className="md:col-span-8 lg:col-span-6 space-y-3 border-l border-[var(--border-hairline)] pl-6 md:pl-8">
+            <RevealSection
+              delay={0.08}
+              className="md:col-span-8 lg:col-span-6 space-y-3 border-l border-[var(--border-hairline)] pl-6 md:pl-8"
+            >
               <span className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#B92A2A]">
                 MENTORSHIP &amp; GUIDANCE
               </span>
@@ -177,7 +190,7 @@ export default function Team() {
                   {facultyCoordinator.favoriteFilm}
                 </span>
               </p>
-            </div>
+            </RevealSection>
           </div>
         </section>
 

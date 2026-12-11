@@ -93,16 +93,15 @@ export const StaggeredMenu = ({
 
         const tl = gsap.timeline({ paused: true });
 
-        // Panel Expansion - The Festember "Corner Growth"
-        // Uses cubic-bezier for that organic "pop" feel
+        // Panel Expansion - smooth, understated
         tl.to(panel, {
             scale: 1,
             opacity: 1,
-            duration: 0.8,
-            ease: "power3.inOut" // Or a custom bezier like cubic-bezier(0.76, 0, 0.24, 1)
+            duration: 0.45,
+            ease: "power3.out"
         });
 
-        const itemsStart = 0.35; // Start showing items halfway through panel expansion
+        const itemsStart = 0.18;
 
         if (itemEls.length) {
             tl.to(
@@ -110,9 +109,9 @@ export const StaggeredMenu = ({
                 {
                     yPercent: 0,
                     opacity: 1,
-                    duration: 0.8,
+                    duration: 0.45,
                     ease: 'power3.out',
-                    stagger: { each: 0.06, from: 'start' }
+                    stagger: { each: 0.04, from: 'start' }
                 },
                 itemsStart
             );
@@ -120,20 +119,20 @@ export const StaggeredMenu = ({
                 tl.to(
                     numberEls,
                     {
-                        duration: 0.6,
+                        duration: 0.4,
                         ease: 'power2.out',
                         '--sm-num-opacity': 1,
-                        stagger: { each: 0.08, from: 'start' }
+                        stagger: { each: 0.05, from: 'start' }
                     },
-                    itemsStart + 0.1
+                    itemsStart + 0.08
                 );
             }
         }
 
         if (socialTitle || socialLinks.length) {
-            const socialsStart = itemsStart + 0.4;
+            const socialsStart = itemsStart + 0.22;
             if (socialTitle) {
-                tl.to(socialTitle, { opacity: 1, duration: 0.5 }, socialsStart);
+                tl.to(socialTitle, { opacity: 1, duration: 0.35 }, socialsStart);
             }
             if (socialLinks.length) {
                 tl.to(
@@ -141,9 +140,9 @@ export const StaggeredMenu = ({
                     {
                         y: 0,
                         opacity: 1,
-                        duration: 0.5,
-                        stagger: 0.05,
-                        ease: 'back.out(1.5)'
+                        duration: 0.35,
+                        stagger: 0.04,
+                        ease: 'power3.out'
                     },
                     socialsStart
                 );
@@ -182,8 +181,8 @@ export const StaggeredMenu = ({
         closeTweenRef.current = gsap.to(panel, {
             scale: 0,
             opacity: 0,
-            duration: 0.5,
-            ease: 'power3.in', // Fast retraction
+            duration: 0.35,
+            ease: 'power3.in',
             overwrite: 'auto',
             onComplete: () => {
                 const itemEls = Array.from(panel.querySelectorAll('.sm-panel-itemLabel'));
@@ -449,7 +448,7 @@ export const StaggeredMenu = ({
                                                 href={s.link}
                                                 target="_blank"
                                                 rel="noopener noreferrer"
-                                                className={`sm-socials-link transition-transform hover:scale-110 duration-300 ${colorClass}`}
+                                                className={`sm-socials-link transition-colors duration-250 ${colorClass}`}
                                                 style={{ pointerEvents: 'auto', display: 'flex', alignItems: 'center' }}
                                                 title={s.label}
                                             >

@@ -79,6 +79,13 @@ export default {
         serif: ["'Playfair Display'", "Georgia", "serif"],
         sans: ["'Inter'", "system-ui", "sans-serif"],
       },
+      transitionDuration: {
+        "250": "250ms",
+        "450": "450ms",
+      },
+      transitionTimingFunction: {
+        cinema: "cubic-bezier(0.22, 1, 0.36, 1)",
+      },
       backgroundImage: {
         "gradient-radial": "radial-gradient(ellipse at center, var(--tw-gradient-stops))",
       },

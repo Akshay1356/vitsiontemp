@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { MotionConfig } from "framer-motion";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import SmoothScroll from "./components/SmoothScroll";
@@ -8,6 +9,7 @@ import Index from "./pages/Index"; // Keep Index eager for fast LCP
 import NotFound from "./pages/NotFound";
 import Layout from "./components/Layout";
 import ScrollToTop from "./components/ScrollToTop";
+import SiteLoader from "./components/editorial/SiteLoader";
 import { routeLoaders } from "./lib/routeLoaders";
 
 const Events = lazy(routeLoaders['/events']);
@@ -25,36 +27,39 @@ const OnlineEvents = lazy(routeLoaders['/online-events']);
 
 const App = () => {
   return (
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <SmoothScroll />
-        <ScrollToTop />
-        <Layout>
-          <Suspense fallback={<div className="min-h-screen bg-black" />}>
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/globus" element={<Globus />} />
-              <Route path="/events" element={<Events />} />
-              <Route path="/events/2025-26" element={<Events25_26 />} />
-              <Route path="/films" element={<Films />} />
-              <Route path="/gallery" element={<Gallery />} />
-              <Route path="/team" element={<Team />} />
+    <MotionConfig reducedMotion="user" transition={{ ease: [0.22, 1, 0.36, 1], duration: 0.55 }}>
+      <SiteLoader />
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <SmoothScroll />
+          <ScrollToTop />
+          <Layout>
+            <Suspense fallback={<div className="min-h-screen bg-[#0A0A0A]" />}>
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/globus" element={<Globus />} />
+                <Route path="/events" element={<Events />} />
+                <Route path="/events/2025-26" element={<Events25_26 />} />
+                <Route path="/films" element={<Films />} />
+                <Route path="/gallery" element={<Gallery />} />
+                <Route path="/team" element={<Team />} />
 
-              <Route path="/workshop" element={<Workshop />} />
-              <Route path="/main-events" element={<FlagshipEvents />} />
-              <Route path="/online-events" element={<OnlineEvents />} />
+                <Route path="/workshop" element={<Workshop />} />
+                <Route path="/main-events" element={<FlagshipEvents />} />
+                <Route path="/online-events" element={<OnlineEvents />} />
 
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/admin" element={<Admin />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/admin" element={<Admin />} />
 
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Suspense>
-        </Layout>
-      </BrowserRouter>
-    </TooltipProvider>
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </Suspense>
+          </Layout>
+        </BrowserRouter>
+      </TooltipProvider>
+    </MotionConfig>
   );
 };
 

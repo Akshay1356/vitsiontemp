@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
+import { CINEMA_EASE, DURATION_FAST } from "@/lib/motion";
 
 interface EventModalProps {
   isOpen: boolean;
@@ -43,15 +44,16 @@ const EventModal: React.FC<EventModalProps> = ({ isOpen, onClose, title, images 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: DURATION_FAST, ease: CINEMA_EASE }}
             onClick={onClose}
             className="absolute inset-0 bg-black/85 backdrop-blur-sm cursor-pointer"
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.97, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 16 }}
-            transition={{ duration: 0.25 }}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: DURATION_FAST, ease: CINEMA_EASE }}
             className="relative w-[95vw] max-w-6xl max-h-[92vh] bg-[#141414] border border-[var(--border-hairline-strong)] overflow-hidden shadow-2xl flex flex-col pointer-events-auto"
           >
             <div className="flex items-center justify-between p-5 sm:p-6 border-b border-[var(--border-hairline)] bg-[#0A0A0A] shrink-0">
@@ -67,7 +69,7 @@ const EventModal: React.FC<EventModalProps> = ({ isOpen, onClose, title, images 
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="w-10 h-10 bg-[#141414] border border-[var(--border-hairline-strong)] flex items-center justify-center hover:bg-[#B92A2A] hover:border-[#B92A2A] transition-colors text-[#F2EEE8] shrink-0 ml-4"
+                className="w-10 h-10 bg-[#141414] border border-[var(--border-hairline-strong)] flex items-center justify-center hover:bg-[#B92A2A] hover:border-[#B92A2A] transition-colors duration-250 text-[#F2EEE8] shrink-0 ml-4"
               >
                 <X className="w-4 h-4" />
               </button>

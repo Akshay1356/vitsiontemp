@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Youtube, Instagram, Linkedin, Clapperboard } from 'lucide-react';
 import { cn } from "@/lib/utils";
@@ -33,9 +34,24 @@ const socialLinks = [
 const FloatingDockNav = () => {
     const navigate = useNavigate();
     const location = useLocation();
+    const [scrolled, setScrolled] = useState(false);
+
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 24);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
 
     return (
-        <header className="fixed top-0 left-0 right-0 z-50 hidden md:block bg-[#0A0A0A]/90 backdrop-blur-md border-b border-[var(--border-hairline)]">
+        <header
+            className={cn(
+                "fixed top-0 left-0 right-0 z-50 hidden md:block border-b transition-colors duration-300 ease-cinema",
+                scrolled
+                    ? "bg-[#0A0A0A]/92 backdrop-blur-md border-[var(--border-hairline)]"
+                    : "bg-transparent border-transparent"
+            )}
+        >
             <div className="max-w-[1440px] mx-auto px-10 lg:px-16 h-[74px] flex items-center justify-between">
                 {/* Left: Brand */}
                 <button
@@ -46,7 +62,7 @@ const FloatingDockNav = () => {
                     <img
                         src="/vitsion%20white.webp"
                         alt="Vitsion Logo"
-                        className="w-9 h-9 object-contain opacity-95 group-hover:opacity-100 transition-opacity"
+                        className="w-9 h-9 object-contain opacity-95 group-hover:opacity-100 transition-opacity duration-250"
                     />
                     <div className="flex flex-col leading-none">
                         <span className="text-sm font-extrabold tracking-[0.24em] text-[#F2EEE8] uppercase">
@@ -76,16 +92,19 @@ const FloatingDockNav = () => {
                                 onMouseEnter={() => prefetchRoute(link.path)}
                                 onFocus={() => prefetchRoute(link.path)}
                                 className={cn(
-                                    "relative py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] transition-colors duration-200",
+                                    "relative py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] transition-colors duration-250 group",
                                     isActive
                                         ? "text-[#F2EEE8]"
                                         : "text-[#B5AFA6] hover:text-[#F2EEE8]"
                                 )}
                             >
                                 {link.label}
-                                {isActive && (
-                                    <span className="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#B92A2A]" />
-                                )}
+                                <span
+                                    className={cn(
+                                        "absolute left-0 right-0 -bottom-0.5 h-[2px] bg-[#B92A2A] transition-opacity duration-250",
+                                        isActive ? "opacity-100" : "opacity-0 group-hover:opacity-60"
+                                    )}
+                                />
                             </button>
                         );
                     })}
@@ -101,7 +120,7 @@ const FloatingDockNav = () => {
                             rel="noopener noreferrer"
                             aria-label={label}
                             title={label}
-                            className="w-7 h-7 border border-[var(--border-hairline-strong)] bg-[#141414] flex items-center justify-center text-[#B5AFA6] hover:text-[#F2EEE8] hover:border-[#B92A2A] hover:bg-[#B92A2A]/15 transition-all duration-200"
+                            className="w-7 h-7 border border-[var(--border-hairline-strong)] bg-[#141414]/80 flex items-center justify-center text-[#B5AFA6] hover:text-[#F2EEE8] hover:border-[#B92A2A] hover:bg-[#B92A2A]/15 transition-colors duration-250"
                         >
                             <Icon className="w-3.5 h-3.5" />
                         </a>

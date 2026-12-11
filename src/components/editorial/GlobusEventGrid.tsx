@@ -3,6 +3,11 @@ import { motion } from "framer-motion";
 import { Calendar, Clock, MapPin, ArrowUpRight, Info } from "lucide-react";
 import GlobusFooter from "@/components/GlobusFooter";
 import EditorialPageHeader from "@/components/editorial/EditorialPageHeader";
+import {
+  CINEMA_EASE,
+  DURATION_REVEAL,
+  VIEWPORT_ONCE,
+} from "@/lib/motion";
 import EventModal from "@/pages/GlobusEvents/EventModal";
 
 export interface GlobusEventItem {
@@ -56,11 +61,15 @@ const GlobusEventGrid = ({
           {items.map((item, idx) => (
             <motion.article
               key={item.id}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.45, delay: Math.min(idx * 0.08, 0.3) }}
-              className="group bg-[#141414] border border-[var(--border-hairline)] hover:border-[#B92A2A]/70 transition-colors duration-300 flex flex-col"
+              viewport={VIEWPORT_ONCE}
+              transition={{
+                duration: DURATION_REVEAL,
+                delay: Math.min((idx % 3) * 0.08, 0.24),
+                ease: CINEMA_EASE,
+              }}
+              className="group bg-[#141414] border border-[var(--border-hairline)] hover:border-[#B92A2A]/70 transition-colors duration-300 ease-cinema flex flex-col"
             >
               {/* Poster Frame */}
               <div className="relative aspect-[4/3] w-full bg-[#0A0A0A] border-b border-[var(--border-hairline)] overflow-hidden p-3 flex items-center justify-center">
@@ -69,7 +78,7 @@ const GlobusEventGrid = ({
                   alt={item.title}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="w-full h-full object-contain transition-transform duration-450 ease-cinema group-hover:scale-[1.02]"
                 />
               </div>
 
@@ -92,7 +101,7 @@ const GlobusEventGrid = ({
                 </div>
 
                 <div>
-                  <h2 className="font-editorial-serif text-2xl font-semibold text-[#F2EEE8] leading-snug">
+                  <h2 className="font-editorial-serif text-2xl font-semibold text-[#F2EEE8] leading-snug transition-transform duration-300 ease-cinema group-hover:-translate-y-[3px]">
                     {item.title}
                   </h2>
                   <p className="text-sm text-[#B5AFA6] font-light leading-relaxed mt-2">
@@ -114,10 +123,10 @@ const GlobusEventGrid = ({
                     href="https://eventhubcc.vit.ac.in/EventHub/login"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="editorial-btn-primary w-full"
+                    className="editorial-btn-primary w-full group/btn"
                   >
                     <span>Register Now</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
+                    <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-250 ease-cinema" />
                   </a>
                 </div>
               </div>

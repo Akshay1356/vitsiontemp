@@ -35,7 +35,7 @@ const Gallery = () => {
         <Masonry
           items={galleryItems}
           scaleOnHover={true}
-          hoverScale={1.03}
+          hoverScale={1.02}
           colorShiftOnHover={false}
         />
       </main>

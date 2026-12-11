@@ -5,6 +5,12 @@ import UpcomingMovie from "@/components/UpcomingMovie";
 import EditorialPageHeader from "@/components/editorial/EditorialPageHeader";
 import SectionHeader from "@/components/editorial/SectionHeader";
 import FilmDetailModal, { type EditorialFilm } from "@/components/editorial/FilmDetailModal";
+import { RevealSection } from "@/components/editorial/MotionPrimitives";
+import {
+  CINEMA_EASE,
+  DURATION_REVEAL,
+  VIEWPORT_ONCE,
+} from "@/lib/motion";
 import rawFilmsData from "@/data/films.json";
 
 const filmsData = rawFilmsData as { row1: EditorialFilm[]; row2: EditorialFilm[] };
@@ -28,7 +34,7 @@ export default function Films() {
         <section className="mb-20">
           <SectionHeader label="UPCOMING PROJECTS" className="mb-8" />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-[#141414] border border-[var(--border-hairline)] p-6 sm:p-10">
+          <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-[#141414] border border-[var(--border-hairline)] p-6 sm:p-10">
             <div className="lg:col-span-5 flex justify-center lg:justify-start">
               <UpcomingMovie />
             </div>
@@ -54,7 +60,7 @@ export default function Films() {
                 </a>
               </div>
             </div>
-          </div>
+          </RevealSection>
         </section>
 
         {/* Now Showing / Film Catalogue */}
@@ -65,12 +71,16 @@ export default function Films() {
             {allFilms.map((film, idx) => (
               <motion.article
                 key={film.title}
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.45, delay: Math.min(idx * 0.08, 0.25) }}
+                viewport={VIEWPORT_ONCE}
+                transition={{
+                  duration: DURATION_REVEAL,
+                  delay: Math.min(idx * 0.08, 0.24),
+                  ease: CINEMA_EASE,
+                }}
                 onClick={() => setSelectedFilm(film)}
-                className="group cursor-pointer bg-[#141414] border border-[var(--border-hairline)] hover:border-[#B92A2A]/75 transition-colors duration-300 flex flex-col"
+                className="group cursor-pointer bg-[#141414] border border-[var(--border-hairline)] hover:border-[#B92A2A]/75 transition-colors duration-300 ease-cinema flex flex-col"
               >
                 {/* Poster Thumbnail */}
                 <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#0A0A0A] border-b border-[var(--border-hairline)]">
@@ -79,11 +89,11 @@ export default function Films() {
                     alt={film.title}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 brightness-90 group-hover:brightness-100"
+                    className="w-full h-full object-cover object-center transition-transform duration-450 ease-cinema group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-80" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-75 group-hover:opacity-95 transition-opacity duration-300" />
 
-                  <span className="absolute bottom-3 right-3 w-9 h-9 border border-white/40 bg-[#0A0A0A]/80 group-hover:border-[#B92A2A] group-hover:bg-[#B92A2A] flex items-center justify-center transition-colors duration-200">
+                  <span className="absolute bottom-3 right-3 w-9 h-9 border border-white/40 bg-[#0A0A0A]/80 group-hover:border-[#B92A2A] group-hover:bg-[#B92A2A] flex items-center justify-center transition-colors duration-250">
                     <Play className="w-3.5 h-3.5 fill-[#F2EEE8] text-[#F2EEE8] ml-0.5" />
                   </span>
                 </div>
@@ -93,7 +103,7 @@ export default function Films() {
                   <span className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#B92A2A]">
                     SHORT FILM
                   </span>
-                  <h3 className="font-editorial-serif text-xl font-semibold text-[#F2EEE8] leading-snug">
+                  <h3 className="font-editorial-serif text-xl font-semibold text-[#F2EEE8] leading-snug transition-transform duration-300 ease-cinema group-hover:-translate-y-[3px]">
                     {film.title}
                   </h3>
                   <p className="text-[11px] uppercase tracking-[0.18em] text-[#B5AFA6]">

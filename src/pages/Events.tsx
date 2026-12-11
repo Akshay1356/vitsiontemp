@@ -2,6 +2,7 @@ import FlowingMenu from "@/components/FlowingMenu";
 import EventAnnouncement from "@/components/EventAnnouncement";
 import EditorialPageHeader from "@/components/editorial/EditorialPageHeader";
 import SectionHeader from "@/components/editorial/SectionHeader";
+import { RevealSection } from "@/components/editorial/MotionPrimitives";
 
 const Events = () => {
   return (
@@ -22,7 +23,9 @@ const Events = () => {
             action={{ label: "EXPLORE GLOBUS", to: "/globus" }}
             className="mb-8"
           />
-          <EventAnnouncement />
+          <RevealSection>
+            <EventAnnouncement />
+          </RevealSection>
         </section>
 
         {/* Season Archives */}
@@ -32,15 +35,17 @@ const Events = () => {
             action={{ label: "VIEW 2025-26 EVENTS", to: "/events/2025-26" }}
             className="mb-8"
           />
-          <FlowingMenu
-            items={[
-              {
-                link: "/events/2025-26",
-                text: "2025-26",
-                image: "/Events/Shortfilm.webp",
-              },
-            ]}
-          />
+          <RevealSection delay={0.06}>
+            <FlowingMenu
+              items={[
+                {
+                  link: "/events/2025-26",
+                  text: "2025-26",
+                  image: "/Events/Shortfilm.webp",
+                },
+              ]}
+            />
+          </RevealSection>
         </section>
       </div>
     </div>
