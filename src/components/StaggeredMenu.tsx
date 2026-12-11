@@ -1,469 +1,399 @@
-// @ts-nocheck
-import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import gsap from 'gsap';
-import { Instagram, Youtube, Facebook, Twitter, Clapperboard, Linkedin, X } from 'lucide-react';
-import './StaggeredMenu.css';
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { Instagram, Youtube, Facebook, Twitter, Clapperboard, Linkedin, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { CINEMA_EASE } from "@/lib/motion";
+import { routeLoaders } from "@/lib/routeLoaders";
+import "./StaggeredMenu.css";
 
-export const StaggeredMenu = ({
-    position = 'right',
-    colors = ['#B19EEF', '#5227FF'],
-    items = [],
-    socialItems = [],
-    displaySocials = true,
-    displayItemNumbering = false,
-    className,
-    logoUrl = '/vitsion_new_logo.webp',
-    hideLogo = false,
-    menuButtonColor = '#fff',
-    openMenuButtonColor = '#fff',
-    accentColor = '#5227FF',
-    changeMenuColorOnOpen = true,
-    isFixed = false,
-    closeOnClickAway = true,
-    onMenuOpen,
-    onMenuClose
+interface MenuItem {
+  label: string;
+  ariaLabel?: string;
+  link: string;
+}
+
+interface SocialItem {
+  label: string;
+  link: string;
+}
+
+interface StaggeredMenuProps {
+  position?: "left" | "right";
+  colors?: string[];
+  items?: MenuItem[];
+  socialItems?: SocialItem[];
+  displaySocials?: boolean;
+  displayItemNumbering?: boolean;
+  className?: string;
+  logoUrl?: string;
+  hideLogo?: boolean;
+  menuButtonColor?: string;
+  openMenuButtonColor?: string;
+  accentColor?: string;
+  changeMenuColorOnOpen?: boolean;
+  isFixed?: boolean;
+  closeOnClickAway?: boolean;
+  onMenuOpen?: () => void;
+  onMenuClose?: () => void;
+}
+
+const prefetchedRoutes = new Set<string>();
+function prefetchRoute(path: string) {
+  if (prefetchedRoutes.has(path)) return;
+  const loader = routeLoaders[path as keyof typeof routeLoaders];
+  if (loader) {
+    prefetchedRoutes.add(path);
+    loader().catch(() => prefetchedRoutes.delete(path));
+  }
+}
+
+function getSocialIcon(label: string) {
+  switch (label.toLowerCase()) {
+    case "instagram":
+      return Instagram;
+    case "facebook":
+      return Facebook;
+    case "youtube":
+      return Youtube;
+    case "twitter":
+    case "x":
+      return Twitter;
+    case "letterbox":
+    case "letterboxd":
+      return Clapperboard;
+    case "linkedin":
+    case "linked in":
+      return Linkedin;
+    default:
+      return null;
+  }
+}
+
+function isRouteActive(pathname: string, link: string) {
+  if (link === "/") return pathname === "/";
+  if (link === "/globus") {
+    return ["/globus", "/online-events", "/main-events", "/workshop"].some((p) =>
+      pathname.startsWith(p)
+    );
+  }
+  return pathname.startsWith(link);
+}
+
+export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
+  items = [],
+  socialItems = [],
+  displaySocials = true,
+  className = "",
+  logoUrl = "/vitsion white.webp",
+  hideLogo = false,
+  onMenuOpen,
+  onMenuClose,
 }) => {
-    const navigate = useNavigate();
-    const [open, setOpen] = useState(false);
-    const openRef = useRef(false);
-    const panelRef = useRef(null);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-    const plusHRef = useRef(null);
-    const plusVRef = useRef(null);
-    const iconRef = useRef(null);
-    const textInnerRef = useRef(null);
-    const textWrapRef = useRef(null);
-    const [textLines, setTextLines] = useState(['Menu', 'Close']);
+  const toggleBtnRef = useRef<HTMLButtonElement>(null);
+  const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
-    const openTlRef = useRef(null);
-    const closeTweenRef = useRef(null);
-    const spinTweenRef = useRef(null);
-    const textCycleAnimRef = useRef(null);
-    const colorTweenRef = useRef(null);
-    const toggleBtnRef = useRef(null);
-    const busyRef = useRef(false);
-    const itemEntranceTweenRef = useRef(null);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-    useLayoutEffect(() => {
-        const ctx = gsap.context(() => {
-            const panel = panelRef.current;
-            const textInner = textInnerRef.current;
-            if (!panel || !textInner) return;
+  const closeMenu = useCallback(
+    (restoreFocus = false) => {
+      setOpen((prev) => {
+        if (!prev) return prev;
+        onMenuClose?.();
+        return false;
+      });
+      if (restoreFocus) {
+        window.setTimeout(() => toggleBtnRef.current?.focus(), 20);
+      }
+    },
+    [onMenuClose]
+  );
 
-            // Initialize panel: scale 0 from corner
-            const origin = position === 'left' ? 'top left' : 'top right';
-            gsap.set(panel, { scale: 0, opacity: 0, transformOrigin: origin });
+  const openMenu = useCallback(() => {
+    setOpen(true);
+    onMenuOpen?.();
+  }, [onMenuOpen]);
 
-            gsap.set(textInner, { yPercent: 0 });
-            if (toggleBtnRef.current) gsap.set(toggleBtnRef.current, { color: menuButtonColor });
-        });
-        return () => ctx.revert();
-    }, [menuButtonColor, position]);
+  // Close menu if route changes externally
+  useEffect(() => {
+    setOpen(false);
+  }, [location.pathname]);
 
-    const buildOpenTimeline = useCallback(() => {
-        const panel = panelRef.current;
-        if (!panel) return null;
+  // Lock body scroll & manage Escape + focus trap while open
+  useEffect(() => {
+    if (!open) return;
 
-        openTlRef.current?.kill();
-        if (closeTweenRef.current) {
-            closeTweenRef.current.kill();
-            closeTweenRef.current = null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const focusTimer = window.setTimeout(() => {
+      closeBtnRef.current?.focus();
+    }, 40);
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeMenu(true);
+        return;
+      }
+
+      if (e.key === "Tab" && overlayRef.current) {
+        const focusable = Array.from(
+          overlayRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
         }
-        itemEntranceTweenRef.current?.kill();
+      }
+    };
 
-        const itemEls = Array.from(panel.querySelectorAll('.sm-panel-itemLabel'));
-        const numberEls = Array.from(panel.querySelectorAll('.sm-panel-list[data-numbering] .sm-panel-item'));
-        const socialTitle = panel.querySelector('.sm-socials-title');
-        const socialLinks = Array.from(panel.querySelectorAll('.sm-socials-link'));
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      window.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open, closeMenu]);
 
-        // Reset items for entrance
-        if (itemEls.length) {
-            gsap.set(itemEls, { yPercent: 120, opacity: 0 });
-        }
-        if (numberEls.length) {
-            gsap.set(numberEls, { '--sm-num-opacity': 0 });
-        }
-        if (socialTitle) {
-            gsap.set(socialTitle, { opacity: 0 });
-        }
-        if (socialLinks.length) {
-            gsap.set(socialLinks, { y: 20, opacity: 0 });
-        }
+  const handleNavigate = (link: string) => {
+    if (link.startsWith("#")) {
+      closeMenu();
+      return;
+    }
+    navigate(link);
+    closeMenu();
+  };
 
-        const tl = gsap.timeline({ paused: true });
-
-        // Panel Expansion - smooth, understated
-        tl.to(panel, {
-            scale: 1,
-            opacity: 1,
-            duration: 0.45,
-            ease: "power3.out"
-        });
-
-        const itemsStart = 0.18;
-
-        if (itemEls.length) {
-            tl.to(
-                itemEls,
-                {
-                    yPercent: 0,
-                    opacity: 1,
-                    duration: 0.45,
-                    ease: 'power3.out',
-                    stagger: { each: 0.04, from: 'start' }
-                },
-                itemsStart
-            );
-            if (numberEls.length) {
-                tl.to(
-                    numberEls,
-                    {
-                        duration: 0.4,
-                        ease: 'power2.out',
-                        '--sm-num-opacity': 1,
-                        stagger: { each: 0.05, from: 'start' }
-                    },
-                    itemsStart + 0.08
-                );
-            }
-        }
-
-        if (socialTitle || socialLinks.length) {
-            const socialsStart = itemsStart + 0.22;
-            if (socialTitle) {
-                tl.to(socialTitle, { opacity: 1, duration: 0.35 }, socialsStart);
-            }
-            if (socialLinks.length) {
-                tl.to(
-                    socialLinks,
-                    {
-                        y: 0,
-                        opacity: 1,
-                        duration: 0.35,
-                        stagger: 0.04,
-                        ease: 'power3.out'
-                    },
-                    socialsStart
-                );
-            }
-        }
-
-        openTlRef.current = tl;
-        return tl;
-    }, []);
-
-    const playOpen = useCallback(() => {
-        if (busyRef.current) return;
-        busyRef.current = true;
-        const tl = buildOpenTimeline();
-        if (tl) {
-            tl.eventCallback('onComplete', () => {
-                busyRef.current = false;
-            });
-            tl.play(0);
-        } else {
-            busyRef.current = false;
-        }
-    }, [buildOpenTimeline]);
-
-    const playClose = useCallback(() => {
-        openTlRef.current?.kill();
-        openTlRef.current = null;
-        itemEntranceTweenRef.current?.kill();
-
-        const panel = panelRef.current;
-        if (!panel) return;
-
-        closeTweenRef.current?.kill();
-
-        // Reverse expansion
-        closeTweenRef.current = gsap.to(panel, {
-            scale: 0,
-            opacity: 0,
-            duration: 0.35,
-            ease: 'power3.in',
-            overwrite: 'auto',
-            onComplete: () => {
-                const itemEls = Array.from(panel.querySelectorAll('.sm-panel-itemLabel'));
-                if (itemEls.length) {
-                    gsap.set(itemEls, { yPercent: 120, opacity: 0 });
-                }
-                const numberEls = Array.from(panel.querySelectorAll('.sm-panel-list[data-numbering] .sm-panel-item'));
-                if (numberEls.length) {
-                    gsap.set(numberEls, { '--sm-num-opacity': 0 });
-                }
-                const socialTitle = panel.querySelector('.sm-socials-title');
-                const socialLinks = Array.from(panel.querySelectorAll('.sm-socials-link'));
-                if (socialTitle) gsap.set(socialTitle, { opacity: 0 });
-                if (socialLinks.length) gsap.set(socialLinks, { y: 20, opacity: 0 });
-                busyRef.current = false;
-            }
-        });
-    }, [position]);
-
-    const animateIcon = useCallback(opening => {
-        const icon = iconRef.current;
-        if (!icon) return;
-        spinTweenRef.current?.kill();
-        if (opening) {
-            spinTweenRef.current = gsap.to(icon, { rotate: 225, duration: 0.8, ease: 'power4.out', overwrite: 'auto' });
-        } else {
-            spinTweenRef.current = gsap.to(icon, { rotate: 0, duration: 0.35, ease: 'power3.inOut', overwrite: 'auto' });
-        }
-    }, []);
-
-    const animateColor = useCallback(
-        opening => {
-            const btn = toggleBtnRef.current;
-            if (!btn) return;
-            colorTweenRef.current?.kill();
-            if (changeMenuColorOnOpen) {
-                const targetColor = opening ? openMenuButtonColor : menuButtonColor;
-                colorTweenRef.current = gsap.to(btn, {
-                    color: targetColor,
-                    delay: 0.18,
-                    duration: 0.3,
-                    ease: 'power2.out'
-                });
-            } else {
-                gsap.set(btn, { color: menuButtonColor });
-            }
-        },
-        [openMenuButtonColor, menuButtonColor, changeMenuColorOnOpen]
-    );
-
-    React.useEffect(() => {
-        if (toggleBtnRef.current) {
-            if (changeMenuColorOnOpen) {
-                const targetColor = openRef.current ? openMenuButtonColor : menuButtonColor;
-                gsap.set(toggleBtnRef.current, { color: targetColor });
-            } else {
-                gsap.set(toggleBtnRef.current, { color: menuButtonColor });
-            }
-        }
-    }, [changeMenuColorOnOpen, menuButtonColor, openMenuButtonColor]);
-
-    const animateText = useCallback(opening => {
-        const inner = textInnerRef.current;
-        if (!inner) return;
-        textCycleAnimRef.current?.kill();
-
-        const currentLabel = opening ? 'Menu' : 'Close';
-        const targetLabel = opening ? 'Close' : 'Menu';
-        const cycles = 3;
-        const seq = [currentLabel];
-        let last = currentLabel;
-        for (let i = 0; i < cycles; i++) {
-            last = last === 'Menu' ? 'Close' : 'Menu';
-            seq.push(last);
-        }
-        if (last !== targetLabel) seq.push(targetLabel);
-        seq.push(targetLabel);
-        setTextLines(seq);
-
-        gsap.set(inner, { yPercent: 0 });
-        const lineCount = seq.length;
-        const finalShift = ((lineCount - 1) / lineCount) * 100;
-        textCycleAnimRef.current = gsap.to(inner, {
-            yPercent: -finalShift,
-            duration: 0.5 + lineCount * 0.07,
-            ease: 'power4.out'
-        });
-    }, []);
-
-    const toggleMenu = useCallback(() => {
-        const target = !openRef.current;
-        openRef.current = target;
-        setOpen(target);
-        if (target) {
-            onMenuOpen?.();
-            playOpen();
-        } else {
-            onMenuClose?.();
-            playClose();
-        }
-        animateIcon(target);
-        animateColor(target);
-        animateText(target);
-    }, [playOpen, playClose, animateIcon, animateColor, animateText, onMenuOpen, onMenuClose]);
-
-    const closeMenu = useCallback(() => {
-        if (openRef.current) {
-            openRef.current = false;
-            setOpen(false);
-            onMenuClose?.();
-            playClose();
-            animateIcon(false);
-            animateColor(false);
-            animateText(false);
-        }
-    }, [playClose, animateIcon, animateColor, animateText, onMenuClose]);
-
-    React.useEffect(() => {
-        if (!closeOnClickAway || !open) return;
-
-        const handleClickOutside = event => {
-            if (
-                panelRef.current &&
-                !panelRef.current.contains(event.target) &&
-                toggleBtnRef.current &&
-                !toggleBtnRef.current.contains(event.target)
-            ) {
-                closeMenu();
-            }
-        };
-
-        document.addEventListener('mousedown', handleClickOutside);
-        return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, [closeOnClickAway, open, closeMenu]);
-
-    return (
-        <div
-            className={(className ? className + ' ' : '') + 'staggered-menu-wrapper' + (isFixed ? ' fixed-wrapper' : '')}
-            style={accentColor ? { ['--sm-accent']: accentColor } : undefined}
-            data-position={position}
-            data-open={open || undefined}
+  return (
+    <div className={cn("md:hidden", className)}>
+      {/* Fixed Mobile Header Bar */}
+      <header
+        aria-label="Mobile navigation header"
+        className={cn(
+          "pointer-events-auto fixed top-0 left-0 right-0 z-50 h-[74px] px-5 flex items-center justify-between border-b transition-colors duration-300 ease-cinema pt-[env(safe-area-inset-top)]",
+          scrolled
+            ? "bg-[#0A0A0A]/92 backdrop-blur-md border-[var(--border-hairline)]"
+            : "bg-transparent border-transparent"
+        )}
+      >
+        <button
+          type="button"
+          onClick={() => {
+            if (!hideLogo) navigate("/");
+          }}
+          aria-label="VITSION Home"
+          className={cn(
+            "flex items-center gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B92A2A]",
+            hideLogo && "pointer-events-none opacity-0"
+          )}
         >
+          <img
+            src={logoUrl || "/vitsion white.webp"}
+            alt="Vitsion Logo"
+            className="w-8 h-8 object-contain"
+            draggable={false}
+          />
+          <div className="flex flex-col leading-none">
+            <span className="text-sm font-extrabold tracking-[0.24em] text-[#F2EEE8] uppercase">
+              VITSION
+            </span>
+            <span className="text-[8px] font-medium tracking-[0.26em] text-[#B5AFA6] uppercase mt-1">
+              VIT CHENNAI
+            </span>
+          </div>
+        </button>
 
-            <header className="staggered-menu-header" aria-label="Main navigation header" style={{ pointerEvents: 'none' }}>
-                <div
-                    className="sm-logo"
-                    aria-label="Logo"
-                    style={{ pointerEvents: hideLogo ? 'none' : 'auto', cursor: hideLogo ? 'default' : 'pointer', opacity: hideLogo ? 0 : '', visibility: hideLogo ? 'hidden' : 'visible' }}
-                    onClick={() => { if (!hideLogo) navigate('/'); }}
-                >
-                    <img
-                        src={logoUrl || '/vitsion white.webp'}
-                        alt="Logo"
-                        className="sm-logo-img"
-                        draggable={false}
-                    />
-                    <span className="sm-logo-text font-bold tracking-widest text-white">
-                        VITSION
-                    </span>
+        {/* Minimal Custom Hamburger Button */}
+        <button
+          ref={toggleBtnRef}
+          type="button"
+          onClick={openMenu}
+          aria-label="Open navigation menu"
+          aria-expanded={open}
+          aria-controls="mobile-nav-overlay"
+          className="group p-2 -mr-2 text-[#F2EEE8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B92A2A]"
+        >
+          <span className="flex flex-col items-end justify-center gap-[6px] w-6 h-5">
+            <span className="block w-6 h-[1.5px] bg-[#F2EEE8] transition-colors duration-250 group-hover:bg-[#B92A2A]" />
+            <span className="block w-4 h-[1.5px] bg-[#F2EEE8] transition-all duration-250 group-hover:w-6 group-hover:bg-[#B92A2A]" />
+          </span>
+        </button>
+      </header>
 
+      {/* Full-Screen Editorial Mobile Overlay */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-nav-overlay"
+            ref={overlayRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation menu"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.3, ease: CINEMA_EASE } }}
+            transition={{ duration: 0.4, ease: CINEMA_EASE }}
+            className="pointer-events-auto fixed inset-0 z-[1000] w-full h-[100dvh] bg-[#0A0A0A] text-[#F2EEE8] flex flex-col overflow-y-auto overflow-x-hidden pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]"
+          >
+            {/* Subtle film grain texture matching the website */}
+            <div className="absolute inset-0 film-grain-overlay pointer-events-none opacity-55" />
+
+            {/* Top Row: Aligned with Navbar Spacing */}
+            <div className="relative z-10 h-[74px] px-5 flex items-center justify-between border-b border-[var(--border-hairline)] shrink-0">
+              <button
+                type="button"
+                onClick={() => handleNavigate("/")}
+                aria-label="VITSION Home"
+                className="flex items-center gap-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B92A2A]"
+              >
+                <img
+                  src={logoUrl || "/vitsion white.webp"}
+                  alt="Vitsion Logo"
+                  className="w-8 h-8 object-contain"
+                  draggable={false}
+                />
+                <div className="flex flex-col leading-none">
+                  <span className="text-sm font-extrabold tracking-[0.24em] text-[#F2EEE8] uppercase">
+                    VITSION
+                  </span>
+                  <span className="text-[8px] font-medium tracking-[0.26em] text-[#B5AFA6] uppercase mt-1">
+                    VIT CHENNAI
+                  </span>
                 </div>
-                <button
-                    ref={toggleBtnRef}
-                    className="sm-toggle"
-                    aria-label={open ? 'Close menu' : 'Open menu'}
-                    aria-expanded={open}
-                    aria-controls="staggered-menu-panel"
-                    onClick={toggleMenu}
-                    type="button"
-                    style={{ pointerEvents: 'auto', cursor: 'pointer' }}
-                >
-                    <span ref={textWrapRef} className="sm-toggle-textWrap" aria-hidden="true">
-                        <span ref={textInnerRef} className="sm-toggle-textInner">
-                            {textLines.map((l, i) => (
-                                <span className="sm-toggle-line" key={i}>
-                                    {l}
-                                </span>
-                            ))}
-                        </span>
-                    </span>
-                </button>
-            </header>
+              </button>
 
-            <aside id="staggered-menu-panel" ref={panelRef} className="staggered-menu-panel" aria-hidden={!open} style={{ pointerEvents: open ? 'auto' : 'none' }}>
-                <div className="sm-panel-inner">
-                    <div className="sm-panel-header">
-                        <button
-                            className="sm-close-btn"
-                            aria-label="Close menu"
-                            onClick={closeMenu}
-                        >
-                            <X size={32} />
-                        </button>
-                        <img src={logoUrl} alt="Logo" className="sm-panel-logo-img" />
-                        <h2 className="sm-panel-heading-text">VITSION</h2>
-                    </div>
-                    <ul className="sm-panel-list" role="list" data-numbering={displayItemNumbering || undefined}>
-                        {items && items.length ? (
-                            items.map((it, idx) => (
-                                <li className="sm-panel-itemWrap" key={it.label + idx}>
-                                    <a
-                                        className="sm-panel-item"
-                                        href={it.link}
-                                        aria-label={it.ariaLabel}
-                                        data-index={idx + 1}
-                                        onClick={(e) => {
-                                            if (it.link.startsWith('#')) return; // Allow normal anchor for # links
-                                            e.preventDefault();
-                                            navigate(it.link);
-                                            toggleMenu(); // Close menu on navigation
-                                        }}
-                                        style={{ pointerEvents: 'auto', cursor: 'pointer' }}
-                                    >
-                                        <span className="sm-panel-itemLabel">{it.label}</span>
-                                    </a>
-                                </li>
-                            ))
-                        ) : (
-                            <li className="sm-panel-itemWrap" aria-hidden="true">
-                                <span className="sm-panel-item">
-                                    <span className="sm-panel-itemLabel">No items</span>
-                                </span>
-                            </li>
+              <button
+                ref={closeBtnRef}
+                type="button"
+                onClick={() => closeMenu(true)}
+                aria-label="Close navigation menu"
+                className="p-2 -mr-2 text-[#F2EEE8] hover:text-[#B92A2A] transition-colors duration-250 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B92A2A]"
+              >
+                <X className="w-6 h-6 stroke-[1.5]" />
+              </button>
+            </div>
+
+            {/* Vertical Navigation Links */}
+            <nav
+              aria-label="Mobile primary navigation"
+              className="relative z-10 flex-1 flex flex-col justify-center px-6 py-6"
+            >
+              <ul className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+                {items.map((item, idx) => {
+                  const active = isRouteActive(location.pathname, item.link);
+                  return (
+                    <motion.li
+                      key={item.link}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 8 }}
+                      transition={{
+                        duration: 0.45,
+                        delay: Math.min(idx * 0.06, 0.36),
+                        ease: CINEMA_EASE,
+                      }}
+                    >
+                      <a
+                        href={item.link}
+                        aria-label={item.ariaLabel || item.label}
+                        aria-current={active ? "page" : undefined}
+                        onMouseEnter={() => prefetchRoute(item.link)}
+                        onFocus={() => prefetchRoute(item.link)}
+                        onClick={(e) => {
+                          if (item.link.startsWith("#")) return;
+                          e.preventDefault();
+                          handleNavigate(item.link);
+                        }}
+                        className={cn(
+                          "group flex items-center justify-between py-3.5 transition-colors duration-250 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B92A2A]",
+                          active ? "text-[#F2EEE8]" : "text-[#B5AFA6] hover:text-[#F2EEE8]"
                         )}
-                    </ul>
-                    {displaySocials && socialItems && socialItems.length > 0 && (
-                        <div className="sm-socials" aria-label="Social links">
-                            <ul className="sm-socials-list flex gap-4" role="list">
-                                {socialItems.map((s, i) => {
-                                    let Icon = null;
-                                    const colorClass = "text-[#B5AFA6] hover:text-[#B92A2A]";
-                                    switch (s.label.toLowerCase()) {
-                                        case 'instagram':
-                                            Icon = Instagram;
-                                            break;
-                                        case 'facebook':
-                                            Icon = Facebook;
-                                            break;
-                                        case 'youtube':
-                                            Icon = Youtube;
-                                            break;
-                                        case 'twitter':
-                                        case 'x':
-                                            Icon = Twitter;
-                                            break;
-                                        case 'letterbox':
-                                        case 'letterboxd':
-                                            Icon = Clapperboard;
-                                            break;
-                                        case 'linkedin':
-                                        case 'linked in':
-                                            Icon = Linkedin;
-                                            break;
-                                        default:
-                                            Icon = null;
-                                    }
+                      >
+                        <span className="flex items-center gap-3.5">
+                          <span
+                            aria-hidden="true"
+                            className={cn(
+                              "h-[2px] transition-all duration-250",
+                              active
+                                ? "w-5 bg-[#B92A2A]"
+                                : "w-0 bg-[#B92A2A] group-hover:w-3"
+                            )}
+                          />
+                          <span className="font-editorial-display italic font-black uppercase text-3xl sm:text-4xl tracking-[0.06em] leading-none">
+                            {item.label}
+                          </span>
+                        </span>
 
-                                    return (
-                                        <li key={s.label + i} className="sm-socials-item">
-                                            <a
-                                                href={s.link}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className={`sm-socials-link transition-colors duration-250 ${colorClass}`}
-                                                style={{ pointerEvents: 'auto', display: 'flex', alignItems: 'center' }}
-                                                title={s.label}
-                                            >
-                                                {Icon ? <Icon size={32} /> : s.label}
-                                            </a>
-                                        </li>
-                                    );
-                                })}
-                            </ul>
-                        </div>
-                    )}
+                        {active && (
+                          <span className="text-[9px] font-semibold tracking-[0.26em] uppercase text-[#B92A2A]">
+                            CURRENT
+                          </span>
+                        )}
+                      </a>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            {/* Bottom Section: Socials */}
+            {displaySocials && socialItems.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4, delay: 0.28, ease: CINEMA_EASE }}
+                className="relative z-10 px-6 py-6 border-t border-[var(--border-hairline)] shrink-0"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <ul className="flex flex-wrap items-center gap-x-5 gap-y-3" role="list">
+                    {socialItems.map((s) => {
+                      const Icon = getSocialIcon(s.label);
+                      return (
+                        <li key={s.label}>
+                          <a
+                            href={s.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#B5AFA6] hover:text-[#F2EEE8] transition-colors duration-250 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B92A2A]"
+                          >
+                            {Icon && <Icon className="w-3.5 h-3.5 text-[#B92A2A]" />}
+                            <span>{s.label}</span>
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </div>
-            </aside>
-        </div>
-    );
+              </motion.div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
 };
 
 export default StaggeredMenu;
