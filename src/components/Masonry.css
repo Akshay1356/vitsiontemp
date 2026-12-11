@@ -1,6 +1,6 @@
 .masonry-grid {
     column-count: 1;
-    column-gap: 8px;
+    column-gap: 14px;
     width: 100%;
 }
 
@@ -16,7 +16,7 @@
     }
 }
 
-@media (min-width: 1500px) {
+@media (min-width: 1400px) {
     .masonry-grid {
         column-count: 4;
     }
@@ -24,7 +24,7 @@
 
 .masonry-item {
     break-inside: avoid;
-    margin-bottom: 8px;
+    margin-bottom: 14px;
     cursor: pointer;
     content-visibility: auto;
     contain-intrinsic-size: 300px 320px;
@@ -33,31 +33,25 @@
 .masonry-clipper {
     width: 100%;
     overflow: hidden;
-    border-radius: 8px;
+    border-radius: 2px;
+    border: 1px solid rgba(242, 238, 232, 0.14);
+    padding: 6px;
     position: relative;
-    background-color: #111;
+    background-color: #141414;
+    transition: border-color 0.25s ease;
+}
+
+.masonry-item:hover .masonry-clipper {
+    border-color: rgba(185, 42, 42, 0.75);
 }
 
 .masonry-img {
     width: 100%;
     height: auto;
     display: block;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .masonry-item--zoom:hover .masonry-img {
-    transform: scale(var(--hover-scale, 1.06));
-}
-
-.masonry-color-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(45deg, rgba(255, 0, 150, 0.5), rgba(0, 150, 255, 0.5));
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-}
-
-.masonry-item:hover .masonry-color-overlay {
-    opacity: 0.3;
+    transform: scale(var(--hover-scale, 1.03));
 }

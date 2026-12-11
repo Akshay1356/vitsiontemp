@@ -1,318 +1,179 @@
-"use client";
-
-import React, { useState } from "react";
+import { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { X, Calendar, Users } from "lucide-react";
 import MagicBento from "@/components/MagicBento";
-
-import { X } from "lucide-react";
-
-type EventItem = {
-    id: string;
-    title: string;
-    description: string;
-    longDescription?: string;
-    poster: string;
-    color: string;
-    galleryImages?: string[];
-    date?: string;
-    participants?: string;
-    row?: string;
-};
-
+import EditorialPageHeader from "@/components/editorial/EditorialPageHeader";
+import SectionHeader from "@/components/editorial/SectionHeader";
 import eventsData from "@/data/events.json";
 
+type EventItem = {
+  id: string;
+  title: string;
+  description: string;
+  longDescription?: string;
+  poster: string;
+  color: string;
+  galleryImages?: string[];
+  date?: string;
+  participants?: string;
+  row?: string;
+};
+
+const eventItems = eventsData as EventItem[];
+
+function formatEventDate(dateStr?: string) {
+  if (!dateStr) return "";
+  const [y, m, d] = dateStr.split("-").map(Number);
+  if (!y || !m || !d) return dateStr;
+  return new Date(y, m - 1, d).toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
 export default function Events25_26() {
-    const [showBento, setShowBento] = useState(false);
-    const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
-    const eventItems = eventsData as EventItem[];
+  const [showBento, setShowBento] = useState(false);
+  const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
 
-
-
-    // Filter events based on 'row' property
-    const firstHalf = eventItems.filter(item => !item.row || item.row === '1');
-    const secondHalf = eventItems.filter(item => item.row === '2');
-
-    // Duplicate once (2x) for seamless -50% infinite scroll
-    const eventsRow1 = [...firstHalf, ...firstHalf];
-    const eventsRow2 = [...secondHalf, ...secondHalf];
-
-    const handleEventClick = (event: EventItem) => {
-        setSelectedEvent(event);
-        setShowBento(true);
+  useEffect(() => {
+    if (!showBento) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowBento(false);
     };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [showBento]);
 
-    return (
-        <>
+  const handleEventClick = (event: EventItem) => {
+    setSelectedEvent(event);
+    setShowBento(true);
+  };
 
+  return (
+    <div className="relative w-full min-h-screen bg-[#0A0A0A] text-[#F2EEE8] overflow-x-hidden">
+      <div className="absolute inset-0 film-grain-overlay pointer-events-none opacity-60" />
 
-            <div className={`fixed inset-0 z-[2000] bg-black/50 transition-opacity duration-300 ${showBento ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`} onClick={() => setShowBento(false)} />
+      {/* Slide-over Event Dossier Drawer */}
+      <div
+        className={`fixed inset-0 z-[2000] bg-black/75 backdrop-blur-sm transition-opacity duration-300 ${
+          showBento ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+        onClick={() => setShowBento(false)}
+      />
 
-            <div
-                className={`fixed top-0 right-0 h-full w-full md:w-[80vw] lg:w-[60vw] z-[2001] transform transition-transform duration-500 ease-in-out ${showBento ? 'translate-x-0' : 'translate-x-full'} overflow-hidden`}
+      <div
+        className={`fixed top-0 right-0 h-full w-full md:w-[82vw] lg:w-[62vw] z-[2001] bg-[#0A0A0A] border-l border-[var(--border-hairline)] transform transition-transform duration-400 ease-out ${
+          showBento ? "translate-x-0" : "translate-x-full"
+        } overflow-hidden`}
+      >
+        <button
+          type="button"
+          onClick={() => setShowBento(false)}
+          aria-label="Close event dossier"
+          className="absolute top-5 right-5 z-50 p-2.5 bg-[#141414] hover:bg-[#B92A2A] border border-[var(--border-hairline-strong)] text-[#F2EEE8] transition-colors"
+        >
+          <X size={20} />
+        </button>
+
+        <div className="h-full overflow-y-auto p-4 md:p-10 flex items-start justify-center">
+          {selectedEvent && (
+            <MagicBento
+              textAutoHide={true}
+              enableStars={false}
+              enableSpotlight={true}
+              enableBorderGlow={true}
+              enableTilt={false}
+              enableMagnetism={false}
+              clickEffect={true}
+              spotlightRadius={280}
+              particleCount={8}
+              glowColor="185, 42, 42"
+              // @ts-expect-error MagicBento props are JS-typed
+              teamworkImage={selectedEvent.poster}
+              galleryImages={selectedEvent.galleryImages}
+              title={selectedEvent.title}
+              description={selectedEvent.longDescription || selectedEvent.description}
+              // @ts-expect-error MagicBento props are JS-typed
+              date={formatEventDate(selectedEvent.date) || selectedEvent.date}
+              // @ts-expect-error MagicBento props are JS-typed
+              participants={selectedEvent.participants}
+            />
+          )}
+        </div>
+      </div>
+
+      {/* Main Content */}
+      <div className="relative z-10 max-w-[1360px] mx-auto px-6 md:px-14 lg:px-20 pt-28 md:pt-36 pb-24">
+        <EditorialPageHeader
+          eyebrow="SEASON 2025–26 ARCHIVE"
+          title="EVENTS"
+          subtitle="Workshops, film screenings, pitching competitions, and campus cinema experiences from the 2025–26 academic year."
+          showBack
+          backTo="/events"
+        />
+
+        <SectionHeader
+          label={`ALL RECORDED SESSIONS (${eventItems.length})`}
+          className="mb-10"
+        />
+
+        {/* Editorial Contact-Sheet Poster Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {eventItems.map((item, idx) => (
+            <motion.article
+              key={item.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4, delay: Math.min((idx % 4) * 0.06, 0.2) }}
+              onClick={() => handleEventClick(item)}
+              className="group cursor-pointer bg-[#141414] border border-[var(--border-hairline)] hover:border-[#B92A2A]/75 transition-colors duration-300 flex flex-col"
             >
-                <button
-                    onClick={() => setShowBento(false)}
-                    className="absolute top-6 right-6 z-50 p-2 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors"
-                >
-                    <X size={24} />
-                </button>
-                <div className="h-full overflow-y-auto p-4 md:p-12 flex items-start justify-center">
-                    {selectedEvent && (
-                        <MagicBento
-                            textAutoHide={true}
-                            enableStars={true}
-                            enableSpotlight={true}
-                            enableBorderGlow={true}
-                            enableTilt={true}
-                            enableMagnetism={true}
-                            clickEffect={true}
-                            spotlightRadius={300}
-                            particleCount={12}
-                            glowColor="132, 0, 255"
-                            // @ts-ignore
-                            teamworkImage={selectedEvent.poster}
-                            galleryImages={selectedEvent.galleryImages}
-                            title={selectedEvent.title}
-                            description={selectedEvent.longDescription || selectedEvent.description}
-                            // @ts-ignore
-                            date={selectedEvent.date}
-                            // @ts-ignore
-                            participants={selectedEvent.participants}
-                        />
-                    )}
-                </div>
-            </div>
+              {/* Poster */}
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0A0A0A] border-b border-[var(--border-hairline)]">
+                <img
+                  src={item.poster}
+                  alt={item.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 brightness-90 group-hover:brightness-100"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                <span className="absolute top-3 left-3 px-2 py-0.5 bg-[#0A0A0A]/85 border border-[var(--border-hairline)] text-[10px] font-semibold tracking-[0.2em] text-[#F2EEE8]">
+                  #{String(idx + 1).padStart(2, "0")}
+                </span>
+              </div>
 
-
-            {/* PAGE CONTENT */}
-            <div className="relative w-full min-h-screen bg-transparent overflow-x-hidden pt-32 md:pt-40 pb-20 font-sans z-10">
-
-                {/* HERO TITLE */}
-                <div className="w-full flex justify-center items-center mb-16 md:mb-24 px-4">
-                    <h1 className="text-white text-5xl md:text-8xl font-bold tracking-widest text-center">
-                        EVENTS
-                    </h1>
+              {/* Metadata */}
+              <div className="p-5 flex flex-col flex-grow gap-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#B5AFA6]">
+                  {item.date && (
+                    <span className="inline-flex items-center gap-1.5 text-[#B92A2A]">
+                      <Calendar className="w-3 h-3" />
+                      {formatEventDate(item.date)}
+                    </span>
+                  )}
+                  {item.participants && (
+                    <span className="inline-flex items-center gap-1">
+                      <Users className="w-3 h-3" />
+                      {item.participants}
+                    </span>
+                  )}
                 </div>
 
-                {/* ROW 1: MOVES LEFT */}
-                <section
-                    style={{
-                        padding: "0 0 60px",
-                        margin: "0 0 40px",
-                        overflow: "visible",
-                    }}
-                >
-                    <div style={{ overflow: "visible" }}>
-                        <div
-                            style={{
-                                display: "flex",
-                                width: "max-content",
-                                animation: "moveLeft 40s linear infinite",
-                                animationPlayState: showBento ? "paused" : "running",
-                                columnGap: "8px",
-                            }}
-                        >
-                            {eventsRow1.map((item, i) => (
-                                <div
-                                    key={`r1-${i}`}
-                                    onClick={() => handleEventClick(item)}
-                                    className="film-card event-card-mobile"
-                                    style={{
-                                        width: "240px",
-                                        padding: "14px",
-                                        borderRadius: "8px",
-                                        boxShadow: "0 20px 40px rgba(0,0,0,0.45)",
-                                        background: item.color,
-                                        flexShrink: 0,
-                                        cursor: "pointer",
-                                        textDecoration: "none",
-                                        // @ts-ignore
-                                        "--rotate": i % 2 ? "-2deg" : "2deg",
-                                        transform: "rotate(var(--rotate))",
-                                    }}
-                                >
-                                    <div
-                                        style={{
-                                            width: "100%",
-                                            height: 0,
-                                            paddingBottom: "125%",
-                                            borderRadius: "6px",
-                                            marginBottom: "10px",
-                                            backgroundImage: `url('${item.poster}')`,
-                                            backgroundSize: "cover",
-                                            backgroundPosition: "center",
-                                            backgroundColor: "#ddd",
-                                        }}
-                                    />
-                                    <h3
-                                        style={{
-                                            fontSize: "1rem",
-                                            margin: "0 0 4px 0",
-                                            color: "#111",
-                                            fontWeight: 700,
-                                        }}
-                                    >
-                                        {item.title}
-                                    </h3>
-                                    {item.date && (
-                                        <p style={{
-                                            fontSize: "0.75rem",
-                                            color: "#666",
-                                            margin: "0 0 6px 0",
-                                            fontWeight: 500
-                                        }}>
-                                            {(() => {
-                                                const [y, m, d] = item.date.split('-').map(Number);
-                                                return new Date(y, m - 1, d).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-                                            })()}
-                                        </p>
-                                    )}
-                                    <p
-                                        className="line-clamp-2"
-                                        style={{
-                                            fontSize: "0.85rem",
-                                            lineHeight: 1.35,
-                                            color: "#333",
-                                            margin: 0,
-                                            display: "-webkit-box",
-                                            WebkitLineClamp: 2,
-                                            WebkitBoxOrient: "vertical",
-                                            overflow: "hidden"
-                                        }}
-                                    >
-                                        {item.description}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                <h3 className="font-editorial-serif text-lg font-semibold text-[#F2EEE8] leading-snug group-hover:text-white">
+                  {item.title}
+                </h3>
 
-                {/* ROW 2: MOVES RIGHT */}
-                <section
-                    style={{
-                        padding: "0 0 60px",
-                        margin: 0,
-                        overflow: "visible",
-                    }}
-                >
-                    <div style={{ overflow: "visible" }}>
-                        <div
-                            style={{
-                                display: "flex",
-                                width: "max-content",
-                                animation: "moveRight 40s linear infinite",
-                                animationPlayState: showBento ? "paused" : "running",
-                                columnGap: "8px",
-                            }}
-                        >
-                            {eventsRow2.map((item, i) => (
-                                <div
-                                    key={`r2-${i}`}
-                                    onClick={() => handleEventClick(item)}
-                                    className="film-card event-card-mobile"
-                                    style={{
-                                        width: "240px",
-                                        padding: "14px",
-                                        borderRadius: "8px",
-                                        boxShadow: "0 20px 40px rgba(0,0,0,0.45)",
-                                        background: item.color,
-                                        flexShrink: 0,
-                                        cursor: "pointer",
-                                        textDecoration: "none",
-                                        // @ts-ignore
-                                        "--rotate": i % 2 ? "-2deg" : "2deg",
-                                        transform: "rotate(var(--rotate))",
-                                    }}
-                                >
-                                    <div
-                                        style={{
-                                            width: "100%",
-                                            height: 0,
-                                            paddingBottom: "125%",
-                                            borderRadius: "6px",
-                                            marginBottom: "10px",
-                                            backgroundImage: `url('${item.poster}')`,
-                                            backgroundSize: "cover",
-                                            backgroundPosition: "center",
-                                            backgroundColor: "#ddd",
-                                        }}
-                                    />
-                                    <h3
-                                        style={{
-                                            fontSize: "1rem",
-                                            margin: "0 0 4px 0",
-                                            color: "#111",
-                                            fontWeight: 700,
-                                        }}
-                                    >
-                                        {item.title}
-                                    </h3>
-                                    {item.date && (
-                                        <p style={{
-                                            fontSize: "0.75rem",
-                                            color: "#666",
-                                            margin: "0 0 6px 0",
-                                            fontWeight: 500
-                                        }}>
-                                            {(() => {
-                                                const [y, m, d] = item.date.split('-').map(Number);
-                                                return new Date(y, m - 1, d).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-                                            })()}
-                                        </p>
-                                    )}
-                                    <p
-                                        className="line-clamp-2"
-                                        style={{
-                                            fontSize: "0.85rem",
-                                            lineHeight: 1.35,
-                                            color: "#333",
-                                            margin: 0,
-                                            display: "-webkit-box",
-                                            WebkitLineClamp: 2,
-                                            WebkitBoxOrient: "vertical",
-                                            overflow: "hidden"
-                                        }}
-                                    >
-                                        {item.description}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-            </div>
-
-            <style>{`
-        @keyframes moveLeft {
-          0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        @keyframes moveRight {
-          0% { transform: translateX(-50%); }
-          100% { transform: translateX(0); }
-        }
-        
-        /* Film card hover effect */
-        .film-card {
-          transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
-        }
-        .film-card:hover {
-          transform: rotate(var(--rotate)) scale(1.1) !important;
-          z-index: 10;
-          box-shadow: 0 30px 60px rgba(0,0,0,0.6) !important;
-        }
-
-        /* Mobile responsive event cards */
-        @media (max-width: 640px) {
-          .event-card-mobile {
-            width: 160px !important;
-            padding: 10px !important;
-          }
-          .event-card-mobile .card-img {
-            padding-bottom: 130%;
-          }
-        }
-      `}</style>
-        </>
-    );
+                <p className="text-xs text-[#B5AFA6]/90 font-light leading-relaxed line-clamp-2 mt-auto">
+                  {item.description}
+                </p>
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
 }

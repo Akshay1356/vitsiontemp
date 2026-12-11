@@ -1,30 +1,50 @@
-
 import FlowingMenu from "@/components/FlowingMenu";
 import EventAnnouncement from "@/components/EventAnnouncement";
+import EditorialPageHeader from "@/components/editorial/EditorialPageHeader";
+import SectionHeader from "@/components/editorial/SectionHeader";
 
 const Events = () => {
-    return (
-        <div className="relative min-h-screen w-full overflow-x-hidden bg-black">
+  return (
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#0A0A0A] text-[#F2EEE8]">
+      <div className="absolute inset-0 film-grain-overlay pointer-events-none opacity-60" />
 
-            {/* Page Content */}
-            <div className="relative z-10 w-full min-h-screen flex flex-col items-center justify-start gap-8 pt-24 md:gap-12 md:pt-32 pb-20 px-4 container mx-auto">
-                {/* OUR EVENTS TITLE */}
-                <div className="w-full px-4 md:px-8">
-                    <h2 className="text-white text-3xl md:text-5xl font-black uppercase tracking-tighter text-center">
-                        Our Events
-                    </h2>
-                </div>
+      <div className="relative z-10 w-full max-w-[1360px] mx-auto px-6 md:px-14 lg:px-20 pt-28 md:pt-36 pb-24">
+        <EditorialPageHeader
+          eyebrow="CLUB CALENDAR & ARCHIVES"
+          title="OUR EVENTS"
+          subtitle="From flagship campus film festivals to hands-on camera, editing, and colour grading workshops."
+        />
 
-                <div className="w-full">
-                    <EventAnnouncement />
-                </div>
+        {/* Upcoming Spotlight */}
+        <section className="mb-20">
+          <SectionHeader
+            label="UPCOMING SPOTLIGHT"
+            action={{ label: "EXPLORE GLOBUS", to: "/globus" }}
+            className="mb-8"
+          />
+          <EventAnnouncement />
+        </section>
 
-                <div className="mt-12 w-full relative z-20">
-                    <FlowingMenu items={[{ link: '/events/2025-26', text: '2025-26', image: '/Events/Shortfilm.webp' }]} />
-                </div>
-            </div>
-        </div>
-    );
+        {/* Season Archives */}
+        <section>
+          <SectionHeader
+            label="SEASON ARCHIVES — SELECT TO OPEN"
+            action={{ label: "VIEW 2025-26 EVENTS", to: "/events/2025-26" }}
+            className="mb-8"
+          />
+          <FlowingMenu
+            items={[
+              {
+                link: "/events/2025-26",
+                text: "2025-26",
+                image: "/Events/Shortfilm.webp",
+              },
+            ]}
+          />
+        </section>
+      </div>
+    </div>
+  );
 };
 
 export default Events;

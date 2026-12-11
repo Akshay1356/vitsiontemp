@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Button } from "@/components/ui/button";
 import { RefreshCw, Trash } from "lucide-react";
 
 interface ContactMessage {
@@ -125,107 +124,136 @@ const Admin = () => {
 
     if (!isAuthenticated) {
         return (
-            <div className="min-h-screen bg-black flex items-center justify-center text-white px-4">
-                <form onSubmit={handleLogin} className="bg-[#111] p-8 rounded-2xl border border-white/10 w-full max-w-sm space-y-6">
-                    <h1 className="text-2xl font-bold text-center text-[#d1ab2e]">Admin Access</h1>
+            <div className="min-h-screen bg-[#0A0A0A] flex items-center justify-center text-[#F2EEE8] px-4">
+                <form onSubmit={handleLogin} className="bg-[#141414] p-8 border border-[var(--border-hairline)] w-full max-w-sm space-y-6">
+                    <div className="space-y-1.5">
+                        <div className="flex items-center gap-2">
+                            <span className="w-4 h-[2px] bg-[#B92A2A]" />
+                            <span className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#B5AFA6]">
+                                VITSION PORTAL
+                            </span>
+                        </div>
+                        <h1 className="font-editorial-serif text-2xl font-semibold text-[#F2EEE8]">
+                            Admin Access
+                        </h1>
+                    </div>
+
                     <div className="space-y-2">
-                        <label className="text-gray-400 text-sm">Username</label>
+                        <label className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#B5AFA6]">
+                            Username
+                        </label>
                         <input
                             type="text"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
-                            className="w-full bg-black/50 border border-white/10 rounded p-3 text-white focus:border-[#d1ab2e] outline-none transition-colors"
+                            className="editorial-input"
                             placeholder="Username"
                             required
                         />
                     </div>
                     <div className="space-y-2">
-                        <label className="text-gray-400 text-sm">Password</label>
+                        <label className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#B5AFA6]">
+                            Password
+                        </label>
                         <input
                             type="password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
-                            className="w-full bg-black/50 border border-white/10 rounded p-3 text-white focus:border-[#d1ab2e] outline-none transition-colors"
+                            className="editorial-input"
                             placeholder="••••••••"
                             required
                         />
                     </div>
-                    <Button type="submit" disabled={loginLoading} className="w-full bg-[#d1ab2e] text-black hover:bg-[#e2bd44] font-bold py-6">
+                    <button
+                        type="submit"
+                        disabled={loginLoading}
+                        className="editorial-btn-primary w-full py-3.5 disabled:opacity-50"
+                    >
                         {loginLoading ? 'LOGGING IN...' : 'LOGIN'}
-                    </Button>
+                    </button>
                 </form>
             </div>
         );
     }
 
     return (
-        <div className="min-h-screen bg-black text-white p-6 md:p-8 pt-24 relative">
-            <div className="max-w-6xl mx-auto">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
-                    <h1 className="text-3xl md:text-4xl font-bold uppercase tracking-widest text-[#d1ab2e]">
-                        Contact Inquiries
-                    </h1>
+        <div className="min-h-screen bg-[#0A0A0A] text-[#F2EEE8] p-6 md:p-10 pt-28 md:pt-32 relative">
+            <div className="max-w-[1360px] mx-auto">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 mb-8 border-b border-[var(--border-hairline)]">
+                    <div>
+                        <div className="flex items-center gap-2 mb-1">
+                            <span className="w-4 h-[2px] bg-[#B92A2A]" />
+                            <span className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#B5AFA6]">
+                                ADMIN CONSOLE
+                            </span>
+                        </div>
+                        <h1 className="font-editorial-display italic font-black uppercase text-4xl tracking-tight text-[#F2EEE8]">
+                            Contact Inquiries
+                        </h1>
+                    </div>
                     <div className="flex items-center gap-3">
-                        <Button
+                        <button
+                            type="button"
                             onClick={() => fetchMessages(token)}
                             disabled={loadingMessages}
-                            variant="outline"
-                            className="border-white/20 text-white hover:bg-white/10"
+                            className="editorial-btn-outline"
                         >
-                            <RefreshCw size={16} className={`mr-2 ${loadingMessages ? 'animate-spin' : ''}`} />
-                            Refresh
-                        </Button>
+                            <RefreshCw size={14} className={loadingMessages ? 'animate-spin' : ''} />
+                            <span>Refresh</span>
+                        </button>
                         <button
+                            type="button"
                             onClick={handleLogout}
-                            className="px-4 py-2 bg-red-600/20 text-red-500 border border-red-600/50 rounded hover:bg-red-600 hover:text-white transition-colors text-xs font-bold tracking-wider"
+                            className="editorial-btn-primary"
                         >
                             LOGOUT
                         </button>
                     </div>
                 </div>
 
-                <div className="bg-[#141414] border border-white/10 rounded-xl overflow-hidden">
+                <div className="bg-[#141414] border border-[var(--border-hairline)] overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse">
-                            <thead className="bg-black/60 text-xs uppercase text-gray-400 font-bold">
+                            <thead className="bg-[#0A0A0A] text-[10px] uppercase tracking-[0.2em] text-[#B5AFA6] font-semibold">
                                 <tr>
-                                    <th className="p-4 border-b border-white/10">Date</th>
-                                    <th className="p-4 border-b border-white/10">Name</th>
-                                    <th className="p-4 border-b border-white/10">Email</th>
-                                    <th className="p-4 border-b border-white/10">Message</th>
-                                    <th className="p-4 border-b border-white/10 text-right">Action</th>
+                                    <th className="p-4 border-b border-[var(--border-hairline)]">Date</th>
+                                    <th className="p-4 border-b border-[var(--border-hairline)]">Name</th>
+                                    <th className="p-4 border-b border-[var(--border-hairline)]">Email</th>
+                                    <th className="p-4 border-b border-[var(--border-hairline)]">Message</th>
+                                    <th className="p-4 border-b border-[var(--border-hairline)] text-right">Action</th>
                                 </tr>
                             </thead>
-                            <tbody className="text-sm text-gray-300 divide-y divide-white/5">
+                            <tbody className="text-sm text-[#F2EEE8]/85 divide-y divide-[var(--border-hairline)]">
                                 {contactMessages.length > 0 ? (
                                     contactMessages.map((msg) => (
-                                        <tr key={msg.id} className="hover:bg-white/5 transition-colors align-top">
-                                            <td className="p-4 whitespace-nowrap text-gray-500">
+                                        <tr key={msg.id} className="hover:bg-white/[0.02] transition-colors align-top">
+                                            <td className="p-4 whitespace-nowrap text-xs text-[#B5AFA6]">
                                                 {msg.date ? new Date(msg.date).toLocaleString() : '-'}
                                             </td>
-                                            <td className="p-4 font-medium text-white whitespace-nowrap">{msg.name}</td>
+                                            <td className="p-4 font-medium text-[#F2EEE8] whitespace-nowrap">{msg.name}</td>
                                             <td className="p-4 whitespace-nowrap">
-                                                <a href={`mailto:${msg.email}`} className="text-[#d1ab2e] hover:underline">
+                                                <a href={`mailto:${msg.email}`} className="text-[#B92A2A] hover:underline">
                                                     {msg.email}
                                                 </a>
                                             </td>
-                                            <td className="p-4 max-w-md whitespace-pre-wrap break-words">
+                                            <td className="p-4 max-w-md whitespace-pre-wrap break-words font-light">
                                                 {msg.message}
                                             </td>
                                             <td className="p-4 text-right">
                                                 <button
+                                                    type="button"
                                                     onClick={() => handleDeleteMessage(msg.id)}
-                                                    className="p-2 bg-red-600/20 hover:bg-red-600 text-red-500 hover:text-white rounded transition-colors"
+                                                    className="p-2 bg-[#0A0A0A] border border-[var(--border-hairline)] hover:bg-[#B92A2A] hover:border-[#B92A2A] text-[#B5AFA6] hover:text-[#F2EEE8] transition-colors"
                                                     title="Delete message"
                                                 >
-                                                    <Trash size={16} />
+                                                    <Trash size={14} />
                                                 </button>
                                             </td>
                                         </tr>
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan={5} className="p-8 text-center text-gray-500">
+                                        <td colSpan={5} className="p-8 text-center text-[#B5AFA6]">
                                             {loadingMessages ? 'Loading messages...' : 'No messages found.'}
                                         </td>
                                     </tr>

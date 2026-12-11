@@ -1,56 +1,54 @@
-import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import homeData from "@/data/home.json";
 
 const EventAnnouncement = () => {
-    const data = homeData.eventAnnouncement;
+  const data = homeData.eventAnnouncement;
 
-    return (
-        <div className="relative w-full max-w-6xl mx-auto min-h-[500px] md:min-h-[600px] h-auto rounded-3xl overflow-hidden border border-white/10 shadow-2xl my-12 group md:mx-auto">
-            {/* Background Image with low opacity */}
-            <img
-                src={data.backgroundImage}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 w-full h-full object-cover object-center opacity-50 transition-transform duration-700 group-hover:scale-105"
-            />
+  return (
+    <article className="relative w-full min-h-[420px] md:min-h-[480px] bg-[#141414] border border-[var(--border-hairline)] overflow-hidden group">
+      {/* Background Image */}
+      <img
+        src={data.backgroundImage}
+        alt={data.title}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 w-full h-full object-cover object-center opacity-40 transition-transform duration-700 group-hover:scale-[1.03]"
+      />
 
-            {/* Vignette Overlay to blend edges into background */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_30%,#000000_100%)] opacity-80" />
+      {/* Editorial Dark Gradient & Crimson Accent Wash */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/45" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-black/50" />
 
-            {/* Dark Overlay for better text readability */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-
-            {/* Content - Set to relative so it dictates height, but min-h ensures it matches parent visual */}
-            <div className="relative w-full flex flex-col justify-center p-6 md:p-16 items-start z-10 text-white min-h-[500px] md:min-h-[600px]">
-                <div className="space-y-6 max-w-3xl w-full">
-                    <h2 className="text-5xl md:text-8xl font-black text-white tracking-tighter uppercase font-sans drop-shadow-lg leading-tight">
-                        {data.title}
-                    </h2>
-
-                    <p className="text-lg md:text-xl text-gray-300 leading-relaxed font-light max-w-2xl drop-shadow-md">
-                        {data.description}
-                    </p>
-
-                    <div className="pt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-                        <Button
-                            className="rounded-full w-full sm:w-auto px-8 py-6 text-base md:text-lg bg-white text-black hover:bg-gray-200 hover:scale-105 transition-all duration-300 font-bold tracking-widest shadow-[0_0_20px_rgba(255,255,255,0.3)]"
-                            onClick={() => window.location.href = data.buttonLink}
-                        >
-                            {data.buttonText}
-                        </Button>
-                        <Button
-                            variant="outline"
-                            className="rounded-full w-full sm:w-auto px-8 py-6 text-base md:text-lg border-white/30 text-white hover:bg-white/10 hover:border-white transition-all duration-300 tracking-widest backdrop-blur-sm"
-                            onClick={() => window.location.href = ''}
-                        >
-                            BROCHURE
-                        </Button>
-                    </div>
-                </div>
-            </div>
+      {/* Content */}
+      <div className="relative z-10 flex flex-col justify-end min-h-[420px] md:min-h-[480px] p-6 sm:p-10 md:p-14 max-w-3xl space-y-5">
+        <div className="flex items-center gap-2.5">
+          <span className="w-5 h-[2px] bg-[#B92A2A]" />
+          <span className="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#B5AFA6]">
+            FLAGSHIP FESTIVAL
+          </span>
         </div>
-    );
+
+        <h2 className="font-editorial-display italic font-black uppercase text-[clamp(2.8rem,7vw,5.4rem)] leading-[0.9] text-[#F2EEE8]">
+          {data.title}
+        </h2>
+
+        <p className="text-sm sm:text-base text-[#B5AFA6] leading-relaxed font-light max-w-xl">
+          {data.description}
+        </p>
+
+        <div className="pt-2 flex flex-wrap gap-3">
+          <Link to={data.buttonLink} className="editorial-btn-primary">
+            <span>{data.buttonText}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+          <Link to="/events/2025-26" className="editorial-btn-outline">
+            <span>2025-26 ARCHIVE</span>
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
 };
 
 export default EventAnnouncement;

@@ -1,254 +1,211 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
-import GlobusFooter from '@/components/GlobusFooter';
+import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import GlobusFooter from "@/components/GlobusFooter";
+import SectionHeader from "@/components/editorial/SectionHeader";
+
+const tracks = [
+  {
+    code: "01",
+    title: "Create",
+    path: "/online-events",
+    description:
+      "Join interactively from anywhere in the world with our virtual event platform",
+  },
+  {
+    code: "02",
+    title: "Compete",
+    path: "/main-events",
+    description:
+      "Experience our flagship collaborative sessions and global networking gatherings",
+  },
+  {
+    code: "03",
+    title: "Conquer",
+    path: "/workshop",
+    description:
+      "Enhance your professional skills with our exclusive hands on learning session",
+  },
+];
 
 const Globus = () => {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
 
-    return (
-        <section className="min-h-screen w-full bg-[#000000] text-[#FFFFFF] relative overflow-x-hidden flex flex-col font-['Inter',sans-serif]">
+  return (
+    <section className="min-h-screen w-full bg-[#0A0A0A] text-[#F2EEE8] relative overflow-x-hidden flex flex-col">
+      {/* HERO SECTION */}
+      <div className="relative w-full h-[90vh] min-h-[640px] flex flex-col items-center justify-end overflow-hidden bg-[#0A0A0A]">
+        <div
+          className="absolute inset-0 w-full h-full z-0 opacity-75"
+          style={{
+            backgroundImage: "url('/Globus/hero_tv_man.webp')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/45 to-black/75 z-10" />
+        <div className="absolute inset-0 film-grain-overlay pointer-events-none z-10 opacity-65" />
 
-            {/* Internal Styles */}
-            <style>
-                {`
-                    .font-glitch { font-family: 'Rubik Dirt', 'Rubik Glitch', 'Oswald', system-ui; }
-                    .font-bebas { font-family: 'Bebas Neue', cursive; }
-                    .noise-bg {
-                        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-                        opacity: 0.05;
-                    }
-                    .glass-tile-pattern {
-                        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cdefs%3E%3CradialGradient id='t' cx='30%25' cy='30%25' r='80%25'%3E%3Cstop offset='0%25' stop-color='rgba(255,255,255,0.1)'/%3E%3Cstop offset='100%25' stop-color='rgba(0,0,0,0.3)'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='20' height='20' fill='url(%23t)' stroke='rgba(0,0,0,0.3)' stroke-width='0.5'/%3E%3C/svg%3E");
-                        background-size: 20px 20px;
-                    }
-                `}
-            </style>
+        <div className="relative z-20 w-full max-w-[1360px] mx-auto px-6 md:px-14 lg:px-20 pb-14 pt-28 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2.5">
+              <span className="w-5 h-[2px] bg-[#B92A2A]" />
+              <span className="text-[11px] font-semibold tracking-[0.28em] uppercase text-[#B5AFA6]">
+                VITSION ANNUAL FESTIVAL
+              </span>
+            </div>
+            <h1 className="font-editorial-display italic font-black uppercase text-[clamp(3.2rem,8vw,6.2rem)] leading-[0.88] text-[#F2EEE8]">
+              GLOBUS &apos;26
+            </h1>
+            <p className="text-sm sm:text-base text-[#B5AFA6] font-light max-w-lg">
+              The ultimate convergence of cinematic art and student creativity.
+            </p>
+          </div>
 
-            {/* HERO SECTION - Using Provided Image */}
-            <div className="relative w-full h-screen min-h-[800px] flex flex-col items-center justify-center overflow-hidden bg-black">
+          <a
+            href="#tracks"
+            className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] uppercase text-[#F2EEE8]/80 hover:text-[#B92A2A] transition-colors"
+          >
+            <span>EXPLORE TRACKS</span>
+            <ChevronDown className="w-4 h-4" />
+          </a>
+        </div>
+      </div>
 
-                {/* Background Image Container */}
+      {/* SPONSORS SECTION */}
+      <div
+        id="sponsors"
+        className="relative w-full z-20 border-y border-[var(--border-hairline)] bg-[#141414] py-20 md:py-24 overflow-hidden"
+      >
+        <div
+          className="absolute inset-0 opacity-20 pointer-events-none"
+          style={{
+            backgroundImage: "url('/Globus/logo background.png')",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        />
+        <div className="absolute inset-0 film-grain-overlay pointer-events-none opacity-65" />
+
+        <div className="relative z-10 max-w-[1360px] mx-auto px-6 md:px-14 lg:px-20 space-y-16">
+          <SectionHeader label="FESTIVAL SPONSORS & PARTNERS" />
+
+          {/* Title Sponsors */}
+          <div className="space-y-6 text-center">
+            <h2 className="text-xs font-semibold tracking-[0.3em] uppercase text-[#B92A2A]">
+              TITLE SPONSORS
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              {[
+                { src: "/Globus/t1.png", alt: "Title Sponsor 1" },
+                { src: "/Globus/t2.webp", alt: "Title Sponsor 2" },
+              ].map((logo) => (
                 <div
-                    className="absolute inset-0 w-full h-full z-0"
-                    style={{
-                        backgroundImage: "url('/Globus/hero_tv_man.webp')",
-                        backgroundSize: 'cover',
-                        backgroundPosition: 'center',
-                        backgroundRepeat: 'no-repeat'
-                    }}
+                  key={logo.src}
+                  className="bg-[#0A0A0A] border border-[var(--border-hairline)] p-8 flex items-center justify-center min-h-[220px]"
                 >
+                  <img
+                    src={logo.src}
+                    alt={logo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="max-h-44 w-auto object-contain transition-transform duration-500 hover:scale-105"
+                  />
                 </div>
+              ))}
+            </div>
+          </div>
 
-                <div className="relative z-10 w-full mx-auto px-4 md:px-8 flex flex-col items-center justify-center h-full min-h-screen pt-24 pb-16 pointer-events-none">
-
-                    {/* Down Indicator */}
-                    <div className="absolute bottom-10 text-white/70 z-30 animate-bounce">
-                        <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-                        </svg>
-                    </div>
-                </div>
+          {/* Gold & Silver Sponsors */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div className="space-y-4 text-center">
+              <h2 className="text-xs font-semibold tracking-[0.3em] uppercase text-[#F2EEE8]">
+                GOLD SPONSOR
+              </h2>
+              <div className="bg-[#0A0A0A] border border-[var(--border-hairline)] p-8 flex items-center justify-center min-h-[200px]">
+                <img
+                  src="/Globus/s2.png"
+                  alt="Gold Sponsor"
+                  loading="lazy"
+                  decoding="async"
+                  className="max-h-40 w-auto object-contain transition-transform duration-500 hover:scale-105"
+                />
+              </div>
             </div>
 
-            {/* SPONSORS SECTION */}
-            <div
-                id="sponsors"
-                className="relative w-full z-20 border-t border-white/5 flex flex-col items-center py-20 sm:py-28 md:py-36 bg-black"
-                style={{
-                    backgroundImage: "url('/Globus/logo background.png')",
-                    backgroundSize: '100% 100%',
-                    backgroundPosition: 'center',
-                    backgroundRepeat: 'no-repeat'
-                }}
-            >
-                {/* Optional subtle overlay to ensure logos always contrast */}
-                <div className="absolute inset-0 bg-black/10 pointer-events-none z-0"></div>
-
-                {/* Vertical Sponsor Layout Structure */}
-                <div className="relative w-full flex flex-col justify-around gap-20 sm:gap-28 md:gap-36 z-10 pointer-events-none">
-
-                    {/* Top: Title Sponsor */}
-                    <div className="w-full flex flex-col items-center justify-center gap-4 sm:gap-8 pointer-events-auto">
-                        <div className="drop-shadow-[0_0_15px_rgba(0,0,0,0.9)] px-4">
-                            <h2
-                                className="text-3xl sm:text-5xl md:text-6xl font-black tracking-widest text-[#A6FF00] drop-shadow-[0_0_20px_rgba(166,255,0,0.6)] uppercase text-center"
-                                style={{ fontFamily: "'Arial Black', sans-serif" }}
-                            >
-                                TITLE SPONSORS
-                            </h2>
-                        </div>
-
-                        {/* Title Sponsor Logos */}
-                        <div className="flex flex-col md:flex-row items-center justify-center gap-12 sm:gap-20 md:gap-32 w-full mt-2 md:mt-6">
-                            <img
-                                src="/Globus/t1.png"
-                                alt="Title Sponsor 1"
-                                loading="lazy"
-                                decoding="async"
-                                className="h-32 sm:h-48 md:h-64 lg:h-[22rem] w-auto max-w-[90vw] object-contain drop-shadow-[0_0_30px_rgba(166,255,0,0.3)] hover:scale-105 hover:drop-shadow-[0_0_40px_rgba(166,255,0,0.6)] transition-all duration-500 cursor-pointer"
-                            />
-                            <img
-                                src="/Globus/t2.webp"
-                                alt="Title Sponsor 2"
-                                loading="lazy"
-                                decoding="async"
-                                className="h-32 sm:h-48 md:h-64 lg:h-[22rem] w-auto max-w-[90vw] object-contain drop-shadow-[0_0_30px_rgba(166,255,0,0.3)] hover:scale-105 hover:drop-shadow-[0_0_40px_rgba(166,255,0,0.6)] transition-all duration-500 cursor-pointer"
-                            />
-                        </div>
-                    </div>
-
-                    {/* Middle: Gold Sponsor */}
-                    <div className="w-full flex flex-col items-center justify-center gap-4 sm:gap-8 pointer-events-auto">
-                        <div className="drop-shadow-[0_0_15px_rgba(0,0,0,0.9)] px-4">
-                            <h2
-                                className="text-3xl sm:text-5xl md:text-6xl font-black tracking-widest text-[#FFD700] drop-shadow-[0_0_20px_rgba(255,215,0,0.6)] uppercase text-center"
-                                style={{ fontFamily: "'Arial Black', sans-serif" }}
-                            >
-                                GOLD SPONSOR
-                            </h2>
-                        </div>
-
-                        {/* Gold Sponsor Logo */}
-                        <div className="flex flex-col md:flex-row items-center justify-center gap-12 sm:gap-20 md:gap-32 w-full mt-2 md:mt-6">
-                            <img
-                                src="/Globus/s2.png"
-                                alt="Gold Sponsor"
-                                loading="lazy"
-                                decoding="async"
-                                className="h-28 sm:h-44 md:h-60 lg:h-[20rem] w-auto max-w-[90vw] object-contain drop-shadow-[0_0_30px_rgba(255,215,0,0.4)] hover:scale-105 hover:drop-shadow-[0_0_40px_rgba(255,215,0,0.7)] transition-all duration-500 cursor-pointer"
-                            />
-                        </div>
-                    </div>
-
-                    {/* Bottom: Silver Sponsor */}
-                    <div className="w-full flex flex-col items-center justify-center gap-4 sm:gap-8 pointer-events-auto">
-                        <div className="drop-shadow-[0_0_15px_rgba(0,0,0,0.9)] px-4">
-                            <h2
-                                className="text-3xl sm:text-5xl md:text-6xl font-black tracking-widest text-slate-300 drop-shadow-[0_0_20px_rgba(255,255,255,0.4)] uppercase text-center"
-                                style={{ fontFamily: "'Arial Black', sans-serif" }}
-                            >
-                                SILVER SPONSOR
-                            </h2>
-                        </div>
-
-                        {/* Silver Sponsor Logo */}
-                        <div className="flex flex-col md:flex-row items-center justify-center gap-12 sm:gap-20 md:gap-32 w-full mt-2 md:mt-6">
-                            <img
-                                src="/Globus/s1.png"
-                                alt="Silver Sponsor"
-                                loading="lazy"
-                                decoding="async"
-                                className="h-28 sm:h-40 md:h-56 lg:h-[18rem] w-auto max-w-[90vw] object-contain drop-shadow-[0_0_30px_rgba(255,255,255,0.2)] hover:scale-105 hover:drop-shadow-[0_0_40px_rgba(255,255,255,0.5)] transition-all duration-500 cursor-pointer"
-                            />
-                        </div>
-                    </div>
-
-                </div>
+            <div className="space-y-4 text-center">
+              <h2 className="text-xs font-semibold tracking-[0.3em] uppercase text-[#B5AFA6]">
+                SILVER SPONSOR
+              </h2>
+              <div className="bg-[#0A0A0A] border border-[var(--border-hairline)] p-8 flex items-center justify-center min-h-[200px]">
+                <img
+                  src="/Globus/s1.png"
+                  alt="Silver Sponsor"
+                  loading="lazy"
+                  decoding="async"
+                  className="max-h-36 w-auto object-contain transition-transform duration-500 hover:scale-105"
+                />
+              </div>
             </div>
+          </div>
+        </div>
+      </div>
 
-            {/* CARDS SECTION */}
-            <div
-                className="relative z-20 w-full min-h-screen py-24 flex items-center bg-black bg-center bg-cover bg-no-repeat"
-                style={{
-                    backgroundImage: "url('/Globus/globus_bg.png')"
-                }}
-            >
-                {/* Marbled/Swirly Background Setup */}
-                <div className="absolute inset-0 noise-bg z-0 mix-blend-overlay"></div>
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-black/20 via-black/80 to-black z-0 pointer-events-none"></div>
+      {/* TRACKS / CARDS SECTION */}
+      <div
+        id="tracks"
+        className="relative z-20 w-full py-20 md:py-24 bg-[#0A0A0A] overflow-hidden"
+      >
+        <div
+          className="absolute inset-0 opacity-20 bg-center bg-cover pointer-events-none"
+          style={{ backgroundImage: "url('/Globus/globus_bg.png')" }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A] via-transparent to-[#0A0A0A] pointer-events-none" />
 
-                <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 w-full z-10">
+        <div className="relative z-10 max-w-[1360px] mx-auto px-6 md:px-14 lg:px-20 space-y-10">
+          <SectionHeader label="FESTIVAL TRACKS" />
 
-                    {/* Online Events Card */}
-                    <motion.div
-                        whileHover={{ y: -10 }}
-                        transition={{ duration: 0.3 }}
-                        onClick={() => navigate('/online-events')}
-                        className="cursor-pointer rounded-2xl overflow-hidden p-8 h-[24rem] flex flex-col justify-end border border-white/5 group relative shadow-[0_20px_50px_-20px_rgba(0,170,255,0.3)] bg-black"
-                    >
-                        {/* Base Gradient */}
-                        <div className="absolute inset-0 bg-gradient-to-br from-[#050505] via-[#111111] to-[rgba(0,170,255,0.4)] opacity-80 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
-
-                        {/* Glass Tile Overlay */}
-                        <div className="absolute inset-0 glass-tile-pattern opacity-60 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
-
-                        {/* Glowing Bottom Accent */}
-                        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#00AAFF] to-transparent opacity-40 group-hover:opacity-70 transition-opacity duration-500 blur-xl z-0"></div>
-                        <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#00AAFF] shadow-[0_0_20px_#00AAFF] z-10"></div>
-
-                        <div className="relative z-10 flex flex-col gap-4">
-                            <h2 className="text-3xl font-bold text-white tracking-wide">Create</h2>
-                            <p className="text-[#CFCFCF] text-sm leading-relaxed">
-                                Join interactively from anywhere in the world with our virtual event platform
-                            </p>
-                            <span className="text-white text-sm font-semibold flex items-center gap-2 group-hover:gap-4 transition-all duration-300 mt-2">
-                                Learn more <span className="text-[#00AAFF]">&rarr;</span>
-                            </span>
-                        </div>
-                    </motion.div>
-
-                    {/* Flagship Events Card */}
-                    <motion.div
-                        whileHover={{ y: -10 }}
-                        transition={{ duration: 0.3 }}
-                        onClick={() => navigate('/main-events')}
-                        className="cursor-pointer rounded-2xl overflow-hidden p-8 h-[24rem] flex flex-col justify-end border border-white/5 group relative shadow-[0_20px_50px_-20px_rgba(255,0,51,0.3)] bg-black"
-                    >
-                        {/* Base Gradient */}
-                        <div className="absolute inset-0 bg-gradient-to-br from-[#050505] via-[#111111] to-[rgba(255,0,51,0.4)] opacity-80 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
-
-                        {/* Glass Tile Overlay */}
-                        <div className="absolute inset-0 glass-tile-pattern opacity-60 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
-
-                        {/* Glowing Bottom Accent */}
-                        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#FF0033] to-transparent opacity-40 group-hover:opacity-70 transition-opacity duration-500 blur-xl z-0"></div>
-                        <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#FF0033] shadow-[0_0_20px_#FF0033] z-10"></div>
-
-                        <div className="relative z-10 flex flex-col gap-4">
-                            <h2 className="text-3xl font-bold text-white tracking-wide">Compete</h2>
-                            <p className="text-[#CFCFCF] text-sm leading-relaxed">
-                                Experience our flagship collaborative sessions and global networking gatherings
-                            </p>
-                            <span className="text-white text-sm font-semibold flex items-center gap-2 group-hover:gap-4 transition-all duration-300 mt-2">
-                                Learn more <span className="text-[#FF0033]">&rarr;</span>
-                            </span>
-                        </div>
-                    </motion.div>
-
-                    {/* Workshop Card */}
-                    <motion.div
-                        whileHover={{ y: -10 }}
-                        transition={{ duration: 0.3 }}
-                        onClick={() => navigate('/workshop')}
-                        className="cursor-pointer rounded-2xl overflow-hidden p-8 h-[24rem] flex flex-col justify-end border border-white/5 group relative shadow-[0_20px_50px_-20px_rgba(255,215,0,0.3)] bg-black"
-                    >
-                        {/* Base Gradient */}
-                        <div className="absolute inset-0 bg-gradient-to-br from-[#050505] via-[#111111] to-[rgba(255,215,0,0.4)] opacity-80 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
-
-                        {/* Glass Tile Overlay */}
-                        <div className="absolute inset-0 glass-tile-pattern opacity-60 group-hover:opacity-100 transition-opacity duration-500 z-0"></div>
-
-                        {/* Glowing Bottom Accent */}
-                        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#FFD700] to-transparent opacity-40 group-hover:opacity-70 transition-opacity duration-500 blur-xl z-0"></div>
-                        <div className="absolute bottom-0 left-0 right-0 h-1 bg-[#FFD700] shadow-[0_0_20px_#FFD700] z-10"></div>
-
-                        <div className="relative z-10 flex flex-col gap-4">
-                            <h2 className="text-3xl font-bold text-white tracking-wide">Conquer</h2>
-                            <p className="text-[#CFCFCF] text-sm leading-relaxed">
-                                Enhance your professional skills with our exclusive hands on learning session
-                            </p>
-                            <span className="text-white text-sm font-semibold flex items-center gap-2 group-hover:gap-4 transition-all duration-300 mt-2">
-                                Learn more <span className="text-[#FFD700]">&rarr;</span>
-                            </span>
-                        </div>
-                    </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {tracks.map((track, idx) => (
+              <motion.button
+                key={track.path}
+                type="button"
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                onClick={() => navigate(track.path)}
+                className="group text-left bg-[#141414] border border-[var(--border-hairline)] hover:border-[#B92A2A] p-8 min-h-[300px] flex flex-col justify-between transition-colors duration-300"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#B92A2A]">
+                    TRACK {track.code}
+                  </span>
+                  <span className="w-8 h-[1px] bg-[var(--border-hairline-strong)] group-hover:w-12 group-hover:bg-[#B92A2A] transition-all duration-300" />
                 </div>
-            </div>
 
-            <GlobusFooter />
-        </section>
-    );
+                <div className="space-y-3 pt-10">
+                  <h3 className="font-editorial-serif text-3xl font-semibold text-[#F2EEE8]">
+                    {track.title}
+                  </h3>
+                  <p className="text-sm text-[#B5AFA6] font-light leading-relaxed">
+                    {track.description}
+                  </p>
+                  <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#F2EEE8] pt-2 group-hover:text-[#B92A2A] transition-colors">
+                    <span>Learn more</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                  </span>
+                </div>
+              </motion.button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <GlobusFooter />
+    </section>
+  );
 };
 
 export default Globus;

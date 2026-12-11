@@ -2,18 +2,34 @@
 @tailwind components;
 @tailwind utilities;
 
-/* VITSION - Cinematic Film Noir Design System */
+/* VITSION - Editorial Cinema Design System */
+:root {
+  --bg-canvas: #0A0A0A;
+  --bg-surface: #141414;
+  --text-primary: #F2EEE8;
+  --text-muted: #B5AFA6;
+  --accent-red: #B92A2A;
+  --accent-red-hover: #9E2222;
+  --border-hairline: rgba(242, 238, 232, 0.12);
+  --border-hairline-strong: rgba(242, 238, 232, 0.24);
+  --content-max-width: 1360px;
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+  --duration-slow: 550ms;
+}
+
 html,
 body,
 :root {
-  background-color: #000 !important;
+  background-color: var(--bg-canvas) !important;
+  color: var(--text-primary);
   overscroll-behavior: none;
   height: 100%;
 }
 
 #root {
   min-height: 100vh;
-  background-color: #000;
+  background-color: var(--bg-canvas);
   isolation: isolate;
   overscroll-behavior: none;
 }
@@ -22,10 +38,10 @@ body {
   padding: 0;
   margin: 0;
   overflow-x: hidden;
-  background-color: #000 !important;
+  background-color: var(--bg-canvas) !important;
+  color: var(--text-primary);
   overscroll-behavior: none;
-
-  @apply bg-background text-foreground antialiased;
+  font-family: 'Inter', system-ui, sans-serif;
 }
 
 html.lenis,
@@ -51,36 +67,36 @@ html.lenis body {
 
 @layer base {
   :root {
-    /* Pure black and white cinematic palette */
-    --background: 0 0% 0%;
-    --foreground: 0 0% 100%;
+    /* Editorial black, charcoal, warm ivory & deep red tokens */
+    --background: 0 0% 4%;
+    --foreground: 36 25% 93%;
 
-    --card: 0 0% 5%;
-    --card-foreground: 0 0% 100%;
+    --card: 0 0% 8%;
+    --card-foreground: 36 25% 93%;
 
-    --popover: 0 0% 5%;
-    --popover-foreground: 0 0% 100%;
+    --popover: 0 0% 8%;
+    --popover-foreground: 36 25% 93%;
 
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 0%;
+    --primary: 36 25% 93%;
+    --primary-foreground: 0 0% 4%;
 
     --secondary: 0 0% 10%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary-foreground: 36 25% 93%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 65%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 34 10% 68%;
 
-    --accent: 0 0% 20%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 0 63% 45%;
+    --accent-foreground: 36 25% 93%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 63% 45%;
+    --destructive-foreground: 36 25% 93%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 15%;
-    --ring: 0 0% 100%;
+    --border: 36 12% 18%;
+    --input: 0 0% 10%;
+    --ring: 0 63% 45%;
 
-    --radius: 0.5rem;
+    --radius: 0.125rem;
 
     /* Beam colors for light rays */
     --beam-primary: 0 0% 100%;
@@ -387,31 +403,97 @@ html.lenis body {
 
 /* Global Dark Scrollbar Styles */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-  background-color: #000;
+  width: 8px;
+  height: 8px;
+  background-color: var(--bg-canvas);
 }
 
 ::-webkit-scrollbar-track {
-  background: #000;
+  background: var(--bg-canvas);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #333;
-  border-radius: 5px;
+  background: #262422;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: var(--accent-red);
 }
 
-/* Editorial Cinema Homepage Utilities */
+/* Editorial Cinema Homepage & Global Utilities */
 .font-editorial-display {
   font-family: 'Barlow Condensed', 'Oswald', sans-serif;
 }
 
 .font-editorial-serif {
   font-family: 'Playfair Display', Georgia, serif;
+}
+
+.editorial-container {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.editorial-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--accent-red);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+}
+
+.editorial-btn-primary:hover {
+  background-color: var(--accent-red-hover);
+}
+
+.editorial-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--border-hairline-strong);
+  background-color: rgba(10, 10, 10, 0.55);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+.editorial-btn-outline:hover {
+  border-color: var(--accent-red);
+  background-color: rgba(185, 42, 42, 0.14);
+}
+
+.editorial-input {
+  width: 100%;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  border-radius: 2px;
+  transition: border-color var(--duration-fast) ease;
+  outline: none;
+}
+
+.editorial-input::placeholder {
+  color: rgba(181, 175, 166, 0.45);
+}
+
+.editorial-input:focus {
+  border-color: var(--accent-red);
 }
 
 .film-grain-overlay {

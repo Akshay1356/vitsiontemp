@@ -7,7 +7,7 @@ const AboutSection = () => {
     return (
         <section
             id="about"
-            className="relative w-full bg-[#111010] border-y border-white/10 overflow-hidden"
+            className="relative w-full bg-[#141414] border-y border-[var(--border-hairline)] overflow-hidden"
         >
             {/* Subtle dark paper/film grain texture */}
             <div className="absolute inset-0 film-grain-overlay pointer-events-none opacity-80" />
@@ -85,21 +85,21 @@ const AboutSection = () => {
                     {/* Center: Editorial Heading */}
                     <div className="lg:col-span-4 space-y-3 text-left">
                         <div className="flex items-center gap-2.5">
-                            <span className="w-5 h-[2px] bg-[#d92b2b]" />
-                            <span className="text-[11px] font-semibold tracking-[0.26em] uppercase text-white/75">
+                            <span className="w-5 h-[2px] bg-[#B92A2A]" />
+                            <span className="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#B5AFA6]">
                                 ABOUT US
                             </span>
                         </div>
-                        <h2 className="font-editorial-serif text-3xl sm:text-4xl font-semibold text-white leading-[1.18] tracking-tight">
+                        <h2 className="font-editorial-serif text-3xl sm:text-4xl font-semibold text-[#F2EEE8] leading-[1.18] tracking-tight">
                             More Than a Club
                             <br />
-                            A <span className="italic text-[#d92b2b] font-medium">Creative</span> Collective.
+                            A <span className="italic text-[#B92A2A] font-medium">Creative</span> Collective.
                         </h2>
                     </div>
 
                     {/* Right: Existing VITSION Copy + Expand CTA */}
                     <div className="lg:col-span-4 space-y-5 text-left">
-                        <p className="text-sm leading-relaxed text-[#cfcac3] font-light">
+                        <p className="text-sm leading-relaxed text-[#B5AFA6] font-light">
                             VITSION Movie Makers Club is the official filmmaking and visual storytelling community of VIT Chennai.
                             The club brings together passionate students interested in cinema, short films, screenwriting, direction,
                             cinematography, editing, and production.
@@ -109,13 +109,13 @@ const AboutSection = () => {
                             type="button"
                             onClick={() => setExpanded((prev) => !prev)}
                             aria-expanded={expanded}
-                            className="inline-flex items-center gap-3 px-5 py-2.5 border border-white/30 bg-black/30 hover:border-[#d92b2b] hover:bg-[#d92b2b]/10 text-white text-[11px] font-semibold uppercase tracking-[0.22em] transition-all duration-200"
+                            className="editorial-btn-outline"
                         >
                             <span>{expanded ? "SHOW LESS" : "KNOW MORE"}</span>
                             {expanded ? (
-                                <ChevronUp className="w-3.5 h-3.5 text-white/80" />
+                                <ChevronUp className="w-3.5 h-3.5 text-[#F2EEE8]/80" />
                             ) : (
-                                <ArrowRight className="w-3.5 h-3.5 text-white/80" />
+                                <ArrowRight className="w-3.5 h-3.5 text-[#F2EEE8]/80" />
                             )}
                         </button>
                     </div>
@@ -135,10 +135,10 @@ const AboutSection = () => {
                                 className="w-16 h-16 md:w-20 md:h-20 object-contain opacity-90 shrink-0"
                             />
                             <div className="space-y-2">
-                                <h3 className="text-lg font-bold tracking-[0.2em] text-[#d92b2b] uppercase">
+                                <h3 className="text-lg font-bold tracking-[0.2em] text-[#B92A2A] uppercase">
                                     VITSION
                                 </h3>
-                                <p className="text-sm text-[#cfcac3] leading-relaxed font-light">
+                                <p className="text-sm text-[#B5AFA6] leading-relaxed font-light">
                                     VITSION serves as a creative platform where ideas turn into stories and stories into films through
                                     hands-on projects, workshops, collaborations, and screenings. The club aims to nurture talent,
                                     encourage original storytelling, and build a strong filmmaking culture on campus.
@@ -155,10 +155,10 @@ const AboutSection = () => {
                                 className="w-24 md:w-32 object-contain opacity-90 shrink-0 mt-1"
                             />
                             <div className="space-y-2">
-                                <h3 className="text-lg font-bold tracking-[0.2em] text-[#d92b2b] uppercase">
+                                <h3 className="text-lg font-bold tracking-[0.2em] text-[#B92A2A] uppercase">
                                     VIT CHENNAI
                                 </h3>
-                                <p className="text-sm text-[#cfcac3] leading-relaxed font-light">
+                                <p className="text-sm text-[#B5AFA6] leading-relaxed font-light">
                                     For over 15 years, VIT Chennai has built a strong record of academic excellence, offering students the
                                     freedom to tailor their education through the Fully Flexible Credit System (FFCS). Supported by
                                     state-of-the-art infrastructure and a vibrant student community, VIT Chennai continues to promote

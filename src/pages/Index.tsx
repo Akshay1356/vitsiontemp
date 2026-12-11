@@ -1,21 +1,14 @@
 import { useRef, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Play, ArrowRight, X, Film, Calendar } from "lucide-react";
+import { Play, ArrowRight, Film, Calendar } from "lucide-react";
 import AboutSection from "@/components/AboutSection";
+import FilmDetailModal, { type EditorialFilm } from "@/components/editorial/FilmDetailModal";
 import homeData from "@/data/home.json";
 import rawFilmsData from "@/data/films.json";
 
-type FilmItem = {
-  title: string;
-  desc: string;
-  poster: string;
-  director: string;
-  link: string;
-};
-
-const filmsData = rawFilmsData as { row1: FilmItem[]; row2: FilmItem[] };
-const featuredFilms: FilmItem[] = [...filmsData.row1, ...filmsData.row2].slice(0, 4);
+const filmsData = rawFilmsData as { row1: EditorialFilm[]; row2: EditorialFilm[] };
+const featuredFilms: EditorialFilm[] = [...filmsData.row1, ...filmsData.row2].slice(0, 4);
 
 const eventPolaroids = [
   {
@@ -40,7 +33,7 @@ const eventPolaroids = [
 
 const Index = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [selectedFilm, setSelectedFilm] = useState<FilmItem | null>(null);
+  const [selectedFilm, setSelectedFilm] = useState<EditorialFilm | null>(null);
   const upcomingImages = homeData.upcomingMovie.images || [];
   const upcomingPoster = upcomingImages[0] || "";
 
@@ -66,24 +59,8 @@ const Index = () => {
     return () => obs.disconnect();
   }, []);
 
-  // Close film preview modal on Escape
-  useEffect(() => {
-    if (!selectedFilm) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedFilm(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedFilm]);
-
-  const openFilmUrl = (rawLink: string) => {
-    const raw = rawLink.trim();
-    const url = /^https?:\/\//i.test(raw) ? raw : `https://${raw.replace(/^\/+/, "")}`;
-    window.open(url, "_blank", "noopener,noreferrer");
-  };
-
   return (
-    <div className="relative w-full overflow-x-hidden bg-[#080808] text-white min-h-screen">
+    <div className="relative w-full overflow-x-hidden bg-[#0A0A0A] text-[#F2EEE8] min-h-screen">
       {/* Left Vertical Kodak Film-Strip Rail (Desktop) */}
       <aside
         aria-hidden="true"
@@ -105,7 +82,7 @@ const Index = () => {
       {/* Main Content Offset to Respect Left Film-Strip Rail */}
       <div className="md:pl-11">
         {/* ── 1. HERO SECTION ── */}
-        <section className="relative min-h-[640px] h-[92vh] max-h-[920px] w-full overflow-hidden flex items-center bg-[#080808]">
+        <section className="relative min-h-[640px] h-[92vh] max-h-[920px] w-full overflow-hidden flex items-center bg-[#0A0A0A]">
           {/* Existing Theater Background Video */}
           <video
             ref={videoRef}
@@ -119,8 +96,8 @@ const Index = () => {
           </video>
 
           {/* Editorial Cinema Lighting & Vignette Overlays */}
-          <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/80 to-[#080808]/35 z-10" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-black/70 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/35 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-black/70 z-10" />
           <div
             className="absolute -right-24 top-1/4 w-[480px] h-[480px] rounded-full pointer-events-none z-10 opacity-30 blur-[120px]"
             style={{ background: "radial-gradient(circle, #c87a32 0%, #8a1f1f 45%, transparent 75%)" }}
@@ -141,7 +118,7 @@ const Index = () => {
 
               {/* Massive Condensed Italic Wordmark + Red Brush Underline */}
               <div className="relative inline-block">
-                <h1 className="font-editorial-display italic font-black uppercase text-[clamp(4.2rem,10vw,7.4rem)] leading-[0.86] tracking-[-0.02em] text-[#f2eee7] select-none">
+                <h1 className="font-editorial-display italic font-black uppercase text-[clamp(4.2rem,10vw,7.4rem)] leading-[0.86] tracking-[-0.02em] text-[#F2EEE8] select-none">
                   VITSION
                 </h1>
                 <svg
@@ -153,7 +130,7 @@ const Index = () => {
                 >
                   <path
                     d="M4 15C72 9 185 4 316 7C262 11 140 15 18 19"
-                    stroke="#d92b2b"
+                    stroke="#B92A2A"
                     strokeWidth="6"
                     strokeLinecap="round"
                   />
@@ -172,7 +149,7 @@ const Index = () => {
               </div>
 
               {/* Real Hero Description from Existing Codebase */}
-              <p className="text-sm sm:text-base text-[#cfcac3] leading-relaxed font-light max-w-md">
+              <p className="text-sm sm:text-base text-[#B5AFA6] leading-relaxed font-light max-w-md">
                 VITSION Movie Makers Club is VIT Chennai&apos;s official filmmaking community, uniting students to
                 create films through storytelling, workshops, collaboration, and campus cinema culture.
               </p>
@@ -181,10 +158,10 @@ const Index = () => {
               <div className="pt-2">
                 <Link
                   to="/films"
-                  className="inline-flex items-center gap-3 px-6 py-3 border border-white/30 bg-black/55 hover:border-[#d92b2b] hover:bg-[#d92b2b]/15 text-white text-[11px] font-semibold uppercase tracking-[0.24em] transition-all duration-200 group"
+                  className="inline-flex items-center gap-3 px-6 py-3 border border-white/30 bg-black/55 hover:border-[#B92A2A] hover:bg-[#B92A2A]/15 text-white text-[11px] font-semibold uppercase tracking-[0.24em] transition-all duration-200 group"
                 >
                   <span>EXPLORE OUR WORK</span>
-                  <Play className="w-3 h-3 fill-white text-white group-hover:text-[#d92b2b] group-hover:fill-[#d92b2b] transition-colors" />
+                  <Play className="w-3 h-3 fill-white text-white group-hover:text-[#B92A2A] group-hover:fill-[#B92A2A] transition-colors" />
                 </Link>
               </div>
             </motion.div>
@@ -195,14 +172,14 @@ const Index = () => {
         <AboutSection />
 
         {/* ── 3. FEATURED WORK SECTION (Real films.json + home.json upcoming) ── */}
-        <section className="relative w-full bg-[#090909] py-14 md:py-16 overflow-hidden">
+        <section className="relative w-full bg-[#0A0A0A] py-14 md:py-16 overflow-hidden">
           <div className="absolute inset-0 film-grain-overlay pointer-events-none opacity-55" />
 
           <div className="relative z-10 max-w-[1360px] mx-auto px-6 md:px-14 lg:px-20">
             {/* Header Row */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
               <div className="flex items-center gap-2.5">
-                <span className="w-5 h-[2px] bg-[#d92b2b]" />
+                <span className="w-5 h-[2px] bg-[#B92A2A]" />
                 <h2 className="text-xs font-semibold tracking-[0.26em] uppercase text-white/85">
                   FEATURED WORK
                 </h2>
@@ -213,7 +190,7 @@ const Index = () => {
                 className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] uppercase text-white/75 hover:text-white transition-colors group"
               >
                 <span>VIEW ALL PROJECTS</span>
-                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-white/75 group-hover:text-[#d92b2b]" />
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform text-white/75 group-hover:text-[#B92A2A]" />
               </Link>
             </div>
 
@@ -224,7 +201,7 @@ const Index = () => {
                   key={film.title}
                   type="button"
                   onClick={() => setSelectedFilm(film)}
-                  className="group relative aspect-[16/10] w-full overflow-hidden bg-[#141414] border border-white/10 hover:border-[#d92b2b]/70 transition-all duration-300 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d92b2b]"
+                  className="group relative aspect-[16/10] w-full overflow-hidden bg-[#141414] border border-white/10 hover:border-[#B92A2A]/70 transition-all duration-300 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B92A2A]"
                 >
                   <img
                     src={film.poster}
@@ -246,7 +223,7 @@ const Index = () => {
                       </p>
                     </div>
 
-                    <span className="w-8 h-8 rounded-full border border-white/45 bg-black/40 group-hover:border-[#d92b2b] group-hover:bg-[#d92b2b] flex items-center justify-center shrink-0 transition-colors duration-200">
+                    <span className="w-8 h-8 rounded-full border border-white/45 bg-black/40 group-hover:border-[#B92A2A] group-hover:bg-[#B92A2A] flex items-center justify-center shrink-0 transition-colors duration-200">
                       <Play className="w-3 h-3 fill-white text-white ml-0.5" />
                     </span>
                   </div>
@@ -258,7 +235,7 @@ const Index = () => {
             {upcomingPoster && (
               <Link
                 to="/films"
-                className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 border border-white/10 bg-[#111010]/90 hover:border-[#d92b2b]/50 transition-colors group"
+                className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 border border-white/10 bg-[#141414]/90 hover:border-[#B92A2A]/50 transition-colors group"
               >
                 <div className="flex items-center gap-4">
                   <img
@@ -269,7 +246,7 @@ const Index = () => {
                     className="w-14 h-14 object-cover border border-white/15 shrink-0"
                   />
                   <div>
-                    <span className="inline-block text-[10px] font-semibold tracking-[0.24em] uppercase text-[#d92b2b]">
+                    <span className="inline-block text-[10px] font-semibold tracking-[0.24em] uppercase text-[#B92A2A]">
                       UPCOMING FILM
                     </span>
                     <p className="font-editorial-serif text-lg text-white leading-snug">
@@ -278,7 +255,7 @@ const Index = () => {
                   </div>
                 </div>
                 <span className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] uppercase text-white/70 group-hover:text-white">
-                  <Film className="w-3.5 h-3.5 text-[#d92b2b]" />
+                  <Film className="w-3.5 h-3.5 text-[#B92A2A]" />
                   <span>SEE FILMS</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </span>
@@ -288,7 +265,7 @@ const Index = () => {
         </section>
 
         {/* ── 4. EVENTS & SCREENINGS SECTION (Real home.json Globus '26 + Gallery Polaroids) ── */}
-        <section className="relative w-full bg-[#0c0808] border-t border-white/10 overflow-hidden">
+        <section className="relative w-full bg-[#0A0A0A] border-t border-white/10 overflow-hidden">
           {/* Crimson Darkroom Glow on Left */}
           <div
             className="absolute inset-y-0 left-0 w-full md:w-1/2 pointer-events-none opacity-65"
@@ -318,13 +295,13 @@ const Index = () => {
               {/* Center: Events & Screenings + Globus '26 Real Copy */}
               <div className="lg:col-span-4 space-y-4 text-left">
                 <div className="flex items-center gap-2.5">
-                  <span className="w-5 h-[2px] bg-[#d92b2b]" />
+                  <span className="w-5 h-[2px] bg-[#B92A2A]" />
                   <h2 className="text-xs font-semibold tracking-[0.26em] uppercase text-white/85">
                     EVENTS &amp; SCREENINGS
                   </h2>
                 </div>
 
-                <p className="text-sm text-[#cfcac3] leading-relaxed font-light">
+                <p className="text-sm text-[#B5AFA6] leading-relaxed font-light">
                   <span className="text-white font-medium">{homeData.eventAnnouncement.title}</span> —{" "}
                   {homeData.eventAnnouncement.description}
                 </p>
@@ -332,7 +309,7 @@ const Index = () => {
                 <div className="flex flex-wrap items-center gap-4 pt-2">
                   <Link
                     to={homeData.eventAnnouncement.buttonLink}
-                    className="inline-flex items-center gap-2.5 px-5 py-2.5 border border-white/30 bg-black/50 hover:border-[#d92b2b] hover:bg-[#d92b2b]/15 text-white text-[11px] font-semibold uppercase tracking-[0.22em] transition-all duration-200"
+                    className="inline-flex items-center gap-2.5 px-5 py-2.5 border border-white/30 bg-black/50 hover:border-[#B92A2A] hover:bg-[#B92A2A]/15 text-white text-[11px] font-semibold uppercase tracking-[0.22em] transition-all duration-200"
                   >
                     <span>{homeData.eventAnnouncement.buttonText}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -342,7 +319,7 @@ const Index = () => {
                     to="/events"
                     className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors"
                   >
-                    <Calendar className="w-3.5 h-3.5 text-[#d92b2b]" />
+                    <Calendar className="w-3.5 h-3.5 text-[#B92A2A]" />
                     <span>ALL EVENTS</span>
                   </Link>
                 </div>
@@ -375,70 +352,12 @@ const Index = () => {
         </section>
       </div>
 
-      {/* Film Detail Modal (Preserves Films.tsx modal + YouTube watch behavior) */}
-      {selectedFilm && (
-        <div
-          className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/85 backdrop-blur-sm p-4"
-          onClick={() => setSelectedFilm(null)}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl bg-[#121212] border border-white/15 rounded-xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2"
-          >
-            <div className="bg-black flex items-center justify-center max-h-[55vh] md:max-h-[80vh]">
-              <img
-                src={selectedFilm.poster}
-                alt={selectedFilm.title}
-                className="w-full h-full object-contain max-h-[55vh] md:max-h-[80vh]"
-              />
-            </div>
-
-            <div className="p-6 md:p-8 flex flex-col justify-center gap-4">
-              <div>
-                <p className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#d92b2b] mb-1">
-                  SHORT FILM
-                </p>
-                <h3 className="font-editorial-serif text-2xl md:text-3xl font-semibold text-white">
-                  {selectedFilm.title}
-                </h3>
-                <p className="text-xs uppercase tracking-[0.18em] text-white/60 mt-1.5">
-                  Director: {selectedFilm.director.trim()}
-                </p>
-              </div>
-
-              <p className="text-sm text-[#cfcac3] leading-relaxed font-light">
-                {selectedFilm.desc}
-              </p>
-
-              <div className="pt-2 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => openFilmUrl(selectedFilm.link)}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#d92b2b] hover:bg-[#b92020] text-white text-xs font-semibold uppercase tracking-[0.2em] transition-colors"
-                >
-                  <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>Watch Now</span>
-                </button>
-                <Link
-                  to="/films"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-white/25 hover:border-white text-white text-xs font-semibold uppercase tracking-[0.2em] transition-colors"
-                >
-                  <span>All Films</span>
-                </Link>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setSelectedFilm(null)}
-              aria-label="Close modal"
-              className="absolute top-3 right-3 p-2 rounded-full bg-black/70 hover:bg-black text-white border border-white/15 transition-colors"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      )}
+      {/* Film Detail Modal (Shared across Index & Films) */}
+      <FilmDetailModal
+        film={selectedFilm}
+        onClose={() => setSelectedFilm(null)}
+        showAllFilmsLink
+      />
     </div>
   );
 };

@@ -1,6 +1,4 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import Footer from './Footer';
 
 const GlobusFooter = () => {
@@ -14,62 +12,47 @@ const GlobusFooter = () => {
     ];
 
     return (
-        <div className="w-full relative z-10 mt-auto flex flex-col">
-            {/* Globus Section */}
-            <div className="w-full relative">
-                {/* Gradient separator */}
-                <div className="h-px w-full bg-gradient-to-r from-transparent via-[#A6FF00]/30 to-transparent" />
-
-                <div className="bg-[#000000]/95 backdrop-blur-md pt-8 pb-4 px-6">
-                    <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
-
-                        {/* Brand */}
-                        <div className="space-y-3 mb-6 flex flex-col items-center">
-                            <button
-                                onClick={() => {
-                                    navigate('/globus');
-                                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                                }}
-                                className="text-4xl font-black tracking-wider"
-                            >
-                                <span className="text-[#A6FF00] uppercase" style={{ fontFamily: "'Arial Black', sans-serif" }}>
-                                    Globus
-                                </span>
-                            </button>
-                            <p className="text-[#CFCFCF] text-sm leading-relaxed max-w-md">
-                                A global platform for innovation, collaboration, workshops, events, and networking — powered by VITSION.
-                            </p>
-                            {/* Decorative orbs */}
-                            <div className="flex gap-2 pt-2 justify-center">
-                                <div className="w-2.5 h-2.5 rounded-full bg-[#A6FF00] opacity-70" />
-                                <div className="w-2.5 h-2.5 rounded-full bg-[#FF3FA4] opacity-70" />
-                                <div className="w-2.5 h-2.5 rounded-full bg-[#FFD84A] opacity-70" />
-                            </div>
-                        </div>
-
-                        {/* Navigation */}
-                        <div className="w-full max-w-2xl">
-                            <ul className="flex flex-wrap justify-center items-center gap-6 sm:gap-10">
-                                {links.map((link) => (
-                                    <li key={link.name}>
-                                        <button
-                                            onClick={() => {
-                                                navigate(link.path);
-                                                window.scrollTo({ top: 0, behavior: 'smooth' });
-                                            }}
-                                            className="text-[#CFCFCF] hover:text-[#FFFFFF] text-sm sm:text-base font-medium transition-colors duration-200"
-                                        >
-                                            {link.name}
-                                        </button>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+        <div className="w-full relative z-10 mt-auto flex flex-col bg-[#0A0A0A]">
+            <div className="w-full border-t border-[var(--border-hairline)] bg-[#141414]">
+                <div className="max-w-[1360px] mx-auto px-6 md:px-14 lg:px-20 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div className="space-y-2 text-center md:text-left">
+                        <button
+                            type="button"
+                            onClick={() => {
+                                navigate('/globus');
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            className="inline-flex items-center gap-2.5 group"
+                        >
+                            <span className="w-4 h-[2px] bg-[#B92A2A]" />
+                            <span className="font-editorial-display italic font-black text-2xl tracking-[0.14em] text-[#F2EEE8] uppercase group-hover:text-[#B92A2A] transition-colors">
+                                GLOBUS
+                            </span>
+                        </button>
+                        <p className="text-[#B5AFA6] text-xs sm:text-sm leading-relaxed max-w-md font-light">
+                            A global platform for innovation, collaboration, workshops, events, and networking — powered by VITSION.
+                        </p>
                     </div>
+
+                    <ul className="flex flex-wrap justify-center items-center gap-6 sm:gap-8">
+                        {links.map((link) => (
+                            <li key={link.name}>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        navigate(link.path);
+                                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                                    }}
+                                    className="text-[#B5AFA6] hover:text-[#F2EEE8] text-[11px] font-semibold uppercase tracking-[0.22em] transition-colors duration-200 border-b border-transparent hover:border-[#B92A2A] pb-1"
+                                >
+                                    {link.name}
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
             </div>
 
-            {/* VITSION Main Footer Integration */}
             <Footer />
         </div>
     );

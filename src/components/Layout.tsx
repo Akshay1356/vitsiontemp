@@ -23,7 +23,7 @@ const socialItems = [
     { label: "Instagram", link: "https://www.instagram.com/vitsionmoviemakers" },
     { label: "Linkedin", link: "https://www.linkedin.com/company/vitsionmoviemakersclub/" },
     { label: "LetterBox", link: "https://letterboxd.com/vitsion/" },
-    { label: "YouTube", link: "http://www.youtube.com/@VITSIONMovieMakers" },
+    { label: "YouTube", link: "https://www.youtube.com/@VITSIONMovieMakers" },
 ];
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
@@ -60,13 +60,13 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                                 socialItems={socialItems}
                                 displaySocials={true}
                                 displayItemNumbering={false}
-                                menuButtonColor="#ffffff"
-                                openMenuButtonColor="#0f0e0eff"
-                                changeMenuColorOnOpen={true}
-                                colors={["#0a0a0aff", "#f1ececff", "#3a3a3a"]}
+                                menuButtonColor="#F2EEE8"
+                                openMenuButtonColor="#F2EEE8"
+                                changeMenuColorOnOpen={false}
+                                colors={["#0A0A0A", "#141414", "#1F1D1B"]}
                                 logoUrl="/vitsion white.webp"
                                 hideLogo={false}
-                                accentColor="#0c0c0cff"
+                                accentColor="#B92A2A"
                                 isFixed={true}
                                 className=""
                                 onMenuOpen={() => { }}

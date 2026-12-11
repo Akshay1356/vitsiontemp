@@ -62,6 +62,22 @@ export default {
           secondary: "hsl(var(--beam-secondary))",
           tertiary: "hsl(var(--beam-tertiary))",
         },
+        cinema: {
+          canvas: "#0A0A0A",
+          surface: "#141414",
+          ink: "#F2EEE8",
+          muted: "#B5AFA6",
+          red: "#B92A2A",
+          "red-hover": "#9E2222",
+        },
+      },
+      maxWidth: {
+        editorial: "1360px",
+      },
+      fontFamily: {
+        display: ["'Barlow Condensed'", "'Oswald'", "sans-serif"],
+        serif: ["'Playfair Display'", "Georgia", "serif"],
+        sans: ["'Inter'", "system-ui", "sans-serif"],
       },
       backgroundImage: {
         "gradient-radial": "radial-gradient(ellipse at center, var(--tw-gradient-stops))",

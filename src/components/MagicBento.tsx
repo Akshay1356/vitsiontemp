@@ -5,48 +5,48 @@ import './MagicBento.css';
 
 const DEFAULT_PARTICLE_COUNT = 12;
 const DEFAULT_SPOTLIGHT_RADIUS = 300;
-const DEFAULT_GLOW_COLOR = '132, 0, 255';
+const DEFAULT_GLOW_COLOR = '185, 42, 42';
 const MOBILE_BREAKPOINT = 768;
 
 const cardData = [
     {
-        color: '#060010',
+        color: '#141414',
         title: 'Title',
         description: 'Track user behavior',
         label: 'Title'
     },
     {
-        color: '#060010',
+        color: '#141414',
         title: 'Date and Participants',
         description: 'Centralized data view',
         label: 'Date & Participants'
     },
     {
-        color: '#060010',
+        color: '#141414',
         title: 'Event Display',
         description: 'Event Poster',
         label: 'Poster'
     },
     {
-        color: '#060010',
+        color: '#141414',
         title: 'Collaboration',
         description: 'Work together seamlessly',
         label: 'Teamwork'
     },
     {
-        color: '#060010',
+        color: '#141414',
         title: 'Description',
         description: 'Streamline workflows',
         label: 'Description'
     },
     {
-        color: '#060010',
+        color: '#141414',
         title: '',
         description: '',
         label: ''
     },
     {
-        color: '#060010',
+        color: '#141414',
         title: '',
         description: '',
         label: ''

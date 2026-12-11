@@ -416,35 +416,28 @@ export const StaggeredMenu = ({
                             <ul className="sm-socials-list flex gap-4" role="list">
                                 {socialItems.map((s, i) => {
                                     let Icon = null;
-                                    let colorClass = "text-white";
-                                    // Determine icon and specific hover color
+                                    const colorClass = "text-[#B5AFA6] hover:text-[#B92A2A]";
                                     switch (s.label.toLowerCase()) {
                                         case 'instagram':
                                             Icon = Instagram;
-                                            colorClass = "hover:text-[#E1306C]";
                                             break;
                                         case 'facebook':
                                             Icon = Facebook;
-                                            colorClass = "hover:text-[#1877F2]";
                                             break;
                                         case 'youtube':
                                             Icon = Youtube;
-                                            colorClass = "hover:text-[#ea4335]";
                                             break;
                                         case 'twitter':
                                         case 'x':
-                                            Icon = Twitter; // Using Twitter icon for X, commonly done or import simple 'X'
-                                            colorClass = "hover:text-gray-400";
+                                            Icon = Twitter;
                                             break;
                                         case 'letterbox':
                                         case 'letterboxd':
-                                            Icon = Clapperboard; // Placeholder for Letterboxd if not available
-                                            colorClass = "hover:text-[#40bcf4]";
+                                            Icon = Clapperboard;
                                             break;
                                         case 'linkedin':
                                         case 'linked in':
                                             Icon = Linkedin;
-                                            colorClass = "hover:text-[#0077b5]";
                                             break;
                                         default:
                                             Icon = null;
