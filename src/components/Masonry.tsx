@@ -59,7 +59,7 @@ const Masonry = ({
             onClick={() => setSelectedItem(item)}
           >
             <div className="masonry-clipper">
-              <div className="overflow-hidden bg-[#0A0A0A]">
+              <div className="overflow-hidden bg-cinema-canvas">
                 <img
                   src={item.img}
                   alt={`VITSION archive still ${idx + 1}`}
@@ -68,9 +68,9 @@ const Masonry = ({
                   className="masonry-img"
                 />
               </div>
-              <div className="flex items-center justify-between px-1 pt-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-[#B5AFA6]/75 group-hover:text-[#F2EEE8] transition-colors duration-250">
+              <div className="flex items-center justify-between px-1 pt-2 text-[9px] font-semibold uppercase tracking-[0.22em] text-cinema-muted/80 group-hover:text-cinema-ink transition-colors duration-250">
                 <span>FRAME {String(idx + 1).padStart(2, "0")}</span>
-                <span className="text-[#B92A2A] opacity-0 group-hover:opacity-100 transition-opacity duration-250">
+                <span className="text-cinema-gold opacity-0 group-hover:opacity-100 transition-opacity duration-250">
                   OPEN STILL
                 </span>
               </div>
@@ -96,7 +96,7 @@ const Masonry = ({
               type="button"
               onClick={() => setSelectedItem(null)}
               aria-label="Close image preview"
-              className="absolute top-4 right-4 p-2.5 bg-[#141414] hover:bg-[#B92A2A] text-[#F2EEE8] border border-[var(--border-hairline-strong)] transition-colors duration-250"
+              className="absolute top-4 right-4 p-2.5 bg-cinema-surface hover:bg-cinema-purple hover:border-cinema-violet text-cinema-ink border border-[var(--border-hairline-strong)] transition-colors duration-250"
             >
               <X className="w-5 h-5" />
             </button>
@@ -106,7 +106,7 @@ const Masonry = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 10 }}
               transition={{ duration: DURATION_FAST, ease: CINEMA_EASE }}
-              className="relative max-w-[90vw] max-h-[88vh] bg-[#141414] border border-[var(--border-hairline-strong)] p-2"
+              className="relative max-w-[90vw] max-h-[88vh] bg-cinema-surface border border-[var(--border-hairline-strong)] p-2"
               onClick={(e) => e.stopPropagation()}
             >
               <img

@@ -1,51 +1,72 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import homeData from "@/data/home.json";
+import { vitsionHomeData } from "@/lib/vitsionData";
 
+/**
+ * Editorial split feature banner for the flagship Globus '26 festival.
+ */
 const EventAnnouncement = () => {
-  const data = homeData.eventAnnouncement;
+  const data = vitsionHomeData.eventAnnouncement;
 
   return (
-    <article className="relative w-full min-h-[420px] md:min-h-[480px] bg-[#141414] border border-[var(--border-hairline)] hover:border-[#B92A2A]/60 transition-colors duration-300 ease-cinema overflow-hidden group">
-      {/* Background Image */}
-      <img
-        src={data.backgroundImage}
-        alt={data.title}
-        loading="lazy"
-        decoding="async"
-        className="absolute inset-0 w-full h-full object-cover object-center opacity-40 transition-transform duration-450 ease-cinema group-hover:scale-[1.03]"
-      />
+    <article className="grid grid-cols-1 lg:grid-cols-12 border border-[var(--border-hairline)] bg-cinema-surface/40 overflow-hidden group">
+      {/* Left: Editorial Copy & Track Index */}
+      <div className="lg:col-span-6 p-8 sm:p-12 lg:p-14 flex flex-col justify-between gap-10">
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <span className="w-5 h-[1.5px] bg-cinema-violet" />
+            <span className="text-[10px] font-semibold tracking-[0.28em] uppercase text-cinema-gold">
+              FLAGSHIP FESTIVAL
+            </span>
+          </div>
 
-      {/* Editorial Dark Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/45 opacity-95 group-hover:opacity-100 transition-opacity duration-300" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-black/50" />
+          <h2 className="font-editorial-display italic font-black uppercase text-[clamp(3.2rem,6vw,5.4rem)] leading-[0.86] text-cinema-ink">
+            {data.title}
+          </h2>
 
-      {/* Content */}
-      <div className="relative z-10 flex flex-col justify-end min-h-[420px] md:min-h-[480px] p-6 sm:p-10 md:p-14 max-w-3xl space-y-5">
-        <div className="flex items-center gap-2.5">
-          <span className="w-5 h-[2px] bg-[#B92A2A]" />
-          <span className="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#B5AFA6]">
-            FLAGSHIP FESTIVAL
-          </span>
+          <p className="text-sm sm:text-base text-cinema-muted font-light leading-relaxed max-w-md pt-2">
+            {data.description}
+          </p>
         </div>
 
-        <h2 className="font-editorial-display italic font-black uppercase text-[clamp(2.8rem,7vw,5.4rem)] leading-[0.9] text-[#F2EEE8]">
-          {data.title}
-        </h2>
+        <div className="space-y-6">
+          <div className="grid grid-cols-3 gap-4 pt-5 border-t border-[var(--border-hairline)] text-[10px] font-semibold uppercase tracking-[0.22em]">
+            <Link to="/online-events" className="text-cinema-muted hover:text-cinema-gold transition-colors">
+              <span className="block text-cinema-gold mb-1">01</span>
+              Create
+            </Link>
+            <Link to="/main-events" className="text-cinema-muted hover:text-cinema-gold transition-colors">
+              <span className="block text-cinema-gold mb-1">02</span>
+              Compete
+            </Link>
+            <Link to="/workshop" className="text-cinema-muted hover:text-cinema-gold transition-colors">
+              <span className="block text-cinema-gold mb-1">03</span>
+              Conquer
+            </Link>
+          </div>
 
-        <p className="text-sm sm:text-base text-[#B5AFA6] leading-relaxed font-light max-w-xl">
-          {data.description}
-        </p>
-
-        <div className="pt-2 flex flex-wrap gap-3">
-          <Link to={data.buttonLink} className="editorial-btn-primary group/btn">
-            <span>{data.buttonText}</span>
-            <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform duration-250 ease-cinema" />
-          </Link>
-          <Link to="/events/2025-26" className="editorial-btn-outline">
-            <span>2025-26 ARCHIVE</span>
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <Link to={data.buttonLink} className="editorial-btn-primary group/btn">
+              <span>{data.buttonText} GLOBUS</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform duration-250" />
+            </Link>
+            <Link to="/events/2025-26" className="editorial-btn-outline">
+              <span>2025–26 PROGRAMME</span>
+            </Link>
+          </div>
         </div>
+      </div>
+
+      {/* Right: Widescreen Photographic Lead */}
+      <div className="lg:col-span-6 relative min-h-[320px] lg:min-h-[480px] overflow-hidden border-t lg:border-t-0 lg:border-l border-[var(--border-hairline)] bg-cinema-canvas">
+        <img
+          src={data.backgroundImage}
+          alt={data.title}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-450 ease-cinema group-hover:scale-[1.03]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-tr from-cinema-canvas/70 via-cinema-purple/15 to-transparent" />
       </div>
     </article>
   );

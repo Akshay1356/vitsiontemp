@@ -2,16 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
-/* VITSION - Editorial Cinema Design System */
+/* VITSION - Editorial Cinema Design System (Black / Deep Purple / Muted Gold) */
 :root {
-  --bg-canvas: #0A0A0A;
-  --bg-surface: #141414;
-  --text-primary: #F2EEE8;
-  --text-muted: #B5AFA6;
-  --accent-red: #B92A2A;
-  --accent-red-hover: #9E2222;
-  --border-hairline: rgba(242, 238, 232, 0.12);
-  --border-hairline-strong: rgba(242, 238, 232, 0.24);
+  --bg-canvas: #09090B;
+  --bg-surface: #121015;
+  --text-primary: #F4F1EA;
+  --text-muted: #A8A3AD;
+  --accent-purple: #5B21B6;
+  --accent-purple-bright: #7C3AED;
+  --accent-gold: #C9A227;
+  --accent-gold-warm: #D8B44A;
+  --border-hairline: rgba(255, 255, 255, 0.12);
+  --border-hairline-strong: rgba(255, 255, 255, 0.22);
+  --border-purple: rgba(124, 58, 237, 0.45);
+  --border-gold: rgba(201, 162, 39, 0.65);
   --content-max-width: 1360px;
   --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 250ms;
@@ -69,34 +73,34 @@ html.lenis body {
 
 @layer base {
   :root {
-    /* Editorial black, charcoal, warm ivory & deep red tokens */
-    --background: 0 0% 4%;
-    --foreground: 36 25% 93%;
+    /* Editorial near-black, deep purple & muted gold palette */
+    --background: 240 10% 4%;
+    --foreground: 42 29% 94%;
 
-    --card: 0 0% 8%;
-    --card-foreground: 36 25% 93%;
+    --card: 264 13% 7%;
+    --card-foreground: 42 29% 94%;
 
-    --popover: 0 0% 8%;
-    --popover-foreground: 36 25% 93%;
+    --popover: 264 13% 7%;
+    --popover-foreground: 42 29% 94%;
 
-    --primary: 36 25% 93%;
-    --primary-foreground: 0 0% 4%;
+    --primary: 42 29% 94%;
+    --primary-foreground: 240 10% 4%;
 
-    --secondary: 0 0% 10%;
-    --secondary-foreground: 36 25% 93%;
+    --secondary: 264 13% 10%;
+    --secondary-foreground: 42 29% 94%;
 
-    --muted: 0 0% 14%;
-    --muted-foreground: 34 10% 68%;
+    --muted: 264 10% 14%;
+    --muted-foreground: 270 6% 66%;
 
-    --accent: 0 63% 45%;
-    --accent-foreground: 36 25% 93%;
+    --accent: 263 69% 42%;
+    --accent-foreground: 42 29% 94%;
 
-    --destructive: 0 63% 45%;
-    --destructive-foreground: 36 25% 93%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 42 29% 94%;
 
-    --border: 36 12% 18%;
-    --input: 0 0% 10%;
-    --ring: 0 63% 45%;
+    --border: 270 10% 18%;
+    --input: 264 13% 9%;
+    --ring: 263 83% 58%;
 
     --radius: 0.125rem;
 
@@ -419,7 +423,7 @@ html.lenis body {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-red);
+  background: var(--accent-purple-bright);
 }
 
 /* Editorial Cinema Homepage & Global Utilities */
@@ -444,17 +448,20 @@ html.lenis body {
   justify-content: center;
   gap: 0.65rem;
   padding: 0.75rem 1.5rem;
-  background-color: var(--accent-red);
+  background-color: rgba(9, 9, 11, 0.72);
+  border: 1px solid var(--accent-gold);
   color: var(--text-primary);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  transition: background-color var(--duration-fast) var(--ease-cinema), border-color var(--duration-fast) var(--ease-cinema), color var(--duration-fast) var(--ease-cinema);
+  transition: background-color var(--duration-base) var(--ease-cinema), border-color var(--duration-base) var(--ease-cinema), color var(--duration-base) var(--ease-cinema);
 }
 
 .editorial-btn-primary:hover {
-  background-color: var(--accent-red-hover);
+  background-color: var(--accent-gold);
+  border-color: var(--accent-gold-warm);
+  color: var(--bg-canvas);
 }
 
 .editorial-btn-outline {
@@ -464,18 +471,38 @@ html.lenis body {
   gap: 0.65rem;
   padding: 0.75rem 1.5rem;
   border: 1px solid var(--border-hairline-strong);
-  background-color: rgba(10, 10, 10, 0.55);
+  background-color: rgba(9, 9, 11, 0.55);
   color: var(--text-primary);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  transition: border-color var(--duration-fast) var(--ease-cinema), background-color var(--duration-fast) var(--ease-cinema), color var(--duration-fast) var(--ease-cinema);
+  transition: border-color var(--duration-base) var(--ease-cinema), background-color var(--duration-base) var(--ease-cinema), color var(--duration-base) var(--ease-cinema);
 }
 
 .editorial-btn-outline:hover {
-  border-color: var(--accent-red);
-  background-color: rgba(185, 42, 42, 0.14);
+  border-color: var(--accent-purple-bright);
+  background-color: rgba(91, 33, 182, 0.18);
+}
+
+.editorial-btn-purple {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--accent-purple);
+  border: 1px solid var(--accent-purple-bright);
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: background-color var(--duration-base) var(--ease-cinema), border-color var(--duration-base) var(--ease-cinema);
+}
+
+.editorial-btn-purple:hover {
+  background-color: var(--accent-purple-bright);
 }
 
 .editorial-input {
@@ -486,16 +513,37 @@ html.lenis body {
   padding: 0.75rem 1rem;
   font-size: 0.875rem;
   border-radius: 2px;
-  transition: border-color var(--duration-fast) var(--ease-cinema);
+  transition: border-color var(--duration-base) var(--ease-cinema);
   outline: none;
 }
 
 .editorial-input::placeholder {
-  color: rgba(181, 175, 166, 0.45);
+  color: rgba(168, 163, 173, 0.45);
 }
 
 .editorial-input:focus {
-  border-color: var(--accent-red);
+  border-color: var(--accent-purple-bright);
+}
+
+.editorial-input-minimal {
+  width: 100%;
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--text-primary);
+  padding: 0.85rem 0;
+  font-size: 0.95rem;
+  border-radius: 0;
+  transition: border-color var(--duration-base) var(--ease-cinema);
+  outline: none;
+}
+
+.editorial-input-minimal::placeholder {
+  color: rgba(168, 163, 173, 0.4);
+}
+
+.editorial-input-minimal:focus {
+  border-bottom-color: var(--accent-purple-bright);
 }
 
 .film-grain-overlay {

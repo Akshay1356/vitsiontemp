@@ -1,13 +1,10 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { Link, useLocation } from "react-router-dom";
 import { Calendar, Clock, MapPin, ArrowUpRight, Info } from "lucide-react";
 import GlobusFooter from "@/components/GlobusFooter";
 import EditorialPageHeader from "@/components/editorial/EditorialPageHeader";
-import {
-  CINEMA_EASE,
-  DURATION_REVEAL,
-  VIEWPORT_ONCE,
-} from "@/lib/motion";
+import { CINEMA_EASE, DURATION_REVEAL, VIEWPORT_ONCE } from "@/lib/motion";
 import EventModal from "@/pages/GlobusEvents/EventModal";
 
 export interface GlobusEventItem {
@@ -29,109 +26,150 @@ interface GlobusEventGridProps {
   columns?: 2 | 3;
 }
 
+const trackTabs = [
+  { code: "01", label: "Create", path: "/online-events" },
+  { code: "02", label: "Compete", path: "/main-events" },
+  { code: "03", label: "Conquer", path: "/workshop" },
+];
+
+/**
+ * Editorial alternating programme spread for Globus festival tracks.
+ */
 const GlobusEventGrid = ({
   eyebrow,
   title,
   subtitle,
   items,
-  columns = 2,
 }: GlobusEventGridProps) => {
   const [selectedItem, setSelectedItem] = useState<GlobusEventItem | null>(null);
+  const location = useLocation();
 
   return (
-    <section className="min-h-screen w-full bg-[#0A0A0A] text-[#F2EEE8] relative overflow-x-hidden flex flex-col">
-      <div className="absolute inset-0 film-grain-overlay pointer-events-none opacity-60" />
+    <section className="min-h-screen w-full bg-cinema-canvas text-cinema-ink relative overflow-x-hidden flex flex-col">
+      <div className="fixed inset-0 film-grain-overlay pointer-events-none z-50 opacity-45" />
 
-      <div className="relative z-10 w-full max-w-[1360px] mx-auto px-6 md:px-14 lg:px-20 pt-28 md:pt-36 pb-20 flex-grow">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-14 lg:px-20 pt-28 md:pt-36 pb-20 flex-grow space-y-12">
         <EditorialPageHeader
           eyebrow={eyebrow}
           title={title}
           subtitle={subtitle}
           showBack
           backTo="/globus"
+          metaRight={`${items.length} EVENTS`}
         />
 
-        <div
-          className={
-            columns === 3
-              ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-              : "grid grid-cols-1 md:grid-cols-2 gap-8"
-          }
-        >
-          {items.map((item, idx) => (
-            <motion.article
-              key={item.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT_ONCE}
-              transition={{
-                duration: DURATION_REVEAL,
-                delay: Math.min((idx % 3) * 0.08, 0.24),
-                ease: CINEMA_EASE,
-              }}
-              className="group bg-[#141414] border border-[var(--border-hairline)] hover:border-[#B92A2A]/70 transition-colors duration-300 ease-cinema flex flex-col"
-            >
-              {/* Poster Frame */}
-              <div className="relative aspect-[4/3] w-full bg-[#0A0A0A] border-b border-[var(--border-hairline)] overflow-hidden p-3 flex items-center justify-center">
-                <img
-                  src={item.poster}
-                  alt={item.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-contain transition-transform duration-450 ease-cinema group-hover:scale-[1.02]"
-                />
-              </div>
+        {/* Track Navigation Strip */}
+        <div className="flex flex-wrap items-center gap-6 pb-8 border-b border-[var(--border-hairline)]">
+          {trackTabs.map((tab) => {
+            const active = location.pathname === tab.path;
+            return (
+              <Link
+                key={tab.path}
+                to={tab.path}
+                className={`inline-flex items-baseline gap-2 pb-1 border-b transition-colors duration-250 ${
+                  active
+                    ? "border-cinema-gold text-cinema-ink"
+                    : "border-transparent text-cinema-muted hover:text-cinema-ink"
+                }`}
+              >
+                <span className="text-[10px] font-semibold tracking-[0.24em] text-cinema-gold">
+                  {tab.code}
+                </span>
+                <span className="text-xs font-semibold uppercase tracking-[0.22em]">
+                  {tab.label}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
 
-              {/* Body */}
-              <div className="p-6 flex flex-col flex-grow gap-4">
-                {/* Metadata Strip */}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B5AFA6]">
-                  <span className="inline-flex items-center gap-1.5 text-[#F2EEE8]">
-                    <Calendar className="w-3 h-3 text-[#B92A2A]" />
-                    {item.date}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-3 h-3 text-[#B92A2A]" />
-                    {item.time}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-3 h-3 text-[#B92A2A]" />
-                    {item.venue}
-                  </span>
+        {/* Alternating Asymmetric Event Spreads */}
+        <div className="divide-y divide-[var(--border-hairline)]">
+          {items.map((item, idx) => {
+            const reversed = idx % 2 === 1;
+            return (
+              <motion.article
+                key={item.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_ONCE}
+                transition={{
+                  duration: DURATION_REVEAL,
+                  delay: Math.min((idx % 2) * 0.08, 0.16),
+                  ease: CINEMA_EASE,
+                }}
+                className="group py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
+              >
+                {/* Poster Visual */}
+                <div
+                  className={`lg:col-span-6 ${reversed ? "lg:order-2" : "lg:order-1"}`}
+                >
+                  <div className="relative aspect-[4/3] w-full bg-cinema-surface border border-[var(--border-hairline)] group-hover:border-cinema-violet/70 transition-colors duration-300 overflow-hidden p-3 flex items-center justify-center">
+                    <img
+                      src={item.poster}
+                      alt={item.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-contain transition-transform duration-450 ease-cinema group-hover:scale-[1.03]"
+                    />
+                  </div>
                 </div>
 
-                <div>
-                  <h2 className="font-editorial-serif text-2xl font-semibold text-[#F2EEE8] leading-snug transition-transform duration-300 ease-cinema group-hover:-translate-y-[3px]">
-                    {item.title}
-                  </h2>
-                  <p className="text-sm text-[#B5AFA6] font-light leading-relaxed mt-2">
-                    {item.desc}
-                  </p>
-                </div>
+                {/* Editorial Details */}
+                <div
+                  className={`lg:col-span-6 space-y-6 ${reversed ? "lg:order-1" : "lg:order-2"}`}
+                >
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-cinema-muted">
+                    <span className="text-cinema-gold">
+                      #{String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-cinema-ink">
+                      <Calendar className="w-3.5 h-3.5 text-cinema-gold" />
+                      {item.date}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-cinema-violet" />
+                      {item.time}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="w-3.5 h-3.5 text-cinema-violet" />
+                      {item.venue}
+                    </span>
+                  </div>
 
-                <div className="pt-3 mt-auto grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setSelectedItem(item)}
-                    className="editorial-btn-outline w-full"
-                  >
-                    <Info className="w-3.5 h-3.5" />
-                    <span>More Info</span>
-                  </button>
+                  <div className="space-y-3">
+                    <h2 className="font-editorial-display italic font-black uppercase text-4xl sm:text-5xl leading-[0.88] text-cinema-ink">
+                      {item.title}
+                    </h2>
+                    <p className="text-sm sm:text-base text-cinema-muted font-light leading-relaxed max-w-xl">
+                      {item.desc}
+                    </p>
+                  </div>
 
-                  <a
-                    href="https://eventhubcc.vit.ac.in/EventHub/login"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="editorial-btn-primary w-full group/btn"
-                  >
-                    <span>Register Now</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-250 ease-cinema" />
-                  </a>
+                  <div className="pt-2 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedItem(item)}
+                      className="editorial-btn-outline"
+                    >
+                      <Info className="w-3.5 h-3.5" />
+                      <span>MORE INFO</span>
+                    </button>
+
+                    <a
+                      href="https://eventhubcc.vit.ac.in/EventHub/login"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="editorial-btn-primary group/btn"
+                    >
+                      <span>REGISTER NOW</span>
+                      <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform duration-250" />
+                    </a>
+                  </div>
                 </div>
-              </div>
-            </motion.article>
-          ))}
+              </motion.article>
+            );
+          })}
         </div>
       </div>
 

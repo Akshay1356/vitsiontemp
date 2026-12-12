@@ -34,15 +34,15 @@
     width: 100%;
     overflow: hidden;
     border-radius: 2px;
-    border: 1px solid rgba(242, 238, 232, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     padding: 6px;
     position: relative;
-    background-color: #141414;
+    background-color: #121015;
     transition: border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .masonry-item:hover .masonry-clipper {
-    border-color: rgba(185, 42, 42, 0.75);
+    border-color: rgba(124, 58, 237, 0.7);
 }
 
 .masonry-img {

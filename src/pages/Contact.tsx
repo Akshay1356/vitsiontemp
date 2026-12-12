@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import { Instagram, Linkedin, Youtube, Mail, Send, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Send } from "lucide-react";
 import { toast } from "sonner";
 import EditorialPageHeader from "@/components/editorial/EditorialPageHeader";
 import SectionHeader from "@/components/editorial/SectionHeader";
 import { RevealSection } from "@/components/editorial/MotionPrimitives";
+import { vitsionBrand } from "@/lib/vitsionData";
 
 const Contact = () => {
   const [name, setName] = useState("");
@@ -41,98 +42,29 @@ const Contact = () => {
     }
   };
 
-  const channels = [
-    {
-      label: "Instagram",
-      detail: "@vitsionmoviemakers",
-      href: "https://www.instagram.com/vitsionmoviemakers",
-      icon: Instagram,
-      external: true,
-    },
-    {
-      label: "LinkedIn",
-      detail: "VITSION Movie Makers Club",
-      href: "https://www.linkedin.com/company/vitsionmoviemakersclub/",
-      icon: Linkedin,
-      external: true,
-    },
-    {
-      label: "YouTube",
-      detail: "@VITSIONMovieMakers",
-      href: "https://www.youtube.com/@VITSIONMovieMakers",
-      icon: Youtube,
-      external: true,
-    },
-    {
-      label: "Email",
-      detail: "vitsionmoviemakers@gmail.com",
-      href: "mailto:vitsionmoviemakers@gmail.com",
-      icon: Mail,
-      external: false,
-    },
-  ];
-
   return (
-    <div className="min-h-screen w-full bg-[#0A0A0A] text-[#F2EEE8] relative overflow-x-hidden">
-      <div className="absolute inset-0 film-grain-overlay pointer-events-none opacity-60" />
+    <div className="min-h-screen w-full bg-cinema-canvas text-cinema-ink relative overflow-x-hidden">
+      <div className="fixed inset-0 film-grain-overlay pointer-events-none z-50 opacity-45" />
 
-      <main className="relative z-10 max-w-[1360px] mx-auto px-6 md:px-14 lg:px-20 pt-28 md:pt-36 pb-24">
+      <main className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-14 lg:px-20 pt-28 md:pt-36 pb-24 space-y-20">
         <EditorialPageHeader
           eyebrow="CONNECT WITH US"
-          title="GET IN TOUCH"
+          title="LET'S MAKE SOMETHING."
           subtitle="For filmmaking queries, collaborations, or general questions, connect with us through any of our official channels."
+          metaRight="VIT CHENNAI"
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Left Column: Channels */}
-          <RevealSection className="lg:col-span-5 space-y-6">
-            <SectionHeader label="OFFICIAL CHANNELS" />
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-20 items-start">
+          {/* Left Column: Minimalist Bottom-Border Studio Form */}
+          <RevealSection className="lg:col-span-7 space-y-10">
+            <SectionHeader index="01 /" label="SEND A MESSAGE" />
 
-            <div className="divide-y divide-[var(--border-hairline)] border border-[var(--border-hairline)] bg-[#141414]">
-              {channels.map(({ label, detail, href, icon: Icon, external }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noopener noreferrer" : undefined}
-                  className="group flex items-center justify-between gap-4 p-5 hover:bg-[#1a1818] transition-colors duration-250 ease-cinema"
-                >
-                  <div className="flex items-center gap-4 min-w-0">
-                    <div className="w-10 h-10 bg-[#0A0A0A] border border-[var(--border-hairline)] group-hover:border-[#B92A2A] flex items-center justify-center text-[#B5AFA6] group-hover:text-[#B92A2A] transition-colors duration-250 shrink-0">
-                      <Icon className="w-4 h-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#B5AFA6]">
-                        {label}
-                      </p>
-                      <p className="text-sm text-[#F2EEE8] truncate mt-0.5">{detail}</p>
-                    </div>
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-[#B5AFA6] group-hover:text-[#B92A2A] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all duration-250 ease-cinema" />
-                </a>
-              ))}
-            </div>
-          </RevealSection>
-
-          {/* Right Column: Contact Form */}
-          <RevealSection delay={0.08} className="lg:col-span-7 space-y-6">
-            <SectionHeader label="SEND A MESSAGE" />
-
-            <div className="bg-[#141414] border border-[var(--border-hairline)] p-6 sm:p-10 space-y-6">
-              <div>
-                <h2 className="font-editorial-serif text-2xl sm:text-3xl font-semibold text-[#F2EEE8]">
-                  Need Help?
-                </h2>
-                <p className="text-sm text-[#B5AFA6] font-light leading-relaxed mt-2 max-w-lg">
-                  Have a specific question or need assistance? Fill out the form below and we&apos;ll get back to you soon.
-                </p>
-              </div>
-
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="space-y-2">
+            <form onSubmit={handleSubmit} className="space-y-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div className="space-y-1.5">
                   <label
                     htmlFor="name"
-                    className="block text-[10px] font-semibold uppercase tracking-[0.24em] text-[#B5AFA6]"
+                    className="block text-[10px] font-semibold uppercase tracking-[0.26em] text-cinema-gold"
                   >
                     Your Name
                   </label>
@@ -143,14 +75,14 @@ const Contact = () => {
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Enter your name"
                     required
-                    className="editorial-input"
+                    className="editorial-input-minimal"
                   />
                 </div>
 
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <label
                     htmlFor="email"
-                    className="block text-[10px] font-semibold uppercase tracking-[0.24em] text-[#B5AFA6]"
+                    className="block text-[10px] font-semibold uppercase tracking-[0.26em] text-cinema-gold"
                   >
                     Your Email
                   </label>
@@ -161,39 +93,92 @@ const Contact = () => {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Enter your email"
                     required
-                    className="editorial-input"
+                    className="editorial-input-minimal"
                   />
                 </div>
+              </div>
 
-                <div className="space-y-2">
-                  <label
-                    htmlFor="message"
-                    className="block text-[10px] font-semibold uppercase tracking-[0.24em] text-[#B5AFA6]"
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="How can we help you?"
-                    required
-                    rows={5}
-                    className="editorial-input resize-none"
-                  />
-                </div>
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="message"
+                  className="block text-[10px] font-semibold uppercase tracking-[0.26em] text-cinema-gold"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  placeholder="How can we help you?"
+                  required
+                  rows={4}
+                  className="editorial-input-minimal resize-none"
+                />
+              </div>
 
+              <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p className="text-xs text-cinema-muted font-light">
+                  Direct inquiries go straight to the VITSION production desk.
+                </p>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="editorial-btn-primary w-full py-3.5 disabled:opacity-50 group"
+                  className="editorial-btn-primary py-3.5 px-8 disabled:opacity-50 group shrink-0"
                 >
+                  <Send className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-250" />
                   <span>{loading ? "Sending..." : "Send Message"}</span>
-                  {!loading && (
-                    <Send className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-250 ease-cinema" />
-                  )}
                 </button>
-              </form>
+              </div>
+            </form>
+          </RevealSection>
+
+          {/* Right Column: Hairline-Ruled Official Channels & Campus Desk */}
+          <RevealSection delay={0.1} className="lg:col-span-5 space-y-10">
+            <SectionHeader index="02 /" label="OFFICIAL CHANNELS" />
+
+            <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+              {vitsionBrand.socials.map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-4 py-5 px-2 hover:bg-cinema-purple/12 transition-colors duration-250"
+                >
+                  <div>
+                    <span className="block text-[9px] font-semibold tracking-[0.26em] uppercase text-cinema-gold">
+                      {s.label}
+                    </span>
+                    <span className="text-sm text-cinema-ink mt-0.5 block">
+                      {s.handle}
+                    </span>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-cinema-muted group-hover:text-cinema-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-250" />
+                </a>
+              ))}
+
+              <a
+                href={`mailto:${vitsionBrand.email}`}
+                className="group flex items-center justify-between gap-4 py-5 px-2 hover:bg-cinema-purple/12 transition-colors duration-250"
+              >
+                <div>
+                  <span className="block text-[9px] font-semibold tracking-[0.26em] uppercase text-cinema-gold">
+                    Email
+                  </span>
+                  <span className="text-sm text-cinema-ink mt-0.5 block break-all">
+                    {vitsionBrand.email}
+                  </span>
+                </div>
+                <ArrowUpRight className="w-4 h-4 text-cinema-muted group-hover:text-cinema-gold group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-250" />
+              </a>
+            </div>
+
+            <div className="space-y-2 text-xs text-cinema-muted font-light pt-2">
+              <p className="uppercase tracking-[0.22em] text-cinema-violet font-semibold text-[10px]">
+                CAMPUS DESK
+              </p>
+              <p className="text-cinema-ink/85">{vitsionBrand.address}</p>
+              <p className="tabular-nums">{vitsionBrand.phone}</p>
             </div>
           </RevealSection>
         </div>

@@ -1,125 +1,116 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { Play, Film } from "lucide-react";
-import UpcomingMovie from "@/components/UpcomingMovie";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Film } from "lucide-react";
 import EditorialPageHeader from "@/components/editorial/EditorialPageHeader";
 import SectionHeader from "@/components/editorial/SectionHeader";
-import FilmDetailModal, { type EditorialFilm } from "@/components/editorial/FilmDetailModal";
+import FilmCatalogueMosaic from "@/components/editorial/FilmCatalogueMosaic";
+import UpcomingMovie from "@/components/UpcomingMovie";
 import { RevealSection } from "@/components/editorial/MotionPrimitives";
-import {
-  CINEMA_EASE,
-  DURATION_REVEAL,
-  VIEWPORT_ONCE,
-} from "@/lib/motion";
-import rawFilmsData from "@/data/films.json";
-
-const filmsData = rawFilmsData as { row1: EditorialFilm[]; row2: EditorialFilm[] };
-const allFilms: EditorialFilm[] = [...filmsData.row1, ...filmsData.row2];
+import { getExternalFilmUrl, vitsionFilms } from "@/lib/vitsionData";
 
 export default function Films() {
-  const [selectedFilm, setSelectedFilm] = useState<EditorialFilm | null>(null);
-
   return (
-    <div className="relative min-h-screen w-full bg-[#0A0A0A] text-[#F2EEE8] overflow-x-hidden">
-      <div className="absolute inset-0 film-grain-overlay pointer-events-none opacity-60" />
+    <div className="relative min-h-screen w-full bg-cinema-canvas text-cinema-ink overflow-x-hidden">
+      <div className="fixed inset-0 film-grain-overlay pointer-events-none z-50 opacity-45" />
 
-      <div className="relative z-10 max-w-[1360px] mx-auto px-6 md:px-14 lg:px-20 pt-28 md:pt-36 pb-24">
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-14 lg:px-20 pt-28 md:pt-36 pb-24 space-y-24">
         <EditorialPageHeader
           eyebrow="FILM ARCHIVE"
           title="OUR WORK"
           subtitle="Short films, silent cinema, and student productions crafted by VITSION Movie Makers Club at VIT Chennai."
+          metaRight={`${vitsionFilms.length} RELEASED TITLES`}
         />
 
-        {/* Upcoming Premiere Block */}
-        <section className="mb-20">
-          <SectionHeader label="UPCOMING PROJECTS" className="mb-8" />
+        {/* Upcoming Production Feature Spread */}
+        <section className="space-y-10">
+          <SectionHeader index="01 /" label="IN PRODUCTION" title="NEXT CAMPUS PREMIERE" />
 
-          <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-[#141414] border border-[var(--border-hairline)] p-6 sm:p-10">
-            <div className="lg:col-span-5 flex justify-center lg:justify-start">
+          <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-5">
               <UpcomingMovie />
             </div>
 
-            <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.26em] uppercase text-[#B92A2A]">
-                <Film className="w-3.5 h-3.5" />
-                <span>IN PRODUCTION</span>
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.28em] uppercase text-cinema-gold">
+                <Film className="w-3.5 h-3.5 text-cinema-violet" />
+                <span>UPCOMING RELEASE</span>
               </div>
 
-              <h2 className="font-editorial-serif text-3xl sm:text-4xl font-semibold text-[#F2EEE8] leading-tight">
-                Next Campus Premiere — <span className="italic text-[#B92A2A]">Coming Soon</span>
+              <h2 className="font-editorial-serif text-3xl sm:text-5xl font-semibold text-cinema-ink leading-[1.1]">
+                Coming <span className="italic text-cinema-violet">Soon</span> to Campus Screens
               </h2>
 
-              <p className="text-sm sm:text-base text-[#B5AFA6] font-light leading-relaxed max-w-xl">
-                Our crew is currently in production on our next original student short film. Follow our channels or
-                explore our released catalogue below while we prepare for premiere screening.
+              <p className="text-sm sm:text-base text-cinema-muted font-light leading-relaxed max-w-xl">
+                Our crew is currently in production on our next original student short film. Explore our
+                released festival catalogue below while we prepare for premiere screening.
               </p>
 
-              <div className="pt-2 flex flex-wrap gap-3">
-                <a href="#now-showing" className="editorial-btn-outline">
-                  <span>BROWSE CATALOGUE</span>
+              <div className="pt-2">
+                <a href="#programme" className="editorial-btn-outline">
+                  <span>BROWSE FESTIVAL PROGRAMME</span>
                 </a>
               </div>
             </div>
           </RevealSection>
         </section>
 
-        {/* Now Showing / Film Catalogue */}
-        <section id="now-showing">
-          <SectionHeader label="NOW SHOWING — FILM CATALOGUE" className="mb-10" />
+        {/* Asymmetric Festival Programme Showcase */}
+        <section id="programme" className="space-y-12">
+          <SectionHeader
+            index="02 /"
+            label="CURATED PROGRAMME"
+            title="ORIGINAL SHORT FILMS"
+          />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {allFilms.map((film, idx) => (
-              <motion.article
-                key={film.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT_ONCE}
-                transition={{
-                  duration: DURATION_REVEAL,
-                  delay: Math.min(idx * 0.08, 0.24),
-                  ease: CINEMA_EASE,
-                }}
-                onClick={() => setSelectedFilm(film)}
-                className="group cursor-pointer bg-[#141414] border border-[var(--border-hairline)] hover:border-[#B92A2A]/75 transition-colors duration-300 ease-cinema flex flex-col"
+          <FilmCatalogueMosaic films={vitsionFilms} />
+        </section>
+
+        {/* Compact Editorial Catalogue Index Table */}
+        <section className="space-y-8">
+          <SectionHeader index="03 /" label="COMPLETE INDEX" />
+
+          <div className="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]">
+            {vitsionFilms.map((film, idx) => (
+              <div
+                key={film.slug}
+                className="group grid grid-cols-1 md:grid-cols-12 items-center gap-4 py-5 px-3 sm:px-5 hover:bg-cinema-purple/12 transition-colors duration-250"
               >
-                {/* Poster Thumbnail */}
-                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#0A0A0A] border-b border-[var(--border-hairline)]">
-                  <img
-                    src={film.poster}
-                    alt={film.title}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover object-center transition-transform duration-450 ease-cinema group-hover:scale-[1.03]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent opacity-75 group-hover:opacity-95 transition-opacity duration-300" />
-
-                  <span className="absolute bottom-3 right-3 w-9 h-9 border border-white/40 bg-[#0A0A0A]/80 group-hover:border-[#B92A2A] group-hover:bg-[#B92A2A] flex items-center justify-center transition-colors duration-250">
-                    <Play className="w-3.5 h-3.5 fill-[#F2EEE8] text-[#F2EEE8] ml-0.5" />
-                  </span>
+                <div className="md:col-span-1 text-[10px] font-semibold tracking-[0.24em] text-cinema-gold">
+                  {String(idx + 1).padStart(2, "0")}
                 </div>
-
-                {/* Metadata */}
-                <div className="p-5 flex flex-col flex-grow gap-2.5">
-                  <span className="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#B92A2A]">
-                    SHORT FILM
-                  </span>
-                  <h3 className="font-editorial-serif text-xl font-semibold text-[#F2EEE8] leading-snug transition-transform duration-300 ease-cinema group-hover:-translate-y-[3px]">
+                <div className="md:col-span-4">
+                  <Link
+                    to={`/films/${film.slug}`}
+                    className="font-editorial-serif italic text-xl font-semibold text-cinema-ink group-hover:text-cinema-gold transition-colors duration-250"
+                  >
                     {film.title}
-                  </h3>
-                  <p className="text-[11px] uppercase tracking-[0.18em] text-[#B5AFA6]">
-                    Dir. {film.director.trim()}
-                  </p>
-                  <p className="text-xs text-[#B5AFA6]/85 font-light leading-relaxed line-clamp-3 mt-1">
-                    {film.desc}
-                  </p>
+                  </Link>
                 </div>
-              </motion.article>
+                <div className="md:col-span-4 text-xs uppercase tracking-[0.2em] text-cinema-muted">
+                  Dir. {film.director}
+                  {film.year ? ` / ${film.year}` : ""}
+                </div>
+                <div className="md:col-span-3 flex items-center md:justify-end gap-5 text-[10px] font-semibold uppercase tracking-[0.22em]">
+                  <a
+                    href={getExternalFilmUrl(film.link)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-cinema-muted hover:text-cinema-ink inline-flex items-center gap-1 transition-colors"
+                  >
+                    <span>WATCH</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </a>
+                  <Link
+                    to={`/films/${film.slug}`}
+                    className="text-cinema-gold hover:text-cinema-ink transition-colors"
+                  >
+                    DOSSIER &rarr;
+                  </Link>
+                </div>
+              </div>
             ))}
           </div>
         </section>
       </div>
-
-      <FilmDetailModal film={selectedFilm} onClose={() => setSelectedFilm(null)} />
     </div>
   );
 }

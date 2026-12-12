@@ -10,27 +10,29 @@ const NotFound = () => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#F2EEE8] flex items-center justify-center px-6 relative overflow-hidden">
-      <div className="absolute inset-0 film-grain-overlay pointer-events-none opacity-60" />
+    <div className="min-h-screen bg-cinema-canvas text-cinema-ink flex items-center justify-center px-6 relative overflow-hidden">
+      <div className="fixed inset-0 film-grain-overlay pointer-events-none opacity-45" />
 
-      <div className="relative z-10 max-w-lg w-full bg-[#141414] border border-[var(--border-hairline)] p-8 sm:p-12 text-center space-y-5">
-        <div className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.28em] uppercase text-[#B92A2A]">
-          <span>MISSING REEL</span>
-        </div>
+      <div className="relative z-10 max-w-xl w-full text-center space-y-6">
+        <span className="inline-block text-[10px] font-semibold tracking-[0.3em] uppercase text-cinema-gold">
+          SCENE MISSING
+        </span>
 
-        <h1 className="font-editorial-display italic font-black text-7xl sm:text-8xl leading-none text-[#F2EEE8]">
+        <h1 className="font-editorial-display italic font-black text-[clamp(5.5rem,18vw,11rem)] leading-[0.82] text-cinema-ink">
           404
         </h1>
 
-        <p className="font-editorial-serif text-xl text-[#F2EEE8]">
+        <div className="w-12 h-[1.5px] bg-cinema-violet mx-auto" />
+
+        <p className="font-editorial-serif italic text-2xl text-cinema-ink">
           Oops! Page not found
         </p>
 
-        <p className="text-sm text-[#B5AFA6] font-light">
+        <p className="text-sm text-cinema-muted font-light">
           The frame you&apos;re looking for doesn&apos;t exist in this cut.
         </p>
 
-        <div className="pt-2">
+        <div className="pt-4">
           <Link to="/" className="editorial-btn-primary">
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Return to Home</span>

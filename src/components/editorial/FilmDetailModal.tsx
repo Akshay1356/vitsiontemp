@@ -67,10 +67,10 @@ const FilmDetailModal = ({
             exit={{ opacity: 0, y: 12 }}
             transition={{ duration: DURATION_FAST, ease: CINEMA_EASE }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-4xl bg-[#141414] border border-[var(--border-hairline-strong)] overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 max-h-[90vh]"
+            className="relative w-full max-w-4xl bg-cinema-surface border border-[var(--border-hairline-strong)] overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-2 max-h-[90vh]"
           >
             {/* Poster */}
-            <div className="bg-[#0A0A0A] flex items-center justify-center border-b md:border-b-0 md:border-r border-[var(--border-hairline)] max-h-[45vh] md:max-h-[85vh]">
+            <div className="bg-cinema-canvas flex items-center justify-center border-b md:border-b-0 md:border-r border-[var(--border-hairline)] max-h-[45vh] md:max-h-[85vh]">
               <img
                 src={film.poster}
                 alt={film.title}
@@ -81,20 +81,20 @@ const FilmDetailModal = ({
             {/* Details */}
             <div className="p-6 md:p-10 flex flex-col justify-center gap-5 overflow-y-auto">
               <div>
-                <p className="text-[10px] font-semibold tracking-[0.26em] uppercase text-[#B92A2A] mb-1.5">
+                <p className="text-[10px] font-semibold tracking-[0.26em] uppercase text-cinema-gold mb-1.5">
                   SHORT FILM
                 </p>
-                <h3 className="font-editorial-serif text-2xl md:text-3xl font-semibold text-[#F2EEE8] leading-tight">
+                <h3 className="font-editorial-serif text-2xl md:text-3xl font-semibold text-cinema-ink leading-tight">
                   {film.title}
                 </h3>
-                <p className="text-xs uppercase tracking-[0.2em] text-[#B5AFA6] mt-2">
+                <p className="text-xs uppercase tracking-[0.2em] text-cinema-muted mt-2">
                   Director: {film.director.trim()}
                 </p>
               </div>
 
               <div className="h-px bg-[var(--border-hairline)]" />
 
-              <p className="text-sm text-[#F2EEE8]/85 leading-relaxed font-light">
+              <p className="text-sm text-cinema-ink/85 leading-relaxed font-light">
                 {film.desc}
               </p>
 
@@ -120,7 +120,7 @@ const FilmDetailModal = ({
               type="button"
               onClick={onClose}
               aria-label="Close modal"
-              className="absolute top-3 right-3 p-2 bg-[#0A0A0A]/85 hover:bg-[#B92A2A] text-[#F2EEE8] border border-[var(--border-hairline-strong)] transition-colors duration-250"
+              className="absolute top-3 right-3 p-2 bg-cinema-canvas/85 hover:bg-cinema-purple hover:border-cinema-violet text-cinema-ink border border-[var(--border-hairline-strong)] transition-colors duration-250"
             >
               <X className="w-4 h-4" />
             </button>

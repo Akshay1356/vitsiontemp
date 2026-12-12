@@ -1,43 +1,24 @@
-import Masonry from "@/components/Masonry";
 import EditorialPageHeader from "@/components/editorial/EditorialPageHeader";
 import SectionHeader from "@/components/editorial/SectionHeader";
-import galleryData from "@/data/gallery.json";
-
-interface GalleryItem {
-  id: string;
-  img: string;
-  height: number;
-  url: string;
-}
-
-const galleryItems: GalleryItem[] = galleryData.map(
-  (item: { img: string; height: number }, index: number) => ({
-    ...item,
-    id: String(index + 1),
-    url: "#",
-  })
-);
+import EditorialGalleryWall from "@/components/editorial/EditorialGalleryWall";
+import { vitsionGalleryStills } from "@/lib/vitsionData";
 
 const Gallery = () => {
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#0A0A0A] text-[#F2EEE8]">
-      <div className="absolute inset-0 film-grain-overlay pointer-events-none opacity-60" />
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-cinema-canvas text-cinema-ink">
+      <div className="fixed inset-0 film-grain-overlay pointer-events-none z-50 opacity-45" />
 
-      <main className="relative z-10 max-w-[1360px] mx-auto px-6 md:px-14 lg:px-20 pt-28 md:pt-36 pb-20">
+      <main className="relative z-10 max-w-[1400px] mx-auto px-6 md:px-14 lg:px-20 pt-28 md:pt-36 pb-24 space-y-14">
         <EditorialPageHeader
-          eyebrow="CONTACT SHEET &amp; ARCHIVE"
+          eyebrow="CONTACT SHEET & ARCHIVE"
           title="GALLERY"
           subtitle="Behind-the-scenes frames, workshops, screenings, and moments captured across VITSION productions."
+          metaRight={`${vitsionGalleryStills.length} ARCHIVAL STILLS`}
         />
 
-        <SectionHeader label="ARCHIVAL STILLS" className="mb-10" />
+        <SectionHeader index="01 /" label="CURATED CONTACT SHEET" />
 
-        <Masonry
-          items={galleryItems}
-          scaleOnHover={true}
-          hoverScale={1.02}
-          colorShiftOnHover={false}
-        />
+        <EditorialGalleryWall stills={vitsionGalleryStills} variant="full" />
       </main>
     </div>
   );

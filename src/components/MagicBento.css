@@ -1,12 +1,12 @@
 :root {
-    --hue: 0;
-    --sat: 63%;
-    --white: #F2EEE8;
-    --purple-primary: rgba(185, 42, 42, 1);
-    --purple-glow: rgba(185, 42, 42, 0.22);
-    --purple-border: rgba(185, 42, 42, 0.75);
-    --border-color: rgba(242, 238, 232, 0.14);
-    --background-dark: #141414;
+    --hue: 263;
+    --sat: 70%;
+    --white: #F4F1EA;
+    --purple-primary: rgba(124, 58, 237, 1);
+    --purple-glow: rgba(124, 58, 237, 0.22);
+    --purple-border: rgba(124, 58, 237, 0.72);
+    --border-color: rgba(255, 255, 255, 0.12);
+    --background-dark: #121015;
     color-scheme: dark;
 }
 
@@ -248,8 +248,8 @@
     inset: 0;
     padding: 2px;
     background: radial-gradient(var(--glow-radius) circle at var(--glow-x) var(--glow-y),
-            rgba(185, 42, 42, calc(var(--glow-intensity) * 0.85)) 0%,
-            rgba(185, 42, 42, calc(var(--glow-intensity) * 0.35)) 35%,
+            rgba(124, 58, 237, calc(var(--glow-intensity) * 0.85)) 0%,
+            rgba(91, 33, 182, calc(var(--glow-intensity) * 0.35)) 35%,
             transparent 65%);
     border-radius: inherit;
     -webkit-mask:
@@ -288,7 +288,7 @@
     left: -2px;
     right: -2px;
     bottom: -2px;
-    background: rgba(185, 42, 42, 0.25);
+    background: rgba(124, 58, 237, 0.28);
     border-radius: 50%;
     z-index: -1;
 }
