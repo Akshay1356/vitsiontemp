@@ -1,7 +1,6 @@
-import React, { lazy, Suspense, useEffect, useState } from "react";
+import React, { lazy, Suspense } from "react";
 import { useLocation } from "react-router-dom";
 import Footer from "./Footer";
-import FloatingDockNav from "./FloatingDockNav";
 import { vitsionBrand } from "@/lib/vitsionData";
 
 const StaggeredMenu = lazy(() => import("./StaggeredMenu"));
@@ -11,14 +10,48 @@ interface LayoutProps {
 }
 
 const menuItems = [
-  { label: "Home", ariaLabel: "Go to home page", link: "/" },
-  { label: "About", ariaLabel: "About VITSION", link: "/about" },
-  { label: "Our Work", ariaLabel: "View our films", link: "/films" },
-  { label: "Events", ariaLabel: "View our events", link: "/events" },
-  { label: "Globus", ariaLabel: "Globus festival", link: "/globus" },
-  { label: "Gallery", ariaLabel: "Browse gallery", link: "/gallery" },
-  { label: "Team", ariaLabel: "Meet the team", link: "/team" },
-  { label: "Contact", ariaLabel: "Get in touch", link: "/contact" },
+  {
+    label: "Home",
+    ariaLabel: "Go to home page",
+    link: "/",
+    previewImage: "/Gallery/Screening1.webp",
+  },
+  {
+    label: "About",
+    ariaLabel: "About VITSION",
+    link: "/about",
+    previewImage: "/Gallery/Curtain1.webp",
+  },
+  {
+    label: "Our Work",
+    ariaLabel: "View our films",
+    link: "/films",
+    previewImage: "/uploads/file-1767253094787-802762435.webp",
+  },
+  {
+    label: "Events",
+    ariaLabel: "View our events",
+    link: "/events",
+    previewImage: "/Events 2k25-26/Camera Handling Workshop .webp",
+  },
+  {
+    label: "Gallery",
+    ariaLabel: "Browse gallery",
+    link: "/gallery",
+    previewImage: "/Gallery/workshop1.webp",
+  },
+  {
+    label: "Team",
+    ariaLabel: "Meet the team",
+    link: "/team",
+    previewImage: "/teams/Guru_sreeram.webp",
+  },
+  {
+    label: "Contact",
+    ariaLabel: "Get in touch",
+    link: "/contact",
+    previewImage: "/Gallery/Screening2.webp",
+  },
 ];
 
 const socialItems = vitsionBrand.socials.map((s) => ({
@@ -28,40 +61,21 @@ const socialItems = vitsionBrand.socials.map((s) => ({
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   const location = useLocation();
-  const [isMobile, setIsMobile] = useState(() =>
-    typeof window !== "undefined" ? window.matchMedia("(max-width: 767px)").matches : false
-  );
 
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    const onChange = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    setIsMobile(mq.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
-  // Paths where GlobusFooter or standalone layout renders instead of main Footer
   const hideFooterPaths = ["/admin", "/globus", "/workshop", "/main-events", "/online-events"];
   const shouldHideFooter = hideFooterPaths.some((path) => location.pathname.startsWith(path));
 
   return (
     <div className="flex flex-col min-h-screen bg-cinema-canvas text-cinema-ink">
-      {!isMobile && <FloatingDockNav />}
-
-      {isMobile && (
-        <div style={{ position: "fixed", inset: 0, zIndex: 999, pointerEvents: "none" }}>
-          <div style={{ pointerEvents: "auto" }}>
-            <Suspense fallback={null}>
-              <StaggeredMenu
-                items={menuItems}
-                socialItems={socialItems}
-                displaySocials={true}
-                logoUrl="/vitsion white.webp"
-              />
-            </Suspense>
-          </div>
-        </div>
-      )}
+      {/* Universal Top Bar (VITSION mark + MENU) on both Desktop and Mobile */}
+      <Suspense fallback={null}>
+        <StaggeredMenu
+          items={menuItems}
+          socialItems={socialItems}
+          displaySocials={true}
+          logoUrl="/vitsion white.webp"
+        />
+      </Suspense>
 
       <main className="flex-grow">{children}</main>
       {!shouldHideFooter && <Footer />}

@@ -10,8 +10,8 @@ interface EditorialGalleryWallProps {
 }
 
 /**
- * Curated photographic spread mixing asymmetric landscape/portrait plates and
- * intentional negative space, numbered with restrained muted-gold indices.
+ * Art-directed scattered "photo explosion" across dark negative space:
+ * Varied sizes, controlled overlaps, subtle <= 2deg tilts, and gold frame indices.
  */
 const EditorialGalleryWall = ({ stills, variant = "full" }: EditorialGalleryWallProps) => {
   const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
@@ -28,22 +28,23 @@ const EditorialGalleryWall = ({ stills, variant = "full" }: EditorialGalleryWall
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedIdx, stills.length]);
 
-  const displayed = variant === "preview" ? stills.slice(0, 6) : stills;
+  const displayed = variant === "preview" ? stills.slice(0, 7) : stills;
 
-  // Deterministic asymmetric grid span cycle so layout breathes like an editorial contact sheet
-  const getLayoutClasses = (idx: number) => {
-    const pattern = idx % 6;
-    if (pattern === 0) return "md:col-span-7 aspect-[16/10]";
-    if (pattern === 1) return "md:col-span-5 md:mt-10 aspect-[4/5]";
-    if (pattern === 2) return "md:col-span-4 aspect-[4/5]";
-    if (pattern === 3) return "md:col-span-5 md:col-start-6 aspect-[16/11]";
-    if (pattern === 4) return "md:col-span-6 aspect-[3/2]";
-    return "md:col-span-4 md:col-start-9 md:-mt-6 aspect-[4/5]";
+  // Deliberate non-uniform positioning with empty negative space and max 2deg tilt
+  const getExplosionPlacement = (idx: number) => {
+    const slot = idx % 7;
+    if (slot === 0) return "md:col-span-6 md:col-start-1 -rotate-1 aspect-[16/10] z-10";
+    if (slot === 1) return "md:col-span-4 md:col-start-8 md:mt-16 rotate-2 aspect-[4/5] z-20";
+    if (slot === 2) return "md:col-span-4 md:col-start-4 md:-mt-12 -rotate-2 aspect-square z-30";
+    if (slot === 3) return "md:col-span-5 md:col-start-8 md:mt-6 rotate-1 aspect-[16/11] z-10";
+    if (slot === 4) return "md:col-span-3 md:col-start-1 md:-mt-8 rotate-2 aspect-[3/4] z-20";
+    if (slot === 5) return "md:col-span-5 md:col-start-5 md:mt-10 -rotate-1 aspect-[16/9] z-20";
+    return "md:col-span-4 md:col-start-9 md:-mt-10 -rotate-2 aspect-[4/3] z-30";
   };
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-10 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-12 items-start py-4">
         {displayed.map((item, idx) => (
           <motion.figure
             key={item.id}
@@ -55,24 +56,24 @@ const EditorialGalleryWall = ({ stills, variant = "full" }: EditorialGalleryWall
               delay: Math.min((idx % 3) * 0.08, 0.24),
               ease: CINEMA_EASE,
             }}
-            className={`group cursor-pointer ${getLayoutClasses(idx)}`}
             onClick={() => setSelectedIdx(idx)}
+            className={`group cursor-pointer relative ${getExplosionPlacement(idx)}`}
           >
-            <div className="relative w-full h-full overflow-hidden bg-cinema-surface border border-[var(--border-hairline)] group-hover:border-cinema-violet/70 transition-colors duration-300 ease-cinema">
+            <div className="relative w-full h-full overflow-hidden bg-cinema-surface border border-[var(--border-hairline)] group-hover:border-cinema-violet/70 shadow-[0_24px_60px_rgba(0,0,0,0.75)] transition-colors duration-300 ease-cinema">
               <img
                 src={item.img}
-                alt={`VITSION gallery moment ${item.frameCode}`}
+                alt={`VITSION gallery still ${item.frameCode}`}
                 loading="lazy"
                 decoding="async"
-                className="w-full h-full object-cover object-center transition-transform duration-450 ease-cinema group-hover:scale-[1.03]"
+                className="w-full h-full object-cover object-center transition-transform duration-450 ease-cinema group-hover:scale-[1.025]"
               />
-              <div className="absolute inset-0 bg-cinema-purple/0 group-hover:bg-cinema-purple/15 transition-colors duration-300 pointer-events-none" />
+              <div className="absolute inset-0 bg-cinema-purple/0 group-hover:bg-cinema-purple/18 transition-colors duration-300 pointer-events-none" />
             </div>
 
-            <figcaption className="flex items-center justify-between pt-2.5 text-[10px] font-semibold tracking-[0.26em] uppercase">
+            <figcaption className="flex items-center justify-between pt-2.5 text-[9px] font-semibold tracking-[0.28em] uppercase">
               <span className="text-cinema-gold">{item.frameCode}</span>
-              <span className="text-cinema-muted group-hover:text-cinema-ink transition-colors duration-250">
-                OPEN FRAME &rarr;
+              <span className="text-cinema-muted opacity-70 group-hover:opacity-100 group-hover:text-cinema-ink transition-all duration-250">
+                STILL
               </span>
             </figcaption>
           </motion.figure>

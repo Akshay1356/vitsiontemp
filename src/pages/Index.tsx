@@ -1,7 +1,6 @@
-import { useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import PosterHeroScene from "@/components/editorial/PosterHeroScene";
 import AboutSection from "@/components/AboutSection";
 import SectionHeader from "@/components/editorial/SectionHeader";
 import FilmCatalogueMosaic from "@/components/editorial/FilmCatalogueMosaic";
@@ -9,11 +8,11 @@ import BtsExperienceSection from "@/components/editorial/BtsExperienceSection";
 import EventProgrammeList from "@/components/editorial/EventProgrammeList";
 import EditorialGalleryWall from "@/components/editorial/EditorialGalleryWall";
 import CrewPortraitSpread from "@/components/editorial/CrewPortraitSpread";
+import TypographyBreakScene from "@/components/editorial/TypographyBreakScene";
 import JoinCtaBand from "@/components/editorial/JoinCtaBand";
-import { CINEMA_EASE, DURATION_REVEAL } from "@/lib/motion";
 import {
   coreTeamMembers,
-  vitsionBrand,
+  facultyCoordinator,
   vitsionEvents,
   vitsionFilms,
   vitsionGalleryStills,
@@ -21,231 +20,144 @@ import {
 } from "@/lib/vitsionData";
 
 const Index = () => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  // Featured events for the editorial timeline (most recent sessions first)
   const programmeEvents = [...vitsionEvents]
     .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
-    .slice(0, 5);
+    .slice(0, 6);
 
-  const featuredCrew = coreTeamMembers.slice(0, 4);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (reducedMotion || saveData) return;
-
-    const obs = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
-        }
-      },
-      { threshold: 0.05 }
-    );
-    obs.observe(video);
-    return () => obs.disconnect();
-  }, []);
+  const upcomingPoster = vitsionHomeData.upcomingMovie.images?.[0] || "";
+  const fullCrewCredits = [facultyCoordinator, ...coreTeamMembers];
 
   return (
     <div className="relative w-full overflow-x-hidden bg-cinema-canvas text-cinema-ink min-h-screen">
       <div className="fixed inset-0 film-grain-overlay pointer-events-none z-50 opacity-45" />
 
-      {/* ── 1. ASYMMETRIC EDITORIAL HERO ── */}
-      <section className="relative min-h-[700px] lg:min-h-[820px] w-full pt-28 md:pt-36 pb-16 lg:pb-24 overflow-hidden flex items-center bg-cinema-canvas">
-        {/* Subtle Ambient Purple Glow Behind Right Imagery */}
-        <div
-          aria-hidden="true"
-          className="absolute right-0 top-1/4 w-[580px] h-[580px] rounded-full pointer-events-none blur-[140px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(124, 58, 237, 0.14) 0%, rgba(91, 33, 182, 0.05) 48%, transparent 74%)",
-          }}
-        />
+      {/* HERO: Full-Bleed Layered Poster Composition */}
+      <PosterHeroScene />
 
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 md:px-14 lg:px-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-            {/* LEFT: Labels + Massive Wordmark + Statement */}
-            <div className="lg:col-span-6 xl:col-span-6 space-y-7 relative z-20">
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: DURATION_REVEAL, ease: CINEMA_EASE }}
-                className="space-y-4"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="w-6 h-[1.5px] bg-cinema-gold" />
-                  <p className="text-[11px] font-semibold tracking-[0.3em] uppercase text-cinema-gold">
-                    VIT CHENNAI / FILM &amp; MEDIA COLLECTIVE
-                  </p>
-                </div>
-
-                <h1 className="font-editorial-display italic font-black uppercase text-[clamp(4.6rem,12vw,9.2rem)] leading-[0.82] tracking-[-0.03em] text-cinema-ink select-none">
-                  VITSION
-                </h1>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: DURATION_REVEAL, delay: 0.1, ease: CINEMA_EASE }}
-                className="space-y-6 max-w-md"
-              >
-                <p className="font-editorial-serif italic text-xl sm:text-2xl text-cinema-ink/90 leading-snug">
-                  Write &bull; Shoot &bull; Edit &bull; Screen
-                </p>
-
-                <p className="text-sm sm:text-base text-cinema-muted font-light leading-relaxed">
-                  {vitsionBrand.heroSummary}
-                </p>
-
-                <div className="flex flex-wrap items-center gap-5 pt-2">
-                  <Link to="/films" className="editorial-btn-primary group">
-                    <span>EXPLORE OUR WORK</span>
-                    <Play className="w-3 h-3 fill-current group-hover:translate-x-1 transition-transform duration-250" />
-                  </Link>
-                  <Link
-                    to="/globus"
-                    className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.22em] uppercase text-cinema-muted hover:text-cinema-ink transition-colors duration-250 group"
-                  >
-                    <span>{vitsionHomeData.eventAnnouncement.title}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-cinema-violet group-hover:translate-x-1 transition-transform duration-250" />
-                  </Link>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* RIGHT: Large Asymmetric Off-Grid Bleed Frame + Vertical Gold Detail */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.08, ease: CINEMA_EASE }}
-              className="lg:col-span-6 xl:col-span-6 relative lg:-mr-20 xl:-mr-28"
-            >
-              <div className="relative aspect-[16/11] sm:aspect-[16/10] w-full overflow-hidden bg-cinema-surface border border-[var(--border-hairline)]">
-                {/* Real Theater Atmospheric Video */}
-                <video
-                  ref={videoRef}
-                  loop
-                  muted
-                  playsInline
-                  preload="none"
-                  poster="/Gallery/Screening1.webp"
-                  className="absolute inset-0 w-full h-full object-cover opacity-80"
-                >
-                  <source src="/Globus/Theaterscreen.mp4" type="video/mp4" />
-                </video>
-                <div className="absolute inset-0 bg-gradient-to-r from-cinema-canvas/85 via-cinema-purple/15 to-transparent" />
-                <div className="absolute inset-0 bg-gradient-to-t from-cinema-canvas/80 via-transparent to-black/30" />
-
-                {/* Bottom Caption Inside Frame */}
-                <div className="absolute bottom-5 left-6 right-12 flex items-center justify-between text-[10px] font-semibold tracking-[0.26em] uppercase">
-                  <span className="text-cinema-gold">SCREENING REEL</span>
-                  <span className="text-cinema-ink/80">VIT CHENNAI</span>
-                </div>
-              </div>
-
-              {/* Vertical Gold Margin Detail */}
-              <div
-                aria-hidden="true"
-                className="hidden lg:flex absolute -left-8 bottom-8 flex-col items-center gap-3 pointer-events-none select-none"
-              >
-                <span className="w-[1px] h-12 bg-cinema-gold/60" />
-                <span className="-rotate-90 origin-center text-[9px] font-semibold tracking-[0.34em] uppercase text-cinema-gold whitespace-nowrap mt-8">
-                  VIT CHENNAI
-                </span>
-              </div>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 2. MANIFESTO / INTRO ── */}
+      {/* SECTION 01: Manifesto */}
       <AboutSection />
 
-      {/* ── 3. FEATURED FILMS (Asymmetric Festival Catalogue) ── */}
-      <section className="relative w-full py-24 md:py-32 bg-cinema-canvas border-t border-[var(--border-hairline)]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-14 lg:px-20 space-y-12">
+      {/* SECTION 02: Asymmetric Film Showcase Scenes */}
+      <section className="relative w-full py-28 md:py-36 bg-cinema-canvas border-t border-[var(--border-hairline)]">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-14 lg:px-20 space-y-20">
           <SectionHeader
-            index="01 /"
-            label="FEATURED FILMS"
+            index="02 /"
+            label="FILM SHOWCASE"
             title="ORIGINAL RELEASES"
-            action={{ label: "VIEW ALL FILMS", to: "/films" }}
+            action={{ label: "OPEN FILM ARCHIVE", to: "/films" }}
           />
 
           <FilmCatalogueMosaic films={vitsionFilms} />
+
+          {/* Minimal Open Upcoming Production Line */}
+          {upcomingPoster && (
+            <Link
+              to="/films"
+              className="group flex flex-col sm:flex-row sm:items-center justify-between gap-6 py-8 border-y border-[var(--border-hairline)] hover:bg-cinema-purple/12 px-2 sm:px-6 transition-colors duration-300"
+            >
+              <div className="flex items-center gap-6">
+                <div className="w-20 aspect-[4/3] overflow-hidden border border-[var(--border-hairline)] bg-cinema-surface shrink-0">
+                  <img
+                    src={upcomingPoster}
+                    alt="Upcoming Film"
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-450 ease-cinema group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <span className="block text-[10px] font-semibold tracking-[0.28em] uppercase text-cinema-gold">
+                    NEXT CAMPUS PREMIERE
+                  </span>
+                  <span className="font-editorial-display italic font-black uppercase text-3xl sm:text-4xl text-cinema-ink">
+                    COMING SOON !!
+                  </span>
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.26em] uppercase text-cinema-gold group-hover:text-cinema-ink transition-colors">
+                <span>VIEW PRODUCTION SLATE</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-250" />
+              </span>
+            </Link>
+          )}
         </div>
       </section>
 
-      {/* ── 4. VITSION EXPERIENCE / BTS ── */}
+      {/* SECTION 03: Behind The Frame (Exploded Contact Sheet) */}
       <BtsExperienceSection />
 
-      {/* ── 5. EVENTS PROGRAMME ── */}
-      <section className="relative w-full py-24 md:py-32 bg-cinema-canvas">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-14 lg:px-20 space-y-12">
+      {/* SECTION 04: Giant Events Programme Board */}
+      <section className="relative w-full py-28 md:py-36 bg-cinema-canvas">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-14 lg:px-20 space-y-16">
           <SectionHeader
-            index="02 /"
-            label="EVENTS & SCREENINGS"
-            title="SEASON PROGRAMME"
+            index="04 /"
+            label="PROGRAMME BOARD"
+            title="EVENTS & SCREENINGS"
             action={{ label: "ALL SESSIONS", to: "/events" }}
           />
 
-          {/* Flagship Highlight Row */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 p-6 sm:p-8 border border-cinema-violet/45 bg-cinema-purple/10">
-            <div className="space-y-2">
-              <span className="text-[10px] font-semibold tracking-[0.28em] uppercase text-cinema-gold">
-                FLAGSHIP FESTIVAL
-              </span>
-              <h3 className="font-editorial-display italic font-black uppercase text-3xl sm:text-4xl text-cinema-ink">
-                {vitsionHomeData.eventAnnouncement.title}
-              </h3>
-              <p className="text-sm text-cinema-muted font-light max-w-2xl">
-                {vitsionHomeData.eventAnnouncement.description}
-              </p>
+          {/* Flagship Festival Open Row */}
+          <Link
+            to="/globus"
+            className="group py-8 px-2 sm:px-6 border-t border-cinema-gold/40 bg-cinema-purple/10 hover:bg-cinema-purple/22 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-colors duration-300"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-10">
+              <div className="flex items-center gap-4 shrink-0">
+                <span className="text-sm font-semibold tracking-[0.22em] text-cinema-gold">
+                  FESTIVAL
+                </span>
+                <span className="w-10 h-[1px] bg-cinema-gold/60" />
+              </div>
+              <div>
+                <h3 className="font-editorial-display italic font-black uppercase text-[clamp(2.2rem,5vw,4.5rem)] leading-[0.86] text-cinema-ink">
+                  {vitsionHomeData.eventAnnouncement.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-cinema-muted font-light mt-1 max-w-xl">
+                  {vitsionHomeData.eventAnnouncement.description}
+                </p>
+              </div>
             </div>
-            <Link to="/globus" className="editorial-btn-primary shrink-0 group">
-              <span>{vitsionHomeData.eventAnnouncement.buttonText} GLOBUS</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-250" />
-            </Link>
-          </div>
+            <span className="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.26em] uppercase text-cinema-gold shrink-0">
+              <span>{vitsionHomeData.eventAnnouncement.buttonText}</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform duration-250" />
+            </span>
+          </Link>
 
           <EventProgrammeList events={programmeEvents} />
         </div>
       </section>
 
-      {/* ── 6. SELECTED MOMENTS / GALLERY ── */}
-      <section className="relative w-full py-24 md:py-32 bg-cinema-surface/25 border-t border-[var(--border-hairline)]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-14 lg:px-20 space-y-12">
+      {/* SECTION 05: Gallery Moment ("Photo Explosion") */}
+      <section className="relative w-full py-28 md:py-36 bg-cinema-surface/20 border-t border-[var(--border-hairline)]">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-14 lg:px-20 space-y-16">
           <SectionHeader
-            index="03 /"
-            label="SELECTED MOMENTS"
-            title="FROM THE ARCHIVE"
-            action={{ label: "OPEN CONTACT SHEET", to: "/gallery" }}
+            index="05 /"
+            label="STILLS ARCHIVE"
+            title="CAPTURED MOMENTS"
+            action={{ label: "FULL GALLERY", to: "/gallery" }}
           />
 
           <EditorialGalleryWall stills={vitsionGalleryStills} variant="preview" />
         </div>
       </section>
 
-      {/* ── 7. CREW PREVIEW ── */}
-      <section className="relative w-full py-24 md:py-32 bg-cinema-canvas border-t border-[var(--border-hairline)]">
-        <div className="max-w-[1400px] mx-auto px-6 md:px-14 lg:px-20 space-y-12">
+      {/* SECTION 06: Team Film Credit Sequence */}
+      <section className="relative w-full py-28 md:py-36 bg-cinema-canvas border-t border-[var(--border-hairline)]">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-14 lg:px-20 space-y-16">
           <SectionHeader
-            index="04 /"
-            label="LEADERSHIP & CREW"
+            index="06 /"
+            label="END CREDITS"
             title="THE COLLECTIVE"
-            action={{ label: "MEET FULL TEAM", to: "/team" }}
+            action={{ label: "TEAM MONOGRAPH", to: "/team" }}
           />
 
-          <CrewPortraitSpread members={featuredCrew} emphasizeFirst showFavoriteFilm={false} />
+          <CrewPortraitSpread members={fullCrewCredits} showFavoriteFilm />
         </div>
       </section>
 
-      {/* ── 8. JOIN VITSION CTA ── */}
+      {/* SECTION 07: Full-Viewport Typography Visual Reset */}
+      <TypographyBreakScene />
+
+      {/* SECTION 08: Full-Screen Join CTA */}
       <JoinCtaBand />
     </div>
   );

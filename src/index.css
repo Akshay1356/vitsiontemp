@@ -573,6 +573,25 @@ html.lenis body {
   backdrop-filter: blur(2px);
 }
 
+.text-stroke-violet {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent-purple-bright);
+}
+
+.text-stroke-ink {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(244, 241, 234, 0.45);
+}
+
+@media (min-width: 768px) {
+  .text-stroke-violet {
+    -webkit-text-stroke: 2px var(--accent-purple-bright);
+  }
+  .text-stroke-ink {
+    -webkit-text-stroke: 2px rgba(244, 241, 234, 0.45);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

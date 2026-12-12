@@ -4,73 +4,79 @@ import { RevealSection } from "@/components/editorial/MotionPrimitives";
 import { vitsionBrand } from "@/lib/vitsionData";
 
 /**
- * Editorial Manifesto / Intro spread: open typography with strong negative space,
- * italic serif + purple emphasis, and an offset documentary frame (no cards).
+ * Section 01 — Manifesto: Negative space dominated composition with massive statement,
+ * italic serif highlight, and an unexpected small documentary still tucked upper-right.
  */
 const AboutSection = () => {
   return (
     <section
-      id="about"
-      className="relative w-full py-24 md:py-36 bg-cinema-canvas border-t border-[var(--border-hairline)] overflow-hidden"
+      id="manifesto"
+      className="relative w-full min-h-[85vh] py-28 md:py-40 bg-cinema-canvas border-t border-[var(--border-hairline)] overflow-hidden flex items-center"
     >
-      <div className="max-w-[1400px] mx-auto px-6 md:px-14 lg:px-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
-          {/* Left: Oversized Manifesto Typography */}
-          <RevealSection className="lg:col-span-8 space-y-8">
-            <div className="flex items-center gap-3">
-              <span className="w-6 h-[1.5px] bg-cinema-gold" />
-              <span className="text-[11px] font-semibold tracking-[0.3em] uppercase text-cinema-gold">
-                WHO WE ARE
-              </span>
-            </div>
+      <div className="max-w-[1440px] mx-auto px-6 md:px-14 lg:px-20 w-full relative">
+        {/* Unexpected Small Documentary Frame Floating Upper-Right */}
+        <RevealSection
+          delay={0.14}
+          className="hidden md:block absolute top-0 right-10 lg:right-20 w-52 lg:w-64 aspect-[4/3] overflow-hidden border border-[var(--border-hairline)] bg-cinema-surface z-10 group"
+        >
+          <img
+            src="/Gallery/Curtain1.webp"
+            alt="VITSION Curtain Raiser Moment"
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 transition-transform duration-450 ease-cinema group-hover:scale-[1.03]"
+          />
+          <div className="absolute inset-0 bg-cinema-purple/15 mix-blend-multiply pointer-events-none" />
+          <span className="absolute bottom-2 left-2.5 text-[9px] font-semibold tracking-[0.24em] uppercase text-cinema-gold">
+            VIT CHENNAI
+          </span>
+        </RevealSection>
 
-            <h2 className="font-editorial-display italic font-black uppercase text-[clamp(2.6rem,5.8vw,5.2rem)] leading-[0.94] tracking-[-0.015em] text-cinema-ink">
-              THE OFFICIAL FILMMAKING &amp; <br className="hidden sm:inline" />
-              <span className="font-editorial-serif font-medium lowercase text-cinema-violet">
-                visual storytelling
-              </span>{" "}
-              <br className="hidden sm:inline" />
-              COMMUNITY OF VIT CHENNAI.
-            </h2>
+        {/* Open Negative Space Statement */}
+        <RevealSection className="max-w-5xl space-y-10 relative z-20">
+          <div className="flex items-center gap-3">
+            <span className="text-[11px] font-semibold tracking-[0.3em] uppercase text-cinema-gold">
+              01 / MANIFESTO
+            </span>
+            <span className="w-10 h-[1px] bg-cinema-violet/70" />
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-4 max-w-2xl">
-              <p className="text-sm text-cinema-muted font-light leading-relaxed">
-                VITSION Movie Makers Club brings together passionate students interested in cinema,
-                short films, screenwriting, direction, cinematography, editing, and production.
+          <h2 className="font-editorial-display italic font-black uppercase text-[clamp(3rem,8vw,7.4rem)] leading-[0.88] tracking-[-0.02em] text-cinema-ink">
+            WE DON&apos;T JUST <br />
+            WATCH STORIES. <br />
+            <span className="font-editorial-serif font-medium lowercase text-cinema-violet">
+              we make them.
+            </span>
+          </h2>
+
+          {/* Mobile Documentary Frame */}
+          <div className="md:hidden w-full max-w-xs aspect-[4/3] overflow-hidden border border-[var(--border-hairline)] bg-cinema-surface">
+            <img
+              src="/Gallery/Curtain1.webp"
+              alt="VITSION Curtain Raiser Moment"
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 max-w-2xl border-t border-[var(--border-hairline)]">
+            <p className="text-sm text-cinema-muted font-light leading-relaxed">
+              {vitsionBrand.aboutOverview}
+            </p>
+            <div className="flex flex-col justify-between gap-4">
+              <p className="text-xs uppercase tracking-[0.22em] text-cinema-ink/80 leading-relaxed">
+                Short films, documentaries, covers, workshops, and campus cinema premieres.
               </p>
-              <div className="space-y-5">
-                <p className="text-sm text-cinema-muted font-light leading-relaxed">
-                  {vitsionBrand.aboutOverview}
-                </p>
-                <Link
-                  to="/about"
-                  className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.24em] uppercase text-cinema-gold hover:text-cinema-ink transition-colors duration-250 group"
-                >
-                  <span>READ FULL STORY</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-250" />
-                </Link>
-              </div>
+              <Link
+                to="/about"
+                className="inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.26em] uppercase text-cinema-gold hover:text-cinema-ink transition-colors duration-250 group self-start"
+              >
+                <span>READ CLUB DOSSIER</span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform duration-250" />
+              </Link>
             </div>
-          </RevealSection>
-
-          {/* Right: Offset Vertical Still with Generous Margin */}
-          <RevealSection delay={0.12} className="lg:col-span-4 lg:pt-14">
-            <div className="relative aspect-[4/5] w-full max-w-sm lg:ml-auto overflow-hidden bg-cinema-surface border border-[var(--border-hairline)] group">
-              <img
-                src="/Gallery/Screening2.webp"
-                alt="VITSION Movie Makers Collective Screening"
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-cover transition-transform duration-450 ease-cinema group-hover:scale-[1.03]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-cinema-canvas/80 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-[10px] font-semibold tracking-[0.24em] uppercase">
-                <span className="text-cinema-gold">WRITE / SHOOT / EDIT</span>
-                <span className="text-cinema-ink/80">CAMPUS CINEMA</span>
-              </div>
-            </div>
-          </RevealSection>
-        </div>
+          </div>
+        </RevealSection>
       </div>
     </section>
   );
