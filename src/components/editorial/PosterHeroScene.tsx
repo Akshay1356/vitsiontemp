@@ -78,7 +78,7 @@ const PosterHeroScene = () => {
         }}
       />
 
-      {/* Layer 2: Colossal Edge-Cropped VITSION Poster Wordmark */}
+      {/* Layer 2: Colossal VITSION Poster Wordmark */}
       <div
         aria-hidden="true"
         className="absolute inset-0 flex items-center justify-center overflow-hidden pointer-events-none z-20"
@@ -93,27 +93,30 @@ const PosterHeroScene = () => {
         </motion.span>
       </div>
 
-      {/* Layer 3: Feathered Foreground Subject Crop Overlapping Central Letters */}
+      {/* Layer 3: Centered Radial-Feathered Foreground Photo Layered Over Middle Letters */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 flex items-center justify-center pointer-events-none z-30"
+        className="w-[56vw] sm:w-[34vw] lg:w-[27vw] max-w-[500px] h-[44vh] sm:h-[48vh] lg:h-[52vh] max-h-[600px] pointer-events-none"
+        style={{
+          position: "absolute",
+          left: "50%",
+          top: "50%",
+          transform: "translate(-50%, -50%)",
+          overflow: "hidden",
+          zIndex: 30,
+          opacity: 0.85,
+          WebkitMaskImage:
+            "radial-gradient(ellipse 46% 52% at 50% 52%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0.42) 58%, transparent 84%)",
+          maskImage:
+            "radial-gradient(ellipse 46% 52% at 50% 52%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0.42) 58%, transparent 84%)",
+        }}
       >
-        <div
-          className="w-[74vw] sm:w-[44vw] max-w-[560px] aspect-[4/5] relative opacity-85"
-          style={{
-            WebkitMaskImage:
-              "radial-gradient(ellipse 46% 52% at 50% 52%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0.42) 58%, transparent 84%)",
-            maskImage:
-              "radial-gradient(ellipse 46% 52% at 50% 52%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,0.42) 58%, transparent 84%)",
-          }}
-        >
-          <img
-            src="/Gallery/Screening2.webp"
-            alt=""
-            className="w-full h-full object-cover contrast-110 brightness-90"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-cinema-canvas/70 via-cinema-purple/20 to-transparent" />
-        </div>
+        <img
+          src="/Home/hero-foreground.jpg"
+          alt=""
+          className="w-full h-full object-cover object-[50%_62%] contrast-110 brightness-90"
+        />
+        <div className="w-full h-full absolute top-0 left-0 bg-gradient-to-t from-cinema-canvas/70 via-cinema-purple/20 to-transparent" />
       </div>
 
       {/* Subtle Film Grain */}
