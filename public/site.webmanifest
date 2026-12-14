@@ -1,0 +1,21 @@
+{
+  "name": "VITSION",
+  "short_name": "VITSION",
+  "description": "The film and media collective of VIT Chennai.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/vitsion%20white.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}
