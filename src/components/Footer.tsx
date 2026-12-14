@@ -13,7 +13,10 @@ const Footer = () => {
   const navigate = useNavigate();
 
   return (
-    <footer className="relative w-full bg-cinema-canvas border-t border-[var(--border-hairline)] pt-16 overflow-hidden z-40 text-cinema-ink">
+    <footer
+      className="relative w-full h-auto bg-cinema-canvas border-t border-[var(--border-hairline)] pt-16 overflow-x-clip z-40 text-cinema-ink"
+      style={{ paddingBottom: "clamp(2rem, 4vw, 5rem)" }}
+    >
       <div className="absolute inset-0 film-grain-overlay pointer-events-none opacity-45" />
 
       <motion.div
@@ -111,9 +114,9 @@ const Footer = () => {
         </div>
       </motion.div>
 
-      {/* Enormous Edge-to-Edge VITSION Final Frame Wordmark Cropped at Bottom */}
-      <div aria-hidden="true" className="relative z-10 w-full overflow-hidden select-none pt-6">
-        <span className="block w-full text-center font-editorial-display italic font-black uppercase text-[26vw] leading-[0.72] tracking-[-0.04em] text-cinema-ink -mb-[3.5vw]">
+      {/* Enormous Edge-to-Edge VITSION Final Frame Wordmark */}
+      <div aria-hidden="true" className="relative z-10 w-full overflow-x-clip select-none pt-8 sm:pt-10">
+        <span className="block w-full text-center font-editorial-display italic font-black uppercase text-[clamp(3.6rem,21vw,21rem)] leading-[0.94] tracking-[-0.03em] text-cinema-ink px-3 py-[0.04em]">
           VITSION
         </span>
       </div>
