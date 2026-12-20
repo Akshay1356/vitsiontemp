@@ -1,0 +1,8 @@
+/* Mobile navigation styling is driven by Tailwind & editorial tokens in index.css.
+   Kept for explicit import compatibility and safe-area height fallback. */
+
+@supports not (height: 100dvh) {
+    #mobile-nav-overlay {
+        height: 100vh;
+    }
+}

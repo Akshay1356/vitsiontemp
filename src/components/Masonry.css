@@ -1,0 +1,57 @@
+.masonry-grid {
+    column-count: 1;
+    column-gap: 14px;
+    width: 100%;
+}
+
+@media (min-width: 600px) {
+    .masonry-grid {
+        column-count: 2;
+    }
+}
+
+@media (min-width: 1000px) {
+    .masonry-grid {
+        column-count: 3;
+    }
+}
+
+@media (min-width: 1400px) {
+    .masonry-grid {
+        column-count: 4;
+    }
+}
+
+.masonry-item {
+    break-inside: avoid;
+    margin-bottom: 14px;
+    cursor: pointer;
+    content-visibility: auto;
+    contain-intrinsic-size: 300px 320px;
+}
+
+.masonry-clipper {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 2px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 6px;
+    position: relative;
+    background-color: #121015;
+    transition: border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.masonry-item:hover .masonry-clipper {
+    border-color: rgba(124, 58, 237, 0.7);
+}
+
+.masonry-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.masonry-item--zoom:hover .masonry-img {
+    transform: scale(var(--hover-scale, 1.02));
+}
